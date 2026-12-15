@@ -18,7 +18,7 @@ async function sync(){
    const txt=[draft.title,"Referencia: "+draft.sku,"Tienda: "+draft.shop,"Compra: "+(draft.buy/100).toFixed(2)+" EUR","Gastos: "+(draft.expenses/100).toFixed(2)+" EUR"].join("\n");
    try{await navigator.clipboard.writeText(txt);out.textContent="Datos de compra copiados.";}catch{out.textContent=txt;}
   },client);
-  if(token===generation)$("radar-panel").open=true;
+  if(activeUid===u.id&&!$("private").hidden)$("radar-panel").open=true;
  }catch{if(token===generation)gate("No se pudo verificar la sesión. Inténtalo otra vez.");}
 }
 async function boot(){
