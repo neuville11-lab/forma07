@@ -18,7 +18,12 @@ globalThis.FORMA07_ORIGINALS = Object.freeze({
   "IX0349-100": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/7cbc6fc3-a7b9-4eed-922f-1a864571c4ee/AIR+FORCE+1+07%27+TECH+ESS.png",
     "gallery": "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp/IX0349-100",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/0633e512-77e2-4914-ab7f-c196b201ab09/AIR+FORCE+1+07%27+TECH+ESS.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/6b8e2511-4a44-4248-b83b-e29662585d71/AIR+FORCE+1+07%27+TECH+ESS.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/04ca10a4-4f2b-4689-a141-9b1157b61dfb/AIR+FORCE+1+07%27+TECH+ESS.png"
+    ]
   },
   "CW2288-111": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e6da41fa-1be4-4ce5-b89c-22be4f1f02d4/AIR+FORCE+1+%2707.png",
@@ -34,17 +39,32 @@ globalThis.FORMA07_ORIGINALS = Object.freeze({
   "IX7362-078": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/767d6690-9098-4a4f-9188-19d114f7b749/WMNS+AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-hjtc0QR2/IX7362-078",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e6c82846-8774-4896-93a8-42a88a7f0607/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b258bcc1-1af2-4282-85bf-2d486f0ecd9a/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/269c9f66-0e34-497e-93ea-ee19379f335c/WMNS+AIR+FORCE+1+%2707.png"
+    ]
   },
   "FJ4146-007": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/c84a9286-76ca-4529-aac6-170b400058a1/AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-n8juM1H2/FJ4146-007",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/c4c1ec6f-a7ff-48e8-92f8-c4a64e0e7ee2/AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e35408dd-0719-429e-9e4e-c994b095eb8e/AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/d731a86d-2d07-4d7d-8902-96cfc03f0ffc/AIR+FORCE+1+%2707.png"
+    ]
   },
   "IX7257-133": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/fbece8c2-4133-4675-9b1d-1eb4bccce677/AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/t/air-force-1-07-mens-shoes-XVPIszaq/IX7257-133",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/23554469-41cd-466d-8764-be3b756a6264/AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/0f134059-3b49-4ad3-986d-78fee3333dd3/AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/6e6f333c-4f6e-4527-9ae0-ef95248ede4d/AIR+FORCE+1+%2707.png"
+    ]
   },
   "CW2288-001": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/5daa00d9-afae-4125-a95c-fc71923b81c3/AIR+FORCE+1+%2707.png",
@@ -60,7 +80,12 @@ globalThis.FORMA07_ORIGINALS = Object.freeze({
   "CT2302-002": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/057c2bbd-d065-44eb-913f-51dd4f98d680/AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-n8juM1H2/CT2302-002",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3570fc97-5d2c-4c92-a71d-194fa93884f4/AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b20b924a-e1e9-4822-976c-a9ea8411f84c/AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/08e87d1e-4063-4a25-ac40-d38bb4c8f5da/AIR+FORCE+1+%2707.png"
+    ]
   },
   "CT2302-100": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/a42a5d53-2f99-4e78-a081-9d07a2d0774a/AIR+FORCE+1+%2707.png",
@@ -76,49 +101,88 @@ globalThis.FORMA07_ORIGINALS = Object.freeze({
   "IX7363-104": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/abf26c08-bad1-4c85-9734-d5f68a50d0cd/WMNS+AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-v0ot8Z6a/IX7363-104",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8248c90c-892e-44d8-835d-850662309719/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/2de248a4-5abd-4740-98db-64fcfbe7dd1f/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/d7c2fc80-d1df-46e1-9cdf-ce9e356965b2/WMNS+AIR+FORCE+1+%2707.png"
+    ]
   },
   "IU7558-030": {
     "photo": "https://www.nike.sa/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dwbf9c1872/nk/831/2/c/2/5/7/8312c257_1d8b_478c_be89_1eacbfa938b6.png",
     "gallery": "https://www.nike.sa/en/air-force-1-07-womens-shoes/NKIU7558-030.html",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://www.nike.sa/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dwc1166986/nk/d37/6/2/3/2/c/d376232c_16aa_4996_8441_adf008d80917.png?sw=700&sh=700&sm=fit&q=100&strip=false",
+      "https://www.nike.sa/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dwf825ccd8/nk/3f9/9/8/4/0/b/3f99840b_1b63_4dbc_ae2c_b31ae3f51557.png?sw=700&sh=700&sm=fit&q=100&strip=false",
+      "https://www.nike.sa/dw/image/v2/BDVB_PRD/on/demandware.static/-/Sites-akeneo-master-catalog/default/dweb39ac4d/nk/511/9/c/e/f/6/5119cef6_b3ec_4c46_b58a_53f91180c879.png?sw=700&sh=700&sm=fit&q=100&strip=false"
+    ]
   },
   "IV6306-010": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b64611a8-7a50-4d61-b3bd-eafdfd016e11/AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/t/air-force-1-07-mens-shoes-XVPIszaq/IV6306-010",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/20b5fc32-e6f1-4449-8815-47ba03c2ad49/AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/7b5df029-4b8d-43f1-a469-b84d9be85ad9/AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/a2e0883a-3a56-4dbc-b744-d5351c00f14e/AIR+FORCE+1+%2707.png"
+    ]
   },
   "DD8959-001": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/28862ef5-d0f9-488c-9d37-702cd834ea2f/WMNS+AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-hbLYXYJ4/DD8959-001",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/2bc9a247-9729-4784-8236-908c7890694f/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/9de2efa3-5e50-4c07-aa4d-e6132e74e0de/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/556b0434-1958-48d0-87c2-3c11531ad165/WMNS+AIR+FORCE+1+%2707.png"
+    ]
   },
   "IZ8908-100": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/05dfdb74-76d3-49f5-af52-b3da10515463/WMNS+AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-hjtc0QR2/IZ8908-100",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/dd008b6d-013b-44f0-9f10-3988f6bc98ff/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/507c3566-c6aa-49f7-8902-d3320fee46de/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3d5e1b6c-7854-4a5f-887e-2570edffe16f/WMNS+AIR+FORCE+1+%2707.png"
+    ]
   },
   "DD8959-100": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e777c881-5b62-4250-92a6-362967f54cca/WMNS+AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-hbLYXYJ4/DD8959-100",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e4a3fabb-5cda-46cd-9a12-4f9cc3840ab5/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/4906dd0a-96d2-46d3-b70c-cd7c0227deef/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e5d1a7a2-6cc9-4e86-97a5-a28a9d893221/WMNS+AIR+FORCE+1+%2707.png"
+    ]
   },
   "IX6731-010": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b52121cd-233d-4597-9e7f-d1d28fef96c8/NIKE+AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-CcXoUHU9/IX6731-010",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/ab61f9a7-90b1-4c34-ace5-21b282466b74/NIKE+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/67cb4c88-362f-4c66-a3a1-5830cfa10b25/NIKE+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e23481a8-683d-404e-bca3-e8f392767355/NIKE+AIR+FORCE+1+%2707.png"
+    ]
   },
   "DO6701-100": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/f27c2ca3-52f8-4488-a5f0-fea6a8d3378f/NIKE+AIR+FORCE+1+LO+%2707.png",
     "gallery": "https://www.nike.com/es/t/air-force-1-low-07-zapatillas-hombre-2vtuTm6r/DO6701-100",
-    "source": "Nike"
+    "source": "Nike",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/a2da2490-8ed4-4e70-bf33-462e5be03860/NIKE+AIR+FORCE+1+LO+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/88c9eea9-8258-40f8-9e8f-2073a2f56b1d/NIKE+AIR+FORCE+1+LO+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b027979c-72ed-4ade-8dda-2e9fa6930f69/NIKE+AIR+FORCE+1+LO+%2707.png"
+    ]
   },
   "FJ4146-117": {
     "photo": "https://assets.footlocker.com/is/image/FLDM/314109249004_01?fmt=webp-alpha&bfc=on&wid=500&hei=500",
     "gallery": "https://www.footlocker.es/es/product/~/314109249004.html",
     "source": "Foot Locker",
     "angles": [
-      "https://assets.footlocker.com/is/image/FLDM/314109249004_01?fmt=webp-alpha&bfc=on&wid=400&hei=400",
       "https://assets.footlocker.com/is/image/FLDM/314109249004_03?fmt=webp-alpha&bfc=on&wid=400&hei=400",
       "https://assets.footlocker.com/is/image/FLDM/314109249004_04?fmt=webp-alpha&bfc=on&wid=400&hei=400",
       "https://assets.footlocker.com/is/image/FLDM/314109249004_05?fmt=webp-alpha&bfc=on&wid=400&hei=400",
@@ -131,34 +195,64 @@ globalThis.FORMA07_ORIGINALS = Object.freeze({
   "FJ4146-303": {
     "photo": "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02627992_1/Air-Force-1-'07",
     "gallery": "https://www.snipes.com/es-es/p/nike-air-force-1-07-groen-101427",
-    "source": "SNIPES"
+    "source": "SNIPES",
+    "angles": [
+      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02627992_3/Air-Force-1-'07",
+      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02627992_6/Air-Force-1-'07",
+      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02627992_5/Air-Force-1-'07"
+    ]
   },
   "IR8637-001": {
     "photo": "https://i1.t4s.cz/products/ir8637-001/nike-air-force-1-07-sneaker-women-1133832-ir8637-0018.png",
     "gallery": "https://es.11teamsports.pt/p/nike-air-force-1-07-sneaker-women-ir8637-001",
-    "source": "11teamsports"
+    "source": "11teamsports",
+    "angles": [
+      "https://i1.t4s.cz/products/ir8637-001/nike-air-force-1-07-sneaker-women-1133824-ir8637-0015-960.webp",
+      "https://i1.t4s.cz/products/ir8637-001/nike-air-force-1-07-sneaker-women-1133824-ir8637-0014-960.webp",
+      "https://i1.t4s.cz/products/ir8637-001/nike-air-force-1-07-sneaker-women-1133824-ir8637-0012-960.webp"
+    ]
   },
   "IO4842-100": {
     "photo": "https://i1.t4s.cz/products/io4842-100/1215305.png",
     "gallery": "https://es.11teamsports.pt/p/nike-air-force-1-07-sneaker-women-io4842-100",
-    "source": "11teamsports"
+    "source": "11teamsports",
+    "angles": [
+      "https://i1.t4s.cz/products/io4842-100/1215307-960.webp",
+      "https://i1.t4s.cz/products/io4842-100/1215311-960.webp",
+      "https://i1.t4s.cz/products/io4842-100/1215309-960.webp"
+    ]
   },
   "IU7557-100": {
     "photo": "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02584170_1/Air-Force-1-'07",
     "gallery": "https://www.snipes.com/es-es/p/nike-air-force-1-07-whitewhite-metallic-silver-air-force-1-07-blanco-97906",
-    "source": "SNIPES"
+    "source": "SNIPES",
+    "angles": [
+      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02584170_3/Air-Force-1-'07",
+      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02584170_6/Air-Force-1-'07",
+      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02584170_5/Air-Force-1-'07"
+    ]
   },
   "IV5197-200": {
     "photo": "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02626115_1/Air-Force-1-'07",
     "gallery": "https://www.snipes.com/nl-nl/p/nike-wmns-air-force-1-07-beige-101137",
-    "source": "SNIPES"
+    "source": "SNIPES",
+    "angles": [
+      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02626115_3/Air-Force-1-'07",
+      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02626115_6/Air-Force-1-'07",
+      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02626115_5/Air-Force-1-'07"
+    ]
   },
   "IV5732-003": {
     "photo": "https://static.nike.com/a/images/q_auto:eco/t_product_v1/f_auto/dpr_1.0/h_599,c_limit/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/483de6e1-65a5-4943-b6d2-c5ef3eafbcad/AIR+FORCE+1+%2707.png",
     "source": "Nike",
     "gallery": "https://es.privalia.com/gr/product/915078/104919100",
     "member": true,
-    "gallerySource": "Privalia"
+    "gallerySource": "Privalia",
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/6fedc698-19f6-4cf7-9c2c-51bc8af6c6df/AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/a6ed2029-a5d5-4ccd-aecb-0b999668977d/AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/24fe44a6-5ecd-4d61-85bd-3cfd5146dc56/AIR+FORCE+1+%2707.png"
+    ]
   },
   "IR8637-100": {
     "photo": "https://static.nike.com/a/images/q_auto:eco/t_product_v1/f_auto/dpr_1.0/h_386,c_limit/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/c35df613-6ff1-4454-bb77-9474ea876928/W+AIR+FORCE+1+%2707.png",
@@ -178,12 +272,22 @@ globalThis.FORMA07_ORIGINALS = Object.freeze({
     "photo": "https://static.nike.com/a/images/q_auto:eco/t_product_v1/f_auto/dpr_1.0/h_599,c_limit/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3b75b1c2-7cc3-42a2-bfc9-6662f8a8c795/WMNS+AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/it/a/lancio-di-nike-air-superfly",
     "source": "Nike",
-    "galleryArticle": true
+    "galleryArticle": true,
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/bbc771e6-0440-4fcf-bf8a-1b4d0ee96260/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/168589c4-b42f-40c9-be42-4a12c8a34fd2/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/c44d4879-5894-4c5d-a3ae-03e9bd51ee79/WMNS+AIR+FORCE+1+%2707.png"
+    ]
   },
   "IV6039-002": {
     "photo": "https://static.nike.com/a/images/q_auto:eco/t_product_v1/f_auto/dpr_1.0/h_386,c_limit/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/5d6a9233-5112-4e0a-a9e7-59b7cbd4b04c/WMNS+AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/es/ca/a/talles-de-les-air-force-1",
     "source": "Nike",
-    "galleryArticle": true
+    "galleryArticle": true,
+    "angles": [
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/5f875903-1ca6-43f7-b105-a62f02cdefb8/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/21ab9c9b-a132-4aa2-961a-ddd6577ee4f0/WMNS+AIR+FORCE+1+%2707.png",
+      "https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/18692559-ce63-4187-91bc-1bad1fe06157/WMNS+AIR+FORCE+1+%2707.png"
+    ]
   }
 });
