@@ -39,3 +39,5 @@ body.concept{background:#121410;color:#f5f3e7}
 .concept .concept-method .method-list p{color:#bfc7b7}
 .concept footer{background:#161912;color:#dae0d2;border-color:#343b2b}
 .concept-photo img[hidden]{display:none}.concept-photo .real-image-fallback{z-index:1;align-self:center;color:#202b16;background:#efebe2;border:1px solid #536544;border-radius:6px;padding:.5rem .7rem}
+.concept-photo img{mix-blend-mode:normal}
+.concept-photo>span{inset:.65rem .8rem auto auto;z-index:1;font-size:clamp(2rem,4vw,4.2rem);line-height:1;letter-spacing:-.08em;color:#6b6f60;pointer-events:none}
