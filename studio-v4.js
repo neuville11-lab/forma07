@@ -1,0 +1,483 @@
+"use strict";
+const q=s=>document.querySelector(s);
+const nike='https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/';
+const models=[
+ {title:'Blanco / Blanco',edition:'white',art:'edition-white.webp',swatch:'linear-gradient(135deg,#fcfbf2,#d5dbca)',sku:'CW2288-111',shops:[['Nike','NI',119.99,nike+'CW2288-111'],['Foot Locker','FL',119.99,'https://www.footlocker.es/es/product/~/314101996404.html']]},
+ {title:'Negro / Negro',edition:'black',art:'edition-black.webp',swatch:'linear-gradient(135deg,#544940,#0a0909)',sku:'CW2288-001',shops:[['Nike','NI',119.99,nike+'CW2288-001'],['Foot Locker','FL',119.99,'https://www.footlocker.es/product/model/nike-air-force-1-low-hombre-zapatillas/174087.html']]},
+ {title:'Blanco / Negro',edition:'contrast',art:'edition-contrast.webp',swatch:'linear-gradient(135deg,#f7f5eb 0 52%,#28233c 53%)',sku:'CT2302-100',shops:[['Nike','NI',119.99,nike+'CT2302-100']]}
+];
+
+const shopAdditions={
+  "CW2288-111": [
+    [
+      "11teamsports",
+      "11",
+      98.4,
+      "https://11teamsports.es/p/nike-air-force-1-07-cw2288-111",
+      "Envío gratis indicado"
+    ],
+    [
+      "AW LAB",
+      "AW",
+      99.9,
+      "https://es.aw-lab.com/special-price/special-price-hombre/air-force-1-lv8-utility-AW_2212121A.html?cgid=rebajas_hombre&dwvar_AW__2212121A_color=8041580",
+      "Envío gratis indicado"
+    ],
+    [
+      "SNIPES",
+      "SN",
+      119.99,
+      "https://www.snipes.com/es-es/p/nike-air-force-1-%2707-blanco-1727",
+      "Envío gratis indicado"
+    ],
+    [
+      "Footshop",
+      "FS",
+      119.99,
+      "https://www.footshop.es/es/zapatillas-hombre/98500-nike-air-force-1-07-white-white.html",
+      ""
+    ]
+  ],
+  "CW2288-001": [
+    [
+      "SNIPES",
+      "SN",
+      95.99,
+      "https://www.snipes.com/es-es/p/nike-1-air-force-1-07-negro-17040",
+      "Envío gratis indicado"
+    ],
+    [
+      "AW LAB",
+      "AW",
+      99.9,
+      "https://es.aw-lab.com/special-price/special-price-hombre/air-force-1-lv8-utility-AW_2212121A.html?cgid=rebajas_hombre&dwvar_AW__2212121A_color=8041591",
+      "Envío gratis indicado"
+    ],
+    [
+      "Footshop",
+      "FS",
+      108.49,
+      "https://www.footshop.es/es/zapatillas-hombre/98497-nike-air-force-1-07-black-black.html",
+      ""
+    ]
+  ],
+  "CT2302-100": [
+    [
+      "Dooers Sneakers",
+      "DS",
+      83.3,
+      "https://www.dooerssneakers.com/es-es/nike-zapatillas-hombre-air-force-1-07-ct2302-1000968978-p",
+      "Envío gratis en Península"
+    ],
+    [
+      "SNIPES",
+      "SN",
+      95.99,
+      "https://www.snipes.com/es-es/p/nike-air-force-1-weiss-834",
+      "Envío gratis indicado"
+    ],
+    [
+      "AW LAB",
+      "AW",
+      99.9,
+      "https://es.aw-lab.com/special-price/special-price-hombre/air-force-1-lv8-utility-AW_2212121A.html?cgid=rebajas_hombre&dwvar_AW__2212121A_color=8046580",
+      "Envío gratis indicado"
+    ]
+  ]
+};
+const archiveModels=[
+  {
+    "sku": "CT2302-002",
+    "title": "Negro / Blanco",
+    "group": "Hombre",
+    "colors": [
+      "#262629",
+      "#ebe9e2"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        119.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-n8juM1H2/CT2302-002"
+      ]
+    ]
+  },
+  {
+    "sku": "FJ4146-117",
+    "title": "Blanco / Ghost",
+    "group": "Hombre",
+    "colors": [
+      "#f0ece4",
+      "#bac4da"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        119.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-ojDkV4tL/FJ4146-117"
+      ]
+    ]
+  },
+  {
+    "sku": "FJ4146-007",
+    "title": "Light Bone / Negro / Plata / Coconut Milk",
+    "group": "Hombre",
+    "colors": [
+      "#ded6c6",
+      "#262528",
+      "#b6b9c5",
+      "#eeebd7"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        119.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-n8juM1H2/FJ4146-007"
+      ]
+    ]
+  },
+  {
+    "sku": "FJ4146-303",
+    "title": "Camo Green / Negro",
+    "group": "Hombre",
+    "colors": [
+      "#5d6550",
+      "#252521"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        119.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-n8juM1H2/FJ4146-303"
+      ]
+    ]
+  },
+  {
+    "sku": "IX0349-100",
+    "title": "Blanco / Fir / Cool Grey",
+    "group": "Hombre",
+    "colors": [
+      "#eeeae4",
+      "#3c584d",
+      "#8c9298"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        119.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp"
+      ]
+    ]
+  },
+  {
+    "sku": "IX7257-133",
+    "title": "Summit White / Ocre / Midnight Navy",
+    "group": "Hombre",
+    "colors": [
+      "#ece8df",
+      "#b58c40",
+      "#282e49"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        83.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-H7b17STt/IX7257-133"
+      ]
+    ]
+  },
+  {
+    "sku": "IX6731-010",
+    "title": "Negro / Anthracite / Total Orange",
+    "group": "Hombre",
+    "colors": [
+      "#212121",
+      "#444444",
+      "#f26b34"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        129.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-CcXoUHU9/IX6731-010"
+      ]
+    ]
+  },
+  {
+    "sku": "DO6701-100",
+    "title": "Triple blanco · Low ’07",
+    "group": "Hombre",
+    "colors": [
+      "#f1efe9",
+      "#e2dfd7"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        129.99,
+        "https://www.nike.com/es/t/air-force-1-low-07-zapatillas-hombre-2vtuTm6r/DO6701-100"
+      ]
+    ]
+  },
+  {
+    "sku": "DD8959-100",
+    "title": "Blanco / Blanco",
+    "group": "Mujer",
+    "colors": [
+      "#f2eee7"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        119.99,
+        "https://www.nike.com/es/t/air-force-1-07-se-zapatillas-mujer-hbLYXYJ4/DD8959-100"
+      ]
+    ]
+  },
+  {
+    "sku": "DD8959-001",
+    "title": "Negro / Negro",
+    "group": "Mujer",
+    "colors": [
+      "#212123"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        119.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-Lq23ng/DD8959-001"
+      ]
+    ]
+  },
+  {
+    "sku": "IV5197-200",
+    "title": "Crema II / Oro / Sail",
+    "group": "Mujer",
+    "colors": [
+      "#d7c49c",
+      "#c3a061",
+      "#f2eadc"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        71.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-7uQT9hBg"
+      ]
+    ]
+  },
+  {
+    "sku": "IV6039-001",
+    "title": "Negro / Wolf Grey / Plata",
+    "group": "Mujer",
+    "colors": [
+      "#201e21",
+      "#888a8c",
+      "#b8b8c5"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        90.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-hjtc0QR2/IV6039-001"
+      ]
+    ]
+  },
+  {
+    "sku": "IV6039-002",
+    "title": "Pure Platinum / Blanco / Plata",
+    "group": "Mujer",
+    "colors": [
+      "#d0ced0",
+      "#f2efeb",
+      "#9c9ead"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        77.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-lJn9klT8"
+      ]
+    ]
+  },
+  {
+    "sku": "IX7363-104",
+    "title": "Orewood / Pale Ivory / Sanddrift / Tattoo",
+    "group": "Mujer",
+    "colors": [
+      "#d3c4b0",
+      "#eee3cf",
+      "#b8a58d",
+      "#6c5158"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        119.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-v0ot8Z6a/IX7363-104"
+      ]
+    ]
+  },
+  {
+    "sku": "IX7362-078",
+    "title": "Vast Grey / Plata / Pencil Point",
+    "group": "Mujer",
+    "colors": [
+      "#aaa9a4",
+      "#bfc1c8",
+      "#626269"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        119.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-hjtc0QR2/IX7362-078"
+      ]
+    ]
+  },
+  {
+    "sku": "IZ8908-100",
+    "title": "Blanco / Oro metalizado",
+    "group": "Mujer",
+    "colors": [
+      "#eeeae2",
+      "#a78341"
+    ],
+    "shops": [
+      [
+        "Nike",
+        "NI",
+        129.99,
+        "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-hjtc0QR2/IZ8908-100"
+      ]
+    ]
+  }
+];
+const catalog=[
+ ...models.map((m,i)=>({...m,group:'Hombre',colors:[['#efede1'],['#272725'],['#eceae0','#262528']][i],shops:[...m.shops,...shopAdditions[m.sku]]})),
+ ...archiveModels
+];
+let comparison=0;
+
+const euro=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'});
+const photo=q('#render'), view=q('#toggle-view'), size=q('#size');
+let active=0,chosenDetail='';
+const safeURL=x=>{try {const u=new URL(x);return u.protocol==='https:'?u.href:'#';}catch{return '#';}};
+function el(tag,txt,cls){const node=document.createElement(tag);if(txt)node.textContent=txt;if(cls)node.className=cls;return node;}
+const details={
+  toe:['Puntera','Perforaciones en la puntera','Los pequeños orificios forman el patrón de la puntera. Fíjate en cómo contrastan con el borde de piel cosida.'],
+  lace:['Cordones','El pequeño detalle metálico','La placa de los cordones distingue el frontal de muchas ’07. El acabado puede variar entre referencias.'],
+  sole:['Suela','La base que define el perfil','La banda de goma gruesa y la línea de costura hacen que se reconozca de lado, incluso en los colores monocromos.']
+};
+const frame=q('#visual'),pins=q('#pins'),controls=q('#stage-controls'),buttonText=view.querySelector('span');
+const zoomButtons=[...controls.querySelectorAll('button')];
+function showDetail(key,focusTarget=null){
+ chosenDetail=key;
+ const content=details[key]||['De cerca','La zapatilla, no la ficha.','Toca un punto para ampliar la puntera, los cordones o la suela.'];
+ ['label','title','text'].forEach((part,i)=>q('#detail-'+part).textContent=content[i]);
+ frame.dataset.closeup=key;
+ controls.hidden=!key;pins.hidden=!!key;
+ for(const b of zoomButtons)b.setAttribute('aria-pressed',String(b.dataset.zoom===key));
+ view.setAttribute('aria-pressed',String(!!key));
+ buttonText.textContent=key?'Vista completa':'Ver de cerca';
+ q('#stage-note').textContent=key?'Detalle editorial: '+content[0].toLowerCase():'Imagen editorial · No oficial';
+ if(focusTarget===true)zoomButtons.find(b=>b.dataset.zoom===key)?.focus({preventScroll:true});
+ if(focusTarget===false)view.focus({preventScroll:true});
+}
+for(const button of pins.children)button.addEventListener('click',()=>showDetail(button.dataset.detail,true));
+for(const button of zoomButtons)button.addEventListener('click',()=>showDetail(button.dataset.zoom));
+view.addEventListener('click',()=>showDetail(chosenDetail?'':'toe'));
+frame.addEventListener('keydown',e=>{if(e.key==='Escape'&&chosenDetail){e.preventDefault();showDetail('',false);}});
+const cards=models.map((m,i)=>{
+ const b=el('button',null,'model');b.type='button';b.setAttribute('aria-pressed','false');
+ const swatch=el('span',null,'swatch');swatch.setAttribute('aria-hidden','true');swatch.style.setProperty('--sw',m.swatch);
+ const label=el('span');label.append(el('strong',m.title),el('code',m.sku));
+ b.append(swatch,label);b.addEventListener('click',()=>selectModel(i));
+ q('#models').append(b);return b;
+});
+
+const modelPicker=q('#compare-model');
+const sizeMen=['36','36.5','37.5','38','38.5','39','40','40.5','41','42','42.5','43','44','44.5','45','45.5','46','47','47.5','48.5','49.5'];
+const sizeWomen=sizeMen.filter(v=>Number(v)<=44.5);
+function setSizes(){
+ const current=size.value;
+ size.replaceChildren(new Option('Sin seleccionar',''));
+ const sizes=catalog[comparison].group==='Mujer'?['35.5',...sizeWomen]:sizeMen;
+ sizes.forEach(v=>size.add(new Option(v.replace('.',','),v)));
+ if(sizes.includes(current))size.value=current;
+}
+catalog.forEach(m=>modelPicker.add(new Option(m.title+' · '+m.group+' · '+m.sku,m.sku)));
+function chooseComparison(index){
+ if(index<0||index>=catalog.length)return;
+ comparison=index;modelPicker.value=catalog[index].sku;
+ setSizes();renderOffers();
+}
+modelPicker.addEventListener('change',()=>chooseComparison(catalog.findIndex(m=>m.sku===modelPicker.value)));
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const search=q('#catalog-search'),gender=q('#catalog-group'),grid=q('#catalog-items');
+function showCatalog(){
+ const term=normalize(search.value), group=gender.value;
+ const shown=catalog.map((m,i)=>[m,i]).filter(([m])=>(!group||m.group===group)&&term.split(/\s+/).every(t=>normalize(m.title+' '+m.sku+' '+m.group).includes(t)));
+ q('#catalog-count').textContent=shown.length+' de '+catalog.length+' referencias';
+ q('#catalog-empty').hidden=shown.length!==0;
+ grid.replaceChildren();
+ for(const [m,i] of shown){
+  const li=el('li',null,'catalog-card');
+  const cover=el('div',null,'catalog-cover');cover.setAttribute('aria-hidden','true');
+  if(m.art){const img=el('img');img.src=m.art;img.loading='lazy';img.decoding='async';img.alt='';cover.append(img);}
+  else for(const color of m.colors){const sw=el('span');sw.style.backgroundColor=color;cover.append(sw);}
+  const content=el('div',null,'catalog-card-body'), label=el('p',null,'catalog-code');
+  label.append(el('code',m.sku),el('span',m.group));content.append(label,el('h3',m.title));
+  const price=euro.format(Math.min(...m.shops.map(s=>s[2])));
+  content.append(el('p',(m.shops.length>1?'Desde ':'')+price+' · '+m.shops.length+(m.shops.length===1?' tienda consultada':' tiendas consultadas'),'catalog-cost'));
+  const anchor=el('a',m.shops.length>1?'Comparar precios':'Ver precio consultado','catalog-link');anchor.href='#precios';
+  anchor.setAttribute('aria-label',anchor.textContent+' de '+m.sku);
+  anchor.addEventListener('click',()=>chooseComparison(i));
+  content.append(anchor);li.append(cover,content);grid.append(li);
+ }
+}
+search.addEventListener('input',showCatalog);gender.addEventListener('change',showCatalog);
+
+function renderOffers(){
+ const m=catalog[comparison],wanted=size.value;q('#price-title').textContent=m.title;q('#price-sku').textContent=m.sku;
+ q('#price-note').textContent=wanted?'Talla EU '+wanted.replace('.',',')+': stock no verificado. Compruébalo en la ficha de cada tienda.':m.shops.length===1?'1 tienda consultada para esta referencia. Stock por talla no verificado.':m.shops.length+' tiendas, de menor a mayor precio del producto. Stock por talla no verificado.';
+ const list=q('#offers');list.replaceChildren();
+ [...m.shops].sort((a,b)=>a[2]-b[2]).forEach(([name,initials,price,url,ship])=>{
+  const li=el('li',null,'offer'),merchant=el('div',null,'merchant'),icon=el('span',initials);icon.setAttribute('aria-hidden','true');merchant.append(icon,el('span',name));
+  const link=el('a',wanted?'Ver talla':'Ver en tienda');link.href=safeURL(url);link.target='_blank';link.rel='noopener noreferrer';
+  link.setAttribute('aria-label',(wanted?'Comprobar talla '+wanted.replace('.',',')+' en ':'Ver en ')+name+' (abre otra pestaña)');
+  const cost=el('div',null,'offer-cost');
+  cost.append(el('strong',euro.format(price)));
+  if(ship)cost.append(el('small',ship));
+  li.append(merchant,cost,link);list.append(li);
+ });
+}
+function selectModel(i){
+ active=i;
+ const m=models[i];
+ q('#compare-model').value=m.sku; comparison=i;document.documentElement.dataset.edition=m.edition;
+ cards.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));q('#hero-sku').textContent=m.sku;
+ q('#stage-color').textContent=m.title;
+ photo.alt='Air Force 1 ’07 en '+m.title.toLocaleLowerCase('es-ES')+', imagen editorial';
+ if(!photo.src.endsWith('/'+m.art))photo.src=m.art;
+ setSizes();renderOffers();
+}
+size.addEventListener('change',renderOffers);
+photo.addEventListener('error',()=>{photo.hidden=true;showDetail('');view.disabled=true;pins.hidden=true;q('#stage-note').textContent='Imagen no disponible';});
+photo.addEventListener('load',()=>{photo.hidden=false;view.disabled=false;showDetail(chosenDetail);});
+selectModel(0);showDetail('');showCatalog();
