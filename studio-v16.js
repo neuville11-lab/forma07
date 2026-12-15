@@ -754,9 +754,8 @@ studioMore.addEventListener('click',()=>{
  studioExpanded=!studioExpanded;renderStudioChoices();
  if(studioExpanded)studioGrid.children[studioPreviewCount]?.focus({preventScroll:true});
 });
-const pickerPanel=q('#compare-picker'), resultsPanel=q('#compare-results');
-const compareSearch=q('#design-search'), compareGroup=q('#design-group'), compareGrid=q('#design-options'), compareMore=q('#design-more');
-let showAllDesigns=false;
+const pricesPanel=q('#precios');
+let comparisonOrigin=null;
 const sizeMen=['35.5','36','36.5','37.5','38','38.5','39','40','40.5','41','42','42.5','43','44','44.5','45','45.5','46','47','47.5','48.5','49.5'];
 const sizeWomen=sizeMen.filter(v=>Number(v)<=44.5);
 function setSizes(){
@@ -767,10 +766,11 @@ function setSizes(){
  if(sizes.includes(current))size.value=current;
 }
 
-function chooseComparison(index,move=false){
+function chooseComparison(index,move=false,origin=null){
  if(index<0||index>=catalog.length)return;
  comparison=index;
- pickerPanel.hidden=true;resultsPanel.hidden=false;
+ pricesPanel.hidden=false;
+ if(origin)comparisonOrigin=origin;
  const model=catalog[index], source=photoLinks(model);
  const img=q('#choice-image');
  img.alt='Nike Air Force 1 ’07 · '+model.title+' · '+model.sku;
@@ -783,46 +783,19 @@ function chooseComparison(index,move=false){
  }
 }
 function returnToDesigns(){
- comparison=-1;resultsPanel.hidden=true;pickerPanel.hidden=false;
- q('#offers').replaceChildren();renderDesigns();
- q('#design-heading').focus({preventScroll:true});
- q('#precios').scrollIntoView({block:'start'});
+ comparison=-1;pricesPanel.hidden=true;q('#offers').replaceChildren();
+ const target=comparisonOrigin?.isConnected?comparisonOrigin:studioSearch;
+ const hash=target.closest('#catalogo')?'#catalogo':'#estudio';
+ history.replaceState(null,'',hash);
+ target.focus({preventScroll:true});target.scrollIntoView({block:'center'});
+ comparisonOrigin=null;
 }
 function mutedPhoto(img){img.hidden=true;img.parentElement.classList.add('original-image-missing');}
-function renderDesigns(){
- const term=normalize(compareSearch.value), group=compareGroup.value;
- const matched=catalog.map((m,i)=>[m,i]).filter(([m])=>(!group||m.group===group)&&term.split(/\s+/).every(t=>normalize(m.title+' '+m.sku+' '+m.group).includes(t)));
- const full=Boolean(term||group||showAllDesigns);
- const visible=full?matched:matched.slice(0,6);
- compareGrid.replaceChildren();
- for(const [m,i] of visible){
-  const li=el('li');
-  const button=el('button',null,'design-button');button.type='button';
-  button.setAttribute('aria-label','Ver tiendas de '+m.title+', '+m.group+', '+m.sku);
-  const cover=el('span',null,'design-picture'),img=el('img');
-  img.alt='';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>mutedPhoto(img));
-  cover.append(img,el('span','Sin foto disponible','real-image-fallback'));
-  setOriginalImage(img,photoLinks(m)?.photo);
-  const text=el('span',null,'design-label');text.append(el('small',m.group+' · '+m.sku),el('strong',m.title));
-  const arrow=el('span','↗','design-arrow');arrow.setAttribute('aria-hidden','true');
-  button.append(cover,text,arrow);li.append(button);compareGrid.append(li);
-  button.addEventListener('click',()=>chooseComparison(i,true));
- }
- q('#design-count').textContent=matched.length===0?'Sin referencias para esta búsqueda.':visible.length+' de '+matched.length+' diseños';
- compareMore.hidden=full||matched.length<=visible.length;
- compareMore.textContent='Ver los '+matched.length+' diseños';
-}
 q('#choice-image').addEventListener('error',e=>mutedPhoto(e.currentTarget));
-compareSearch.addEventListener('input',renderDesigns);
-compareGroup.addEventListener('change',renderDesigns);
-compareMore.addEventListener('click',()=>{
- showAllDesigns=true;renderDesigns();
- compareGrid.children[6]?.querySelector('button').focus();
-});
 q('#change-design').addEventListener('click',returnToDesigns);
 q('.studio-deal-link').addEventListener('click',event=>{
  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- event.preventDefault();history.replaceState(null,'','#precios');chooseComparison(active,true);
+ event.preventDefault();history.replaceState(null,'','#precios');chooseComparison(active,true,event.currentTarget);
 });
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const search=q('#catalog-search'),gender=q('#catalog-group'),grid=q('#catalog-items');
@@ -840,7 +813,7 @@ function showCatalog(){
   content.append(el('p',shops.length?((shops.length>1?'Desde ':'')+price+' · '+shops.length+(shops.length===1?' tienda consultada':' tiendas consultadas')+(shops.some(s=>s[2]===min&&/^(Privalia|Private Sport Shop)$/.test(s[0]))?' · Precio de socio':'')):'Ahora sin oferta vigente','catalog-cost'));
   const anchor=el('a',shops.length>1?'Comparar precios':shops.length?'Ver precio consultado':'Ver referencia','catalog-link');anchor.href='#precios';
   anchor.setAttribute('aria-label',anchor.textContent+' de '+m.sku);
-  anchor.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();history.replaceState(null,'','#precios');chooseComparison(i,true);});
+  anchor.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();history.replaceState(null,'','#precios');chooseComparison(i,true,event.currentTarget);});
   const actions=el('div',null,'catalog-actions'), links=photoLinks(m);
   if(links?.photo){
    const imageLink=externalPhoto('Abrir foto original ↗︎',links.photo,'catalog-original');
@@ -924,5 +897,7 @@ function selectModel(i){
  openHeroPhotos(m,i);
 }
 size.addEventListener('change',renderOffers);
-renderStudioChoices();selectModel(0);showCatalog();renderDesigns();
+renderStudioChoices();selectModel(0);showCatalog();
+function openPriceHash(){if(location.hash==='#precios'&&pricesPanel.hidden)chooseComparison(active,true);}
+window.addEventListener('hashchange',openPriceHash);openPriceHash();
 
