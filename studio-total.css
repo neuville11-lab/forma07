@@ -47,3 +47,16 @@
 .studio-front .original-hero-media img,.studio-front .studio-thumb img{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;max-width:none;object-fit:contain}
 .studio-front .angle-link{width:100%;min-width:0;height:52px;aspect-ratio:auto}
 .studio-front .angle-link img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px)}
+
+/* Normalize the visible subject in a stable frame without stretching the image. */
+@supports (width:1cqw) and (height:1cqh){
+ .shoe-frame{position:relative;container-type:size;overflow:hidden;--shoe-fit-width:79cqw;--shoe-fit-height:78cqh}
+ .shoe-frame.studio-thumb,.shoe-frame.angle-link{--shoe-fit-height:74cqh}
+ .shoe-frame.catalog-real-cover{--shoe-fit-height:77cqh}
+ .studio-front .shoe-frame>img,.shoe-frame.catalog-real-cover>img,.shoe-frame.choice-picture>img{
+  position:absolute;inset:auto;left:50%;top:50%;
+  width:min(calc(var(--subject-width) * var(--shoe-fit-width)),calc(var(--subject-height) * var(--shoe-fit-height)));
+  height:auto;max-width:none;min-width:0;min-height:0;padding:0;
+  object-fit:contain;transform:translate(var(--subject-x),var(--subject-y))
+ }
+}

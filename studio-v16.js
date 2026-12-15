@@ -685,8 +685,20 @@ const photoHosts=new Set(['static.nike.com','www.nike.sa','asset.snipes.com','i1
 function originalSource(value){
  try{const u=new URL(value);return u.protocol==='https:'&&photoHosts.has(u.hostname)?u.href:'';}catch{return '';}
 }
+// Preserve the original shoe photograph; frame the photographed subject, not its surrounding whitespace.
+const photoFrames=new Map(Object.entries(globalThis.FORMA07_FRAMING||{}).map(([url,frame])=>[originalSource(url),frame]));
 function setOriginalImage(img,src){
- const parent=img.parentElement, url=originalSource(src);
+ const parent=img.parentElement, url=originalSource(src), framing=photoFrames.get(url);
+ parent.classList.toggle('shoe-frame',Boolean(framing));
+ if(framing){
+  const [aspect,left,top,right,bottom]=framing;
+  img.style.setProperty('--subject-width',String(1/(right-left)));
+  img.style.setProperty('--subject-height',String(aspect/(bottom-top)));
+  img.style.setProperty('--subject-x',`${-50*(left+right)}%`);
+  img.style.setProperty('--subject-y',`${-50*(top+bottom)}%`);
+ }else{
+  for(const name of ['--subject-width','--subject-height','--subject-x','--subject-y'])img.style.removeProperty(name);
+ }
  img.hidden=!url;
  parent.classList.toggle('original-image-missing',!url);
  if(url)img.src=url;else img.removeAttribute('src');
@@ -718,8 +730,8 @@ function openHeroPhotos(m,i){
  }
  album.forEach((src,n)=>{
   const button=el('button',null,'angle-link');button.type='button';button.setAttribute('aria-label','Ver foto '+(n+1)+' de '+m.sku);
-  const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.src=src;img.addEventListener('error',()=>img.hidden=true);
-  button.append(img,el('span',String(n+1)));button.addEventListener('click',()=>showAngle(n));angleLinks.append(button);
+  const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>img.hidden=true);
+  button.append(img,el('span',String(n+1)));setOriginalImage(img,src);button.addEventListener('click',()=>showAngle(n));angleLinks.append(button);
  });
  angleLinks.hidden=album.length<2;showAngle(0);
 }
