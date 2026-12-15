@@ -60,3 +60,15 @@
   object-fit:contain;transform:translate(var(--subject-x),var(--subject-y))
  }
 }
+
+/* Keep observed sizes prominent and separate from unverified stock. */
+.offer-sizes{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .75rem;margin-top:.12rem;padding:.58rem .6rem;border-radius:8px;background:#eef5eb;color:#17453a;font-size:.81rem}
+.offer-sizes strong{font-weight:780;line-height:1.2}
+.offer-size-chips{display:flex;flex-wrap:wrap;gap:.34rem;list-style:none;padding:0;margin:0}
+.offer-size-chip{display:grid;place-items:center;min-width:2.1rem;min-height:1.85rem;padding:.2rem .38rem;background:#fff;border:1px solid #a7c3af;border-radius:6px;color:#163d34;font-size:.83rem;font-weight:720;font-variant-numeric:tabular-nums}
+.offer-size-selected{background:#064f4e;color:white;border-color:#064f4e;outline:1px solid #064f4e;outline-offset:1px}
+.offer-size-selected::before{content:'✓';margin-right:.16rem}
+.offer-size-selected{display:flex;justify-content:center;align-items:center}
+.offer-sizes-unknown{color:#4d625b;background:#f2f2eb}
+.offer-sizes-unknown span{font-size:.77rem}
+@media(max-width:670px){.offer-sizes{gap:.42rem;padding:.55rem .5rem}.offer-sizes strong{width:100%}.offer-size-chip{min-height:1.9rem}}

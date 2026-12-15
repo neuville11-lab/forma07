@@ -872,6 +872,22 @@ function offerMetric(label,value,cls){
  const node=el('div',null,'offer-metric '+cls);
  node.append(el('small',label),el('strong',value));return node;
 }
+function offerSizes(available,wanted=""){
+ const row=el('div',null,'offer-sizes');
+ if(!available?.length){
+  row.classList.add('offer-sizes-unknown');
+  row.append(el('strong','Tallas EU sin comprobar'),el('span',wanted?'Confirma la '+wanted.replace('.',',')+' en la tienda.':'Consulta la disponibilidad en la tienda.'));
+  return row;
+ }
+ row.append(el('strong','Tallas EU disponibles al consultar'));
+ const chips=el('ul',null,'offer-size-chips');chips.setAttribute('aria-label','Tallas EU disponibles al consultar');
+ [...new Set(available)].sort((a,b)=>Number(a)-Number(b)).forEach(talla=>{
+  const selected=talla===wanted,chip=el('li',talla.replace('.',','),'offer-size-chip');
+  if(selected){chip.classList.add('offer-size-selected');chip.setAttribute('aria-label','Talla '+talla.replace('.',',')+', tu selección');}
+  chips.append(chip);
+ });
+ row.append(chips);return row;
+}
 function renderOffers(){
  if(comparison<0)return;
  const m=catalog[comparison],wanted=size.value,shops=currentShops(m);renderVisualMatch(m);q('#price-title').textContent=m.title;q('#price-sku').textContent=m.sku;
@@ -880,7 +896,10 @@ function renderOffers(){
  const visibleOffers=shops.filter(s=>!wanted||!productSizes(s)||productSizes(s).includes(wanted));
  if(wanted&&visibleOffers.length!==shops.length)q('#price-note').textContent='Talla EU '+wanted.replace('.',',')+': se ocultan las ofertas que no mostraban esa talla. Confirma la disponibilidad en la tienda.';
  if(visibleOffers.length===0 && shops.length)list.append(el('li','No hay un precio consultado para esta talla. Prueba otra talla.','price-note'));
- visibleOffers.sort((a,b)=>a[2]-b[2]).forEach(([name,initials,price,url,ship,available,until],index)=>{
+ visibleOffers.sort((a,b)=>a[2]-b[2]).forEach((offer,index)=>{
+  const [name,initials,price,url,ship]=offer;
+  const until=offer.slice(6).find(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(x));
+  const availability=productSizes(offer);
   const li=el('li',null,'offer'),merchant=el('div',null,'merchant'),icon=el('span',initials);icon.setAttribute('aria-hidden','true');merchant.append(icon,el('span',name));
   const link=el('a',wanted?'Ver talla':'Ver en tienda');link.href=safeURL(url);link.target='_blank';link.rel='noopener noreferrer';
   link.setAttribute('aria-label',(wanted?'Comprobar talla '+wanted.replace('.',',')+' en ':'Ver en ')+name+' (abre otra pestaña)');
@@ -889,12 +908,13 @@ function renderOffers(){
   if(index===0&&visibleOffers.length>1&&price<visibleOffers.at(-1)[2]){
    li.classList.add('offer-lowest');store.append(el('span','Menor precio del producto','offer-rank'));
   }
-  if(ship&&!/^Envío gratis/.test(ship))store.append(el('small',ship,'offer-condition'));
+  const condition=(ship||'').replace(/\s*·?\s*Tallas vistas:\s*.*$/i,'').trim();
+  if(condition&&!/^Envío gratis/.test(condition))store.append(el('small',condition,'offer-condition'));
   if(until)store.append(el('small','Campaña hasta el '+new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'Europe/Madrid'}).format(new Date(until)),'offer-condition'));
   const [totalLabel,total]=estimateDelivery(name,price);
   const metrics=el('div',null,'offer-metrics');
   metrics.append(offerMetric('Producto',euro.format(price),'offer-product'),offerMetric('Envío',postalFor(name,price),'offer-delivery'),offerMetric(totalLabel,total,'offer-total'));
-  li.append(store,metrics,link);list.append(li);
+  li.append(store,metrics,link,offerSizes(availability,wanted));list.append(li);
  });
 }
 function selectModel(i){
