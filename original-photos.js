@@ -1,5 +1,10 @@
 /* Verified exact retailer links. No product images are loaded or copied by the site. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "IV5732-100": {
+    "photo": "https://assets.footlocker.com/is/image/FLDM/314109774704_01?fmt=webp-alpha&bfc=on&wid=500&hei=500",
+    "gallery": "https://www.footlocker.es/es/product/~/314109774704.html",
+    "source": "Foot Locker"
+  },
   "IX0349-100": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/7cbc6fc3-a7b9-4eed-922f-1a864571c4ee/AIR+FORCE+1+07%27+TECH+ESS.png",
     "gallery": "https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp/IX0349-100",

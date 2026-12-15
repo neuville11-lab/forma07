@@ -588,12 +588,76 @@ function postalFor(name,price){
  return 'Importe a confirmar en la tienda';
 }
 const currentShops=m=>m.shops.filter(s=>s[0]!=='Dooers Sneakers'&&!(m.sku==='IV5197-200'&&s[0]==='Nike')&&(!s[6]||Date.now()<Date.parse(s[6]))&&(!s[7]||Date.now()<Date.parse(s[7])));
+const footLockerDec15={
+ "FJ4146-117": [
+  "Foot Locker",
+  "FL",
+  95,
+  "https://www.footlocker.es/es/product/~/314109249004.html",
+  "Tallas vistas: 40 / 40,5 / 41 / 44 / 44,5 / 45 / 46 / 47,5",
+  [
+   "40",
+   "40.5",
+   "41",
+   "44",
+   "44.5",
+   "45",
+   "46",
+   "47.5"
+  ]
+ ],
+ "IR8637-100": [
+  "Foot Locker",
+  "FL",
+  95,
+  "https://www.footlocker.es/es/product/~/315350114302.html",
+  "Tallas vistas: 35,5 / 36 / 36,5 / 37,5 / 38,5 / 39 / 40 / 40,5 / 41 / 42 / 42,5",
+  [
+   "35.5",
+   "36",
+   "36.5",
+   "37.5",
+   "38.5",
+   "39",
+   "40",
+   "40.5",
+   "41",
+   "42",
+   "42.5"
+  ]
+ ],
+ "IR8637-001": [
+  "Foot Locker",
+  "FL",
+  100,
+  "https://www.footlocker.es/es/product/~/315350173902.html",
+  "Tallas vistas: 35,5 / 36 / 36,5 / 38 / 38,5",
+  [
+   "35.5",
+   "36",
+   "36.5",
+   "38",
+   "38.5"
+  ]
+ ],
+ "IV5732-100": [
+  "Foot Locker",
+  "FL",
+  80,
+  "https://www.footlocker.es/es/product/~/314109774704.html",
+  "Tallas vistas: 45,5",
+  [
+   "45.5"
+  ]
+ ]
+};
 const catalog=[
  ...models.map((m,i)=>({...m,group:'Hombre',colors:[['#efede1'],['#272725'],['#eceae0','#262528']][i],shops:[...m.shops,...shopAdditions[m.sku]]})),
  ...archiveModels.map(m=>({...m,shops:[...m.shops,...(m.sku==='CT2302-002'?[privateSportOffer]:[]),...(privaliaOfferBySku[m.sku]?[privaliaOfferBySku[m.sku]]:[])]})),
  ...privateSportEditions,
- ...privaliaEditions
-];
+ ...privaliaEditions,
+ {sku:'IV5732-100',title:'Blanco / Game Royal',group:'Hombre',colors:['#f6f5f0','#244aaa'],shops:[]}
+].map(m=>footLockerDec15[m.sku]?({...m,shops:[...m.shops,footLockerDec15[m.sku]]}):m);
 function catalogueByPrice(term,group){
  return catalog.map((model,index)=>{
   const shops=currentShops(model);
