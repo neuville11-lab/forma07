@@ -821,23 +821,14 @@ function showCatalog(){
   const li=el('li',null,'catalog-card');
   const content=el('div',null,'catalog-card-body'), label=el('p',null,'catalog-code');
   label.append(el('code',m.sku),el('span',m.group));content.append(label,el('h3',m.title));
-  const price=shops.length?euro.format(min):'';
-  content.append(el('p',shops.length?((shops.length>1?'Desde ':'')+price+' · '+shops.length+(shops.length===1?' tienda consultada':' tiendas consultadas')+(shops.some(s=>s[2]===min&&/^(Privalia|Private Sport Shop)$/.test(s[0]))?' · Precio de socio':'')):'Ahora sin oferta vigente','catalog-cost'));
+  const cost=el('p',null,'catalog-cost');
+  if(shops.length)cost.append(el('span','Desde','catalog-price-prefix'),el('strong',euro.format(min),'catalog-price-value'));
+  else cost.append(el('span','Sin oferta vigente','catalog-price-empty'));
+  content.append(cost);
   const anchor=el('a',shops.length>1?'Comparar precios':shops.length?'Ver precio consultado':'Ver referencia','catalog-link');anchor.href='#precios';
   anchor.setAttribute('aria-label',anchor.textContent+' de '+m.sku);
   anchor.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();history.replaceState(null,'','#precios');chooseComparison(i,true,event.currentTarget);});
   const actions=el('div',null,'catalog-actions'), links=photoLinks(m);
-  if(links?.photo){
-   const imageLink=externalPhoto('Abrir foto original ↗︎',links.photo,'catalog-original');
-   imageLink.setAttribute('aria-label','Abrir foto original de '+m.sku+' en '+links.source);
-   actions.append(imageLink);
-  }
-  if(links?.gallery){
-   const pics=externalPhoto(links.photo?(links.galleryArticle?'Fuente en ':'Galería en ')+(links.gallerySource||links.source)+' ↗︎':'Ver fotos en '+(links.gallerySource||links.source)+' ↗︎',links.gallery,'catalog-photo-link');
-   pics.setAttribute('aria-label','Ver galería de '+m.sku+' en '+(links.gallerySource||links.source));
-   actions.append(pics);
-  }
-  if(links?.member)content.append(el('small','La galería puede requerir cuenta de socio.','gallery-fine'));
   if(originalSource(links?.photo)){
    const cover=externalPhoto('',links.photo,'catalog-real-cover');
    cover.setAttribute('aria-label','Abrir foto original de '+m.sku+' en '+links.source);
