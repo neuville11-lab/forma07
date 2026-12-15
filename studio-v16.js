@@ -696,36 +696,64 @@ stagePicture.addEventListener('error',()=>{
  stagePicture.hidden=true;
  stagePicture.parentElement.classList.add('original-image-missing');
 });
-function openHeroPhotos(m,i){
- const links=photoLinks(m), views=q('#stage-links');views.replaceChildren();
- q('#stage-index').textContent=String(i+1).padStart(2,'0');
- const first=links?.angles?.[0]||links?.photo;
- if(first)views.append(externalPhoto('Abrir foto original ↗︎',first,'photo-primary'));
- stagePicture.alt='Nike Air Force 1 ’07 · '+m.title+' · '+m.sku;
- setOriginalImage(stagePicture,first);
- if(links?.gallery)views.append(externalPhoto('Galería en '+links.source+' ↗︎',links.gallery,'photo-secondary'));
- const angleLinks=q('#photo-angles');angleLinks.replaceChildren();
- for(const [j,src] of (links?.angles||[]).slice(0,4).entries()){
-  const button=el('button','Foto '+(j+1),'angle-link');button.type='button';
-  button.setAttribute('aria-pressed',String(j===0));
-  button.setAttribute('aria-label','Ver foto '+(j+1)+' de '+m.sku);
-  button.addEventListener('click',()=>{
-   for(const b of angleLinks.children)b.setAttribute('aria-pressed',String(b===button));
-   setOriginalImage(stagePicture,src);
-   const main=views.querySelector('.photo-primary');if(main)main.href=safeURL(src);
-  });
-  angleLinks.append(button);
- }
- q('#detail-text').textContent=links?.source?'Fotos originales de '+links.source+'. Elige un ángulo para verlo aquí.':'Galería no disponible.';
+function photoAlbum(m){
+ const l=photoLinks(m);
+ return [...new Set([l?.photo,...(l?.angles||[])].map(originalSource).filter(Boolean))];
 }
-const cards=models.map((m,i)=>{
- const b=el('button',null,'model');b.type='button';b.setAttribute('aria-pressed','false');
- const swatch=el('span',null,'swatch');swatch.setAttribute('aria-hidden','true');swatch.style.setProperty('--sw',m.swatch);
- const label=el('span');label.append(el('strong',m.title),el('code',m.sku));
- b.append(swatch,label);b.addEventListener('click',()=>selectModel(i));
- q('#models').append(b);return b;
+function openHeroPhotos(m,i){
+ const links=photoLinks(m), views=q('#stage-links'), angleLinks=q('#photo-angles');
+ views.replaceChildren();angleLinks.replaceChildren();
+ q('#stage-index').textContent=String(i+1).padStart(2,'0')+' / '+String(catalog.length).padStart(2,'0');
+ const album=photoAlbum(m),label=q('#detail-text');
+ const primary=album.length?externalPhoto('Abrir foto original ↗',album[0],'photo-primary'):null;
+ if(primary)views.append(primary);
+ if(links?.gallery)views.append(externalPhoto('Galería en '+(links.gallerySource||links.source)+' ↗',links.gallery,'photo-secondary'));
+ stagePicture.alt='Nike Air Force 1 ’07 · '+m.title+' · '+m.sku;
+ function showAngle(n){
+  setOriginalImage(stagePicture,album[n]);
+  if(primary)primary.href=safeURL(album[n]);
+  for(const [k,b] of [...angleLinks.children].entries())b.setAttribute('aria-pressed',String(k===n));
+  const source=links?.anglesSource&&n>0?links.anglesSource:links?.source;
+  label.textContent=album.length>1?'Foto '+(n+1)+' de '+album.length+' · '+source:album.length?'Foto original · '+source:'Foto no disponible';
+ }
+ album.forEach((src,n)=>{
+  const button=el('button',null,'angle-link');button.type='button';button.setAttribute('aria-label','Ver foto '+(n+1)+' de '+m.sku);
+  const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.src=src;img.addEventListener('error',()=>img.hidden=true);
+  button.append(img,el('span',String(n+1)));button.addEventListener('click',()=>showAngle(n));angleLinks.append(button);
+ });
+ angleLinks.hidden=album.length<2;showAngle(0);
+}
+const studioGrid=q('#models'),studioSearch=q('#studio-search'),studioMore=q('#studio-more');
+const studioPreviewCount=6;
+let studioExpanded=false;
+function renderStudioChoices(){
+ const term=normalize(studioSearch.value);
+ const options=catalog.map((m,i)=>[m,i]).filter(([m])=>term.split(/\s+/).every(t=>normalize(m.title+' '+m.sku+' '+m.group).includes(t)));
+ const indices=term||studioExpanded?options:options.slice(0,studioPreviewCount);
+ studioGrid.replaceChildren();
+ for(const [m,i] of indices){
+  const button=el('button',null,'model');button.type='button';button.dataset.index=i;
+  button.setAttribute('aria-pressed',String(i===active));button.setAttribute('aria-label','Ver '+m.title+', '+m.sku+' en el Estudio');
+  const cover=el('span',null,'studio-thumb');const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>mutedPhoto(img));
+  cover.append(img,el('span','Sin foto','real-image-fallback'));setOriginalImage(img,photoAlbum(m)[0]);
+  const label=el('span',null,'studio-model-text');label.append(el('strong',m.title),el('code',m.sku));button.append(cover,label);studioGrid.append(button);
+  button.addEventListener('click',()=>{
+   selectModel(i);const preview=q('#visual');
+   if(preview.getBoundingClientRect().top< -100||preview.getBoundingClientRect().top>window.innerHeight-180){
+    preview.scrollIntoView({block:'start'});preview.focus({preventScroll:true});
+   }
+  });
+ }
+ q('#studio-count').textContent=options.length?indices.length+' de '+options.length+' diseños':'Ningún diseño coincide con la búsqueda.';
+ studioMore.hidden=Boolean(term)||options.length<=studioPreviewCount;
+ studioMore.textContent=studioExpanded?'Mostrar menos diseños':'Ver los '+catalog.length+' diseños';
+ studioMore.setAttribute('aria-expanded',String(studioExpanded));
+}
+studioSearch.addEventListener('input',renderStudioChoices);
+studioMore.addEventListener('click',()=>{
+ studioExpanded=!studioExpanded;renderStudioChoices();
+ if(studioExpanded)studioGrid.children[studioPreviewCount]?.focus({preventScroll:true});
 });
-
 const pickerPanel=q('#compare-picker'), resultsPanel=q('#compare-results');
 const compareSearch=q('#design-search'), compareGroup=q('#design-group'), compareGrid=q('#design-options'), compareMore=q('#design-more');
 let showAllDesigns=false;
@@ -886,9 +914,9 @@ function renderOffers(){
 }
 function selectModel(i){
  active=i;
- const m=models[i];
- document.documentElement.dataset.edition=m.edition;
- cards.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));q('#hero-sku').textContent=m.sku;
+ const m=catalog[i];
+ studioGrid.querySelectorAll('button[data-index]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===i)));
+ q('#hero-sku').textContent=m.sku;
  q('#stage-color').textContent=m.title;
  const offers=currentShops(catalog[i]).slice().sort((a,b)=>a[2]-b[2]), best=offers[0];
  q('#stage-price').textContent=best?(offers.length>1?'Desde ':'')+euro.format(best[2]):'Sin oferta';
@@ -896,10 +924,5 @@ function selectModel(i){
  openHeroPhotos(m,i);
 }
 size.addEventListener('change',renderOffers);
-selectModel(0);showCatalog();renderDesigns();
+renderStudioChoices();selectModel(0);showCatalog();renderDesigns();
 
-const conceptOriginal=q('#concept-original');
-if(conceptOriginal){
- conceptOriginal.addEventListener('error',()=>mutedPhoto(conceptOriginal));
- setOriginalImage(conceptOriginal,photoLinks(catalog[0])?.photo);
-}

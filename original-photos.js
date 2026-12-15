@@ -1,9 +1,19 @@
-/* Verified exact retailer links. No product images are loaded or copied by the site. */
+/* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
   "IV5732-100": {
     "photo": "https://assets.footlocker.com/is/image/FLDM/314109774704_01?fmt=webp-alpha&bfc=on&wid=500&hei=500",
     "gallery": "https://www.footlocker.es/es/product/~/314109774704.html",
-    "source": "Foot Locker"
+    "source": "Foot Locker",
+    "angles": [
+      "https://assets.footlocker.com/is/image/FLDM/314109774704_03?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109774704_04?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109774704_05?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109774704_06?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109774704_07?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109774704_08?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109774704_09?fmt=webp-alpha&bfc=on&wid=400&hei=400"
+    ],
+    "anglesSource": "Foot Locker"
   },
   "IX0349-100": {
     "photo": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/7cbc6fc3-a7b9-4eed-922f-1a864571c4ee/AIR+FORCE+1+07%27+TECH+ESS.png",
@@ -106,7 +116,17 @@ globalThis.FORMA07_ORIGINALS = Object.freeze({
   "FJ4146-117": {
     "photo": "https://assets.footlocker.com/is/image/FLDM/314109249004_01?fmt=webp-alpha&bfc=on&wid=500&hei=500",
     "gallery": "https://www.footlocker.es/es/product/~/314109249004.html",
-    "source": "Foot Locker"
+    "source": "Foot Locker",
+    "angles": [
+      "https://assets.footlocker.com/is/image/FLDM/314109249004_01?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109249004_03?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109249004_04?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109249004_05?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109249004_06?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109249004_07?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/314109249004_08?fmt=webp-alpha&bfc=on&wid=400&hei=400"
+    ],
+    "anglesSource": "Foot Locker"
   },
   "FJ4146-303": {
     "photo": "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02627992_1/Air-Force-1-'07",
@@ -144,7 +164,15 @@ globalThis.FORMA07_ORIGINALS = Object.freeze({
     "photo": "https://static.nike.com/a/images/q_auto:eco/t_product_v1/f_auto/dpr_1.0/h_386,c_limit/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/c35df613-6ff1-4454-bb77-9474ea876928/W+AIR+FORCE+1+%2707.png",
     "gallery": "https://www.nike.com/fr/a/comment-porter-pantalon-cargo",
     "source": "Nike",
-    "galleryArticle": true
+    "galleryArticle": true,
+    "angles": [
+      "https://assets.footlocker.com/is/image/FLDM/315350114302_01?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/315350114302_03?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/315350114302_04?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/315350114302_05?fmt=webp-alpha&bfc=on&wid=400&hei=400",
+      "https://assets.footlocker.com/is/image/FLDM/315350114302_06?fmt=webp-alpha&bfc=on&wid=400&hei=400"
+    ],
+    "anglesSource": "Foot Locker"
   },
   "IV6039-001": {
     "photo": "https://static.nike.com/a/images/q_auto:eco/t_product_v1/f_auto/dpr_1.0/h_599,c_limit/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3b75b1c2-7cc3-42a2-bfc9-6662f8a8c795/WMNS+AIR+FORCE+1+%2707.png",
