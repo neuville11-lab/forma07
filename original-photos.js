@@ -136,9 +136,10 @@ globalThis.FORMA07_ORIGINALS = Object.freeze({
     "gallerySource": "Privalia"
   },
   "IR8637-100": {
-    "photo": "https://images.footlocker.com/is/image/EBFL2/315350114302",
-    "gallery": "https://www.footlocker.es/product/model/nike-air-force-1-07-florette-mujer-zapatillas/213641.html",
-    "source": "Foot Locker"
+    "photo": "https://static.nike.com/a/images/q_auto:eco/t_product_v1/f_auto/dpr_1.0/h_386,c_limit/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/c35df613-6ff1-4454-bb77-9474ea876928/W+AIR+FORCE+1+%2707.png",
+    "gallery": "https://www.nike.com/fr/a/comment-porter-pantalon-cargo",
+    "source": "Nike",
+    "galleryArticle": true
   },
   "IV6039-001": {
     "photo": "https://static.nike.com/a/images/q_auto:eco/t_product_v1/f_auto/dpr_1.0/h_599,c_limit/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3b75b1c2-7cc3-42a2-bfc9-6662f8a8c795/WMNS+AIR+FORCE+1+%2707.png",
