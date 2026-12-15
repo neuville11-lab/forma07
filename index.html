@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es" data-edition="white">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11130e"><meta name="description" content="Forma 07, un estudio interactivo e independiente de las Air Force 1 ’07. Cambia de color, amplía los detalles y compara precios en España."><title>Forma 07 — Archivo de calle</title><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="stylesheet" href="editorial.css?v=3"><link rel="stylesheet" href="catalog-v4.css"><link rel="stylesheet" href="shipping-v8.css"><script src="studio-v8.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11130e"><meta name="description" content="Forma 07, un estudio interactivo e independiente de las Air Force 1 ’07. Cambia de color, amplía los detalles y compara precios en España."><title>Forma 07 — Archivo de calle</title><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="stylesheet" href="editorial.css?v=3"><link rel="stylesheet" href="catalog-v4.css"><link rel="stylesheet" href="shipping-v8.css"><link rel="stylesheet" href="orbit-v2.css"><script src="catalog-art.js" defer></script><script src="studio-v9.js" defer></script><script src="store-logos.js" defer></script><script src="orbit-v2.js" defer></script></head>
 <body>
 <a class="skip" href="#estudio">Ir a la galería</a>
 <header class="wrap mast"><a class="wordmark" href="#" aria-label="Forma 07, inicio">forma<sup>07</sup><i></i></a><span class="mast-note">ARCHIVO DE CALLE</span><nav aria-label="Principal"><a href="#estudio">Estudio</a><a href="#precios">Tiendas</a><a href="#catalogo">Catálogo</a></nav></header>
@@ -25,8 +25,14 @@
   <aside class="gallery-side" aria-label="Color y detalles">
    <div class="pick"><p class="eyebrow">Cambia el ambiente</p><div class="models" id="models" role="group" aria-label="Elegir color de la zapatilla"></div></div>
    <div class="detail" id="detail" aria-live="polite"><p class="eyebrow" id="detail-label">De cerca</p><h2 id="detail-title">La zapatilla, no la ficha.</h2><p id="detail-text">Toca un punto para ampliar la puntera, los cordones o la suela.</p></div>
+   <div class="orbit-card"><span class="orbit-kicker">MODELO INTERACTIVO · 360°</span><button class="orbit-trigger" type="button" id="open-orbit" aria-haspopup="dialog" aria-controls="orbit-dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.8 21 8v8l-9 5.2L3 16V8l9-5.2Z"/><path d="m3 8 9 5.2L21 8M12 13.2v8"/></svg><span>Girar en 3D</span><span aria-hidden="true">↗</span></button><small>Gira, acerca y mira la suela.</small></div>
   </aside>
  </div>
+ <dialog id="orbit-dialog" class="orbit-dialog" aria-labelledby="orbit-title">
+  <header class="orbit-head"><div><p class="orbit-kicker">ESTUDIO · MODELO INTERACTIVO</p><h2 id="orbit-title">Air Force 1 · Vista 3D</h2></div><button type="button" id="close-orbit" class="orbit-close" aria-label="Cerrar visor 3D" autofocus>×</button></header>
+  <div id="orbit-slot" class="orbit-slot"><p id="orbit-status" role="status"></p></div><div class="orbit-angles" role="group" aria-label="Cambiar ángulo en 3D"><button type="button" data-orbit="left" disabled aria-label="Girar a la izquierda">←</button><button type="button" data-orbit="right" disabled aria-label="Girar a la derecha">→</button><button type="button" data-orbit="top" disabled>Desde arriba</button><button type="button" data-orbit="sole" disabled>Ver suela</button><button type="button" data-orbit="reset" disabled>Restablecer</button></div>
+  <footer class="orbit-foot"><p>Arrastra en horizontal o en vertical. Usa la rueda o pellizca para acercar. El modelo es orientativo y no cambia con el color seleccionado.</p><p><a href="https://sketchfab.com/3d-models/air-force1-9497c5d927b04f2281e86a0777784177" target="_blank" rel="noopener noreferrer">Modelo de kiria_d (kirilldrac78)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://github.com/hardikverma22/shoe-forge" target="_blank" rel="noopener noreferrer">Versión optimizada por Shoe Forge</a></p></footer>
+ </dialog>
 </section>
 <section class="interlude" aria-labelledby="motto">
  <div class="wrap inter-inner"><p class="eyebrow">El criterio Forma 07</p><h2 id="motto">Mismo par.<br><em>No cualquier precio.</em></h2><p>Un nombre casi idéntico no significa el mismo modelo. Comparamos por referencia para no mezclar las ’07 con una LV8, una Mid o una talla infantil.</p></div>
@@ -44,7 +50,7 @@
  </div>
  <p id="catalog-empty" hidden>No hay referencias para esa búsqueda. Prueba otro color o código.</p>
  <ul class="catalog-items" id="catalog-items" aria-label="Referencias de Air Force 1 ’07"></ul>
- <p class="catalog-note">Las muestras de color son orientativas. Consulta las fotos y disponibilidad en la ficha de cada tienda.</p>
+ <p class="catalog-note">Las imágenes del catálogo son ilustrativas. Usa «Fotos en tienda» para comprobar el acabado y la disponibilidad.</p>
 </section>
 </main>
 <footer><div class="wrap foot"><a class="wordmark" href="#">forma<sup>07</sup><i></i></a><p>Escaparate independiente. No afiliado a Nike.<br>Los enlaces actuales no generan comisión.</p></div></footer>
