@@ -26,7 +26,7 @@ async function boot(){
  const {url,publicKey}=window.rentavioGananciasConfig;
  client=window.supabase.createClient(url,publicKey,{auth:{flowType:"pkce",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storage:sessionStorage,storageKey:"forma07-radar-session"}});
  $("login-button").disabled=false;
- $("login-button").onclick=async()=>{try{$("login-button").disabled=true;status("Abriendo Google…");const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:new URL("./",location.href).href,queryParams:{prompt:"select_account"}}});if(error)throw error;}catch{gate("No se pudo abrir Google. Comprueba el acceso de Forma 07.");}};
+ $("login-button").onclick=async()=>{try{$("login-button").disabled=true;status("Abriendo Google…");sessionStorage.setItem("forma07-radar-oauth","1");const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:new URL("./",location.href).href,queryParams:{prompt:"select_account"}}});if(error)throw error;}catch{gate("No se pudo abrir Google. Comprueba el acceso de Forma 07.");}};
  $("logout").onclick=async()=>{try{await client.auth.signOut({scope:"local"});}finally{gate("Sesión cerrada.");}};
  client.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){gate("Sesión cerrada.");return;}if(event==="INITIAL_SESSION"||event==="SIGNED_IN")setTimeout(()=>void sync(),0);});
 }
