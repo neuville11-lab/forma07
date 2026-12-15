@@ -1,0 +1,21 @@
+name: Radar smoke
+on:
+  pull_request:
+    paths:
+      - 'radar/**'
+      - 'tests/radar-smoke.mjs'
+      - '.github/workflows/radar-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  radar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node --check radar/auth.js && node tests/radar-smoke.mjs
