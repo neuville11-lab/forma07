@@ -9,6 +9,8 @@ const models=[
 
 const shopAdditions={
   "CW2288-111": [
+    ["Gorilla Outlet","GO",91,"https://www.gorillaoutlet.es/product/zapatillas-nike-air-force-1-07-cw2288-111-originales-caja-original-p-0194500874923","Último par al consultar · EU 42",["42"],null,"2026-12-17T20:00:00+01:00"],
+    ["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-111","Tallas vistas: 38,5 / 45,5 / 46",["38.5","45.5","46"]],
     [
       "11teamsports",
       "11",
@@ -39,6 +41,7 @@ const shopAdditions={
     ]
   ],
   "CW2288-001": [
+    ["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-001","Talla vista: 38,5",["38.5"]],
     [
       "SNIPES",
       "SN",
@@ -62,6 +65,7 @@ const shopAdditions={
     ]
   ],
   "CT2302-100": [
+    ["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ct2302-100","Tallas vistas: 38,5 / 39 / 40 / 40,5 / 46 / 47,5",["38.5","39","40","40.5","46","47.5"]],
     [
       "Dooers Sneakers",
       "DS",
@@ -571,6 +575,8 @@ const privaliaOfferBySku={"CT2302-002":["Privalia","PR",49.99,"https://es.prival
 const shopSizes={"8041580":["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5"],"8041591":["38.5","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46"],"8046580":["40","40.5","41","42.5","43","44","44.5","45","45.5","46","47"]};
 const productSizes=s=>s[5]||Object.entries(shopSizes).find(([key])=>s[3].includes('color='+key))?.[1];
 function postalFor(name,price){
+ if(name==='Gorilla Outlet')return '0 € según ficha · confirma en cesta';
+ if(name==='NOIRFONCE')return '0 € estándar en Península';
  if(name==='Nike')return price>=99?'0 € estándar':'5 € sin cuenta · 0 € Nike Member';
  if(name==='Foot Locker')return '5,49 € sin FLX · 0 € con FLX';
  if(name==='11teamsports')return '0 € estándar';
@@ -581,7 +587,7 @@ function postalFor(name,price){
  if(name==='Private Sport Shop')return 'Importe a confirmar en la tienda';
  return 'Importe a confirmar en la tienda';
 }
-const currentShops=m=>m.shops.filter(s=>s[0]!=='Dooers Sneakers'&&!(m.sku==='IV5197-200'&&s[0]==='Nike')&&(!s[6]||Date.now()<Date.parse(s[6])));
+const currentShops=m=>m.shops.filter(s=>s[0]!=='Dooers Sneakers'&&!(m.sku==='IV5197-200'&&s[0]==='Nike')&&(!s[6]||Date.now()<Date.parse(s[6]))&&(!s[7]||Date.now()<Date.parse(s[7])));
 const catalog=[
  ...models.map((m,i)=>({...m,group:'Hombre',colors:[['#efede1'],['#272725'],['#eceae0','#262528']][i],shops:[...m.shops,...shopAdditions[m.sku]]})),
  ...archiveModels.map(m=>({...m,shops:[...m.shops,...(m.sku==='CT2302-002'?[privateSportOffer]:[]),...(privaliaOfferBySku[m.sku]?[privaliaOfferBySku[m.sku]]:[])]})),
@@ -778,7 +784,7 @@ function renderVisualMatch(m){
  else link.removeAttribute('href');
 }
 function estimateDelivery(name,price){
- const known={ '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''],
+ const known={ '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'NOIRFONCE':[0,''], 'Gorilla Outlet':[0,''],
   'Foot Locker':[5.49,' sin FLX'], Footshop:[5.49,' mínimo'], Privalia:[3.95,' mínimo'] };
  const info=name==='Nike'?[price>=99?0:5,price>=99?'':' sin cuenta']:known[name];
  if(!info)return ['Total con envío','Por confirmar'];
@@ -792,7 +798,7 @@ function offerMetric(label,value,cls){
 function renderOffers(){
  if(comparison<0)return;
  const m=catalog[comparison],wanted=size.value,shops=currentShops(m);renderVisualMatch(m);q('#price-title').textContent=m.title;q('#price-sku').textContent=m.sku;
- q('#price-note').textContent=wanted?'Talla EU '+wanted.replace('.',',')+': stock no verificado. Compruébalo en la ficha de cada tienda.':shops.length===0?'Sin ofertas vigentes para esta referencia.':shops.length===1?'1 tienda consultada para esta referencia. Confirma la talla en la tienda.':shops.length+' tiendas, de menor a mayor precio del producto. Stock por talla no verificado.';
+ q('#price-note').textContent=wanted?'Talla EU '+wanted.replace('.',',')+': confirma la disponibilidad en cada tienda.':shops.length===0?'Sin ofertas vigentes para esta referencia.':shops.length===1?'1 tienda consultada para esta referencia. Confirma la talla en la tienda.':shops.length+' tiendas, de menor a mayor precio del producto. Confirma la disponibilidad en cada tienda.';
  const list=q('#offers');list.replaceChildren();
  const visibleOffers=shops.filter(s=>!wanted||!productSizes(s)||productSizes(s).includes(wanted));
  if(wanted&&visibleOffers.length!==shops.length)q('#price-note').textContent='Talla EU '+wanted.replace('.',',')+': se ocultan las ofertas que no mostraban esa talla. Confirma la disponibilidad en la tienda.';
