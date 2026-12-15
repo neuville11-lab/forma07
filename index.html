@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es" data-edition="white">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11130e"><meta name="description" content="Forma 07, un estudio interactivo e independiente de las Air Force 1 ’07. Cambia de color, amplía los detalles y compara precios en España."><title>Forma 07 — Archivo de calle</title><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="stylesheet" href="editorial.css?v=3"><link rel="stylesheet" href="catalog-v4.css"><link rel="stylesheet" href="shipping-v8.css"><link rel="stylesheet" href="catalog-photos-v10.css"><script src="catalog-art.js" defer></script><script src="studio-v10.js" defer></script><script src="store-logos.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11130e"><meta name="description" content="Forma 07, un estudio interactivo e independiente de las Air Force 1 ’07. Consulta las fotos originales por referencia y compara precios en España."><title>Forma 07 — Archivo de calle</title><link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="stylesheet" href="editorial.css?v=3"><link rel="stylesheet" href="catalog-v4.css"><link rel="stylesheet" href="shipping-v8.css"><link rel="stylesheet" href="original-photos-v11.css"><script src="original-photos.js" defer></script><script src="studio-v11.js" defer></script><script src="store-logos.js" defer></script></head>
 <body>
 <a class="skip" href="#estudio">Ir a la galería</a>
 <header class="wrap mast"><a class="wordmark" href="#" aria-label="Forma 07, inicio">forma<sup>07</sup><i></i></a><span class="mast-note">ARCHIVO DE CALLE</span><nav aria-label="Principal"><a href="#estudio">Estudio</a><a href="#precios">Tiendas</a><a href="#catalogo">Catálogo</a></nav></header>
@@ -11,20 +11,13 @@
   <div class="ex-copy"><p>No mires solo el precio.<br> Mira primero el par.</p><a class="text-link" href="#precios">Ir a las tiendas</a></div>
  </div>
  <div class="gallery">
-  <figure class="frame photo-mode" id="visual">
-   <div class="stage" id="stage"><div class="stage-grid" aria-hidden="true"></div><img id="render" src="edition-white.webp" fetchpriority="high" alt="Air Force 1 ’07 blancas, ilustración editorial" width="1320" height="880"></div>
-   <div class="frame-top"><span class="frame-label" id="stage-color">Blanco / Blanco</span><button type="button" class="view-button" id="toggle-view" aria-pressed="false" aria-controls="stage"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5m-9.5-12v5m-2.5-2.5h5"/></svg><span>Ver de cerca</span></button></div>
-   <div class="pins" id="pins" role="group" aria-label="Detalles de la zapatilla">
-    <button class="pin pin-toe" type="button" data-detail="toe" aria-pressed="false" aria-label="Detalle de la puntera"><span>+</span></button>
-    <button class="pin pin-lace" type="button" data-detail="lace" aria-pressed="false" aria-label="Detalle de los cordones"><span>+</span></button>
-    <button class="pin pin-sole" type="button" data-detail="sole" aria-pressed="false" aria-label="Detalle de la suela"><span>+</span></button>
-   </div>
-   <div class="stage-controls" id="stage-controls" role="group" aria-label="Elegir el detalle ampliado" hidden><button type="button" data-zoom="toe" aria-pressed="false">Puntera</button><button type="button" data-zoom="lace" aria-pressed="false">Cordones</button><button type="button" data-zoom="sole" aria-pressed="false">Suela</button></div>
-   <figcaption class="frame-bottom"><span id="stage-note">Imagen editorial · No oficial</span><code id="hero-sku">CW2288-111</code></figcaption>
+  <figure class="frame original-stage" id="visual">
+   <div class="original-stage-inner"><span class="original-index" id="stage-index" aria-hidden="true">01</span><div class="original-stage-copy"><p class="eyebrow">01—03 / ARCHIVO DE COLOR</p><h2 id="stage-color">Blanco / Blanco</h2><p>La foto del producto, tal como la publicó la tienda.</p><div id="stage-links" class="stage-links"></div></div></div>
+   <figcaption class="frame-bottom"><span>FOTOGRAFÍA EN SU WEB DE ORIGEN</span><code id="hero-sku">CW2288-111</code></figcaption>
   </figure>
   <aside class="gallery-side" aria-label="Color y detalles">
    <div class="pick"><p class="eyebrow">Cambia el ambiente</p><div class="models" id="models" role="group" aria-label="Elegir color de la zapatilla"></div></div>
-   <div class="detail" id="detail" aria-live="polite"><p class="eyebrow" id="detail-label">De cerca</p><h2 id="detail-title">La zapatilla, no la ficha.</h2><p id="detail-text">Toca un punto para ampliar la puntera, los cordones o la suela.</p></div>
+   <div class="detail" id="detail"><p class="eyebrow">FOTOS ORIGINALES</p><h2>Otros ángulos</h2><p id="detail-text" aria-live="polite"></p><div id="photo-angles" class="photo-angles"></div></div>
   </aside>
  </div>
 </section>
@@ -44,7 +37,7 @@
  </div>
  <p id="catalog-empty" hidden>No hay referencias para esa búsqueda. Prueba otro color o código.</p>
  <ul class="catalog-items" id="catalog-items" aria-label="Referencias de Air Force 1 ’07"></ul>
- <p class="catalog-note">Las imágenes del catálogo son ilustrativas. Usa «Ver fotos originales» para comprobar el acabado en la ficha de la tienda.</p>
+ <p class="catalog-note">Los enlaces de fotos abren el archivo o la galería original de la tienda. Los precios se consultan por separado.</p>
 </section>
 </main>
 <footer><div class="wrap foot"><a class="wordmark" href="#">forma<sup>07</sup><i></i></a><p>Escaparate independiente. No afiliado a Nike.<br>Los enlaces actuales no generan comisión.</p></div></footer>
