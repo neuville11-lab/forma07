@@ -1,0 +1,5 @@
+.offer .offer-cost-label{color:#425044;font-weight:700;font-size:.67rem}
+.offer .offer-shipping{grid-column:1/-1;display:flex;align-items:baseline;gap:.45rem;margin:0;padding:5px 0 0;border-top:1px solid #273c211b;color:#34443a;font-size:.75rem;line-height:1.35;overflow-wrap:anywhere}
+.offer .offer-shipping strong{font-family:inherit;font-weight:800;font-size:inherit;color:inherit;white-space:nowrap}
+.ship-policy{padding:0 12px 12px;color:#425044;font-size:.78rem}
+.ship-policy li{margin:.25rem 0}.ship-policy a{text-decoration:underline;text-underline-offset:2px}.ship-policy summary{cursor:pointer;min-height:36px;padding:8px 0}
