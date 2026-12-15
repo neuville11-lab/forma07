@@ -27,15 +27,15 @@
  const styling = document.createElement('style');
  styling.textContent = `.offers .merchant>.forma07-shop-mark:first-child {
    display:grid;place-items:center;position:relative;overflow:hidden;
-   width:32px;height:32px;flex:0 0 32px;border:1px solid #596050;
+   width:48px;height:48px;flex:0 0 48px;border:1px solid #596050;
    border-radius:6px;isolation:isolate;
  }
  .offers .merchant>.forma07-shop-mark img {position:absolute;inset:0;
    width:100%;height:100%;display:block;object-fit:contain;object-position:center;
-   background:#fff;box-sizing:border-box;padding:2px;opacity:0}
+   background:#fff;box-sizing:border-box;padding:3px;opacity:0}
  .offers .merchant>.forma07-shop-mark img.is-ready{opacity:1}
  @media(max-width:550px){.offers .merchant>.forma07-shop-mark:first-child{
-   width:24px;height:24px;flex-basis:24px;border-radius:4px;font-size:.57rem}
+   width:40px;height:40px;flex-basis:40px;border-radius:4px;font-size:.57rem}
  .offers .merchant{gap:6px;min-width:0}}
  `;
  document.head.append(styling);

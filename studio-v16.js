@@ -28,7 +28,7 @@ const shopAdditions={
     [
       "SNIPES",
       "SN",
-      119.99,
+      95.99,
       "https://www.snipes.com/es-es/p/nike-air-force-1-%2707-blanco-1727",
       "Envío gratis indicado"
     ],
@@ -850,6 +850,7 @@ function renderVisualMatch(m){
  const link=q('#visual-offer-link');
  if(url){link.href=safeURL(url);link.setAttribute('aria-label','Ver coincidencia visual de '+m.sku+' en Zalando (abre otra pestaña)');}
  else link.removeAttribute('href');
+ const extra=q('#visual-savings');if(extra){extra.replaceChildren();if(url){const card=globalThis.FORMA07_SAVINGS?.offer('Zalando',null,null);if(card)extra.append(card);}}
 }
 function estimateDelivery(name,price){
  const known={ '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'NOIRFONCE':[0,''], 'Gorilla Outlet':[0,''],
@@ -905,7 +906,9 @@ function renderOffers(){
   const [totalLabel,total]=estimateDelivery(name,price);
   const metrics=el('div',null,'offer-metrics');
   metrics.append(offerMetric('Producto',euro.format(price),'offer-product'),offerMetric('Envío',postalFor(name,price),'offer-delivery'),offerMetric(totalLabel,total,'offer-total'));
-  li.append(store,metrics,link,offerSizes(availability,wanted));list.append(li);
+  li.append(store,metrics,link,offerSizes(availability,wanted));
+  const savings=globalThis.FORMA07_SAVINGS?.offer(name,m.sku,price);if(savings)li.append(savings);
+  list.append(li);
  });
 }
 function selectModel(i){
