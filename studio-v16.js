@@ -28,7 +28,7 @@ const shopAdditions={
     [
       "SNIPES",
       "SN",
-      95.99,
+      119.99,
       "https://www.snipes.com/es-es/p/nike-air-force-1-%2707-blanco-1727",
       "Envío gratis indicado"
     ],
@@ -45,7 +45,7 @@ const shopAdditions={
     [
       "SNIPES",
       "SN",
-      95.99,
+      119.99,
       "https://www.snipes.com/es-es/p/nike-1-air-force-1-07-negro-17040",
       "Envío gratis indicado"
     ],
@@ -76,7 +76,7 @@ const shopAdditions={
     [
       "SNIPES",
       "SN",
-      95.99,
+      119.99,
       "https://www.snipes.com/es-es/p/nike-air-force-1-weiss-834",
       "Envío gratis indicado"
     ],
