@@ -631,12 +631,11 @@ const footLockerDec15={
   "FL",
   100,
   "https://www.footlocker.es/es/product/~/315350173902.html",
-  "Tallas vistas: 35,5 / 36 / 36,5 / 38 / 38,5",
+  "Tallas vistas: 35,5 / 36 / 36,5 / 38,5",
   [
    "35.5",
    "36",
    "36.5",
-   "38",
    "38.5"
   ]
  ],
