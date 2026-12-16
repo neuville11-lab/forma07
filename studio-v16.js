@@ -575,7 +575,7 @@ const privaliaOfferBySku={"CT2302-002":["Privalia","PR",49.99,"https://es.prival
 const shopSizes={"8041580":["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5"],"8041591":["38.5","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46"],"8046580":["40","40.5","41","42.5","43","44","44.5","45","45.5","46","47"]};
 const productSizes=s=>s[5]||Object.entries(shopSizes).find(([key])=>s[3].includes('color='+key))?.[1];
 function postalFor(name,price){
- if(name==='Gorilla Outlet')return '0 € según ficha · confirma en cesta';
+ if(name==='Gorilla Outlet')return 'Por confirmar en cesta';
  if(name==='NOIRFONCE')return '0 € estándar en Península';
  if(name==='Nike')return price>=99?'0 € estándar':'5 € sin cuenta · 0 € Nike Member';
  if(name==='Foot Locker')return '5,49 € sin FLX · 0 € con FLX';
@@ -778,7 +778,13 @@ function setSizes(){
  if(sizes.includes(current))size.value=current;
 }
 
-function chooseComparison(index,move=false,origin=null){
+function comparisonUrl(index,wanted=''){
+ const query=new URLSearchParams({sku:catalog[index].sku});
+ if(wanted)query.set('talla',wanted);
+ return '?'+query.toString()+'#precios';
+}
+function chooseComparison(index,move=false,origin=null,wanted){
+
  if(index<0||index>=catalog.length)return;
  comparison=index;
  pricesPanel.hidden=false;
@@ -788,7 +794,9 @@ function chooseComparison(index,move=false,origin=null){
  img.alt='Nike Air Force 1 ’07 · '+model.title+' · '+model.sku;
  setOriginalImage(img,source?.photo);
  q('#price-group').textContent=model.group;
- setSizes();renderOffers();
+ setSizes();
+ if(wanted!==undefined)size.value=[...size.options].some(o=>o.value===wanted)?wanted:'';
+ renderOffers();
  if(move){
   const title=q('#price-title');title.focus({preventScroll:true});
   q('#precios').scrollIntoView({block:'start'});
@@ -798,16 +806,17 @@ function returnToDesigns(){
  comparison=-1;pricesPanel.hidden=true;q('#offers').replaceChildren();
  const target=comparisonOrigin?.isConnected?comparisonOrigin:studioSearch;
  const hash=target.closest('#catalogo')?'#catalogo':'#estudio';
- history.replaceState(null,'',hash);
+ history.replaceState(null,'',location.pathname+hash);
  target.focus({preventScroll:true});target.scrollIntoView({block:'center'});
  comparisonOrigin=null;
 }
 function mutedPhoto(img){img.hidden=true;img.parentElement.classList.add('original-image-missing');}
 q('#choice-image').addEventListener('error',e=>mutedPhoto(e.currentTarget));
 q('#change-design').addEventListener('click',returnToDesigns);
-q('.studio-deal-link').addEventListener('click',event=>{
+const studioDeal=q('.studio-deal-link');
+studioDeal.addEventListener('click',event=>{
  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- event.preventDefault();history.replaceState(null,'','#precios');chooseComparison(active,true,event.currentTarget);
+ event.preventDefault();chooseComparison(active,true,event.currentTarget);history.replaceState(null,'',comparisonUrl(active,size.value));
 });
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const search=q('#catalog-search'),gender=q('#catalog-group'),grid=q('#catalog-items');
@@ -825,9 +834,9 @@ function showCatalog(){
   if(shops.length)cost.append(el('span','Desde','catalog-price-prefix'),el('strong',euro.format(min),'catalog-price-value'));
   else cost.append(el('span','Sin oferta vigente','catalog-price-empty'));
   content.append(cost);
-  const anchor=el('a',shops.length>1?'Comparar precios':shops.length?'Ver precio consultado':'Ver referencia','catalog-link');anchor.href='#precios';
+  const anchor=el('a',shops.length>1?'Comparar precios':shops.length?'Ver precio consultado':'Ver referencia','catalog-link');anchor.href=comparisonUrl(i);
   anchor.setAttribute('aria-label',anchor.textContent+' de '+m.sku);
-  anchor.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();history.replaceState(null,'','#precios');chooseComparison(i,true,event.currentTarget);});
+  anchor.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();chooseComparison(i,true,event.currentTarget);history.replaceState(null,'',comparisonUrl(i,size.value));});
   const actions=el('div',null,'catalog-actions'), links=photoLinks(m);
   if(originalSource(links?.photo)){
    const cover=externalPhoto('',links.photo,'catalog-real-cover');
@@ -853,10 +862,10 @@ function renderVisualMatch(m){
  const extra=q('#visual-savings');if(extra){extra.replaceChildren();if(url){const card=globalThis.FORMA07_SAVINGS?.offer('Zalando',null,null);if(card)extra.append(card);}}
 }
 function estimateDelivery(name,price){
- const known={ '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'NOIRFONCE':[0,''], 'Gorilla Outlet':[0,''],
+ const known={ '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'NOIRFONCE':[0,''],
   'Foot Locker':[5.49,' sin FLX'], Footshop:[5.49,' mínimo'], Privalia:[3.95,' mínimo'] };
  const info=name==='Nike'?[price>=99?0:5,price>=99?'':' sin cuenta']:known[name];
- if(!info)return ['Total con envío','Por confirmar'];
+ if(!info)return ['Total con envío',name==='Gorilla Outlet'?'Por confirmar en cesta':'Por confirmar'];
  const amount=euro.format((Math.round(price*100)+Math.round(info[0]*100))/100);
  return ['Total estimado'+info[1],info[1]===' mínimo'?'Desde '+amount:amount];
 }
@@ -913,6 +922,7 @@ function renderOffers(){
 }
 function selectModel(i){
  active=i;
+ studioDeal.href=comparisonUrl(i);
  const m=catalog[i];
  studioGrid.querySelectorAll('button[data-index]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===i)));
  q('#hero-sku').textContent=m.sku;
@@ -922,8 +932,19 @@ function selectModel(i){
  q('#stage-price-note').textContent=best?best[0]+' · Envío aparte'+(/Precio socio/.test(best[4])?' · Requiere cuenta':''):'Sin precio consultado vigente';
  openHeroPhotos(m,i);
 }
-size.addEventListener('change',renderOffers);
+size.addEventListener('change',()=>{
+ renderOffers();
+ if(comparison>=0&&location.hash==='#precios')history.replaceState(null,'',comparisonUrl(comparison,size.value));
+});
 renderStudioChoices();selectModel(0);showCatalog();
-function openPriceHash(){if(location.hash==='#precios'&&pricesPanel.hidden)chooseComparison(active,true);}
+function openPriceHash(){
+ if(location.hash!=='#precios'||!pricesPanel.hidden)return;
+ const query=new URLSearchParams(location.search);
+ const sku=(query.get('sku')||'').trim().toUpperCase();
+ const index=catalog.findIndex(model=>model.sku===sku);
+ const wanted=(query.get('talla')||'').trim().replace(',','.');
+ if(index>=0){selectModel(index);chooseComparison(index,true,null,wanted);}
+ else chooseComparison(active,true);
+}
 window.addEventListener('hashchange',openPriceHash);openPriceHash();
 
