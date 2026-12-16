@@ -2,8 +2,8 @@
 const q=s=>document.querySelector(s);
 const nike='https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/';
 const models=[
- {title:'Blanco / Blanco',edition:'white',swatch:'linear-gradient(135deg,#fcfbf2,#d5dbca)',sku:'CW2288-111',shops:[['Nike','NI',119.99,nike+'CW2288-111'],['Foot Locker','FL',119.99,'https://www.footlocker.es/es/product/~/314101996404.html']]},
- {title:'Negro / Negro',edition:'black',swatch:'linear-gradient(135deg,#544940,#0a0909)',sku:'CW2288-001',shops:[['Nike','NI',119.99,nike+'CW2288-001'],['Foot Locker','FL',119.99,'https://www.footlocker.es/product/model/nike-air-force-1-low-hombre-zapatillas/174087.html']]},
+ {title:'Blanco / Blanco',edition:'white',swatch:'linear-gradient(135deg,#fcfbf2,#d5dbca)',sku:'CW2288-111',shops:[['Nike','NI',119.99,nike+'CW2288-111'],['Foot Locker','FL',119.99,'https://www.footlocker.es/es/product/~/314101996404.html','Tallas consultadas en Foot Locker España',["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5"]]]},
+ {title:'Negro / Negro',edition:'black',swatch:'linear-gradient(135deg,#544940,#0a0909)',sku:'CW2288-001',shops:[['Nike','NI',119.99,nike+'CW2288-001'],['Foot Locker','FL',119.99,'https://www.footlocker.es/product/model/nike-air-force-1-low-hombre-zapatillas/174087.html','Tallas consultadas en Foot Locker España',["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]]]},
  {title:'Blanco / Negro',edition:'contrast',swatch:'linear-gradient(135deg,#f7f5eb 0 52%,#28233c 53%)',sku:'CT2302-100',shops:[['Nike','NI',119.99,nike+'CT2302-100']]}
 ];
 
