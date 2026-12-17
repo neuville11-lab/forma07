@@ -32,7 +32,7 @@ const shopAdditions={
       119.99,
       "https://www.snipes.com/es-es/p/nike-air-force-1-%2707-blanco-1727",
       "Envío gratis · Tallas consultadas",
-      ["40","40.5","41","42","43","44","44.5","45","45.5","46","48"]
+      ["40","40.5","41","42","43","44.5","45","45.5","46","48"]
     ],
     [
       "Footshop",
