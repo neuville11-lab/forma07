@@ -856,10 +856,19 @@ function showCatalog(){
 }
 search.addEventListener('input',showCatalog);gender.addEventListener('change',showCatalog);
 
-const visualMatches={"CW2288-111":"https://www.zalando.es/nike-sportswear-air-force-1-07-zapatillas-white-ni112n022-a11.html","CT2302-100":"https://www.zalando.es/nike-sportswear-air-force-1-zapatillas-whiteblack-ni112o0h3-a11.html"};
+const visualMatches={"FJ4146-007":{url:"https://www.zalando.es/nike-sportswear-air-force-1-07-unisex-zapatillas-light-bonecoconut-milk-black-ni112o0y5-q14.html?size=45"},"CW2288-111":"https://www.zalando.es/nike-sportswear-air-force-1-07-zapatillas-white-ni112n022-a11.html","CT2302-100":"https://www.zalando.es/nike-sportswear-air-force-1-zapatillas-whiteblack-ni112o0h3-a11.html"};
 function renderVisualMatch(m){
  const box=q('#visual-offer');
- const url=visualMatches[m.sku];box.hidden=!url;
+ const match=visualMatches[m.sku];
+ const detail=typeof match==='object'?match:null;
+ const url=detail?.url||match;box.hidden=!url;
+ if(url){
+  box.querySelector('.offer-product strong').textContent=detail?'89,95 €':'Desde 95,95 €';
+  box.querySelector('.offer-delivery strong').textContent=detail?'0 € estándar consultado':'0 € estándar desde 25,90 €; consulta excepciones';
+  box.querySelector('.offer-total strong').textContent=detail?'89,95 €':'Por confirmar';
+  box.querySelector('.offer-sizes strong').textContent=detail?'Tallas EU 42, 44 y 45 consultadas':'Tallas EU sin comprobar';
+  box.querySelector('.offer-sizes span').textContent=detail?'Precio consultado el 17 dic 2026. Confirma la talla y la referencia en Zalando.':'Confirma talla y referencia en Zalando.';
+ }
  const link=q('#visual-offer-link');
  if(url){link.href=safeURL(url);link.setAttribute('aria-label','Ver coincidencia visual de '+m.sku+' en Zalando (abre otra pestaña)');}
  else link.removeAttribute('href');
