@@ -139,6 +139,7 @@ const archiveModels=[
       "#eeebd7"
     ],
     "shops": [
+      ["Zalando","ZA",89.95,"https://www.zalando.es/nike-sportswear-air-force-1-07-unisex-zapatillas-light-bonecoconut-milk-black-ni112o0y5-q14.html?size=45","Vendido y enviado por Zalando · Tallas consultadas",["42","44","45"]],
       [
         "Nike",
         "NI",
@@ -580,6 +581,7 @@ const shopSizes={"8041580":["38.5","39","40","40.5","41","42","42.5","43","44","
 const productSizes=s=>s[5]||Object.entries(shopSizes).find(([key])=>s[3].includes('color='+key))?.[1];
 function postalFor(name,price){
  if(name==='Gorilla Outlet')return 'Por confirmar en cesta';
+ if(name==='Zalando')return '0 € estándar consultado';
  if(name==='NOIRFONCE')return '0 € estándar en Península';
  if(name==='Nike')return price>=99?'0 € estándar':'5 € sin cuenta · 0 € Nike Member';
  if(name==='Foot Locker')return '5,49 € sin FLX · 0 € con FLX';
@@ -856,26 +858,17 @@ function showCatalog(){
 }
 search.addEventListener('input',showCatalog);gender.addEventListener('change',showCatalog);
 
-const visualMatches={"FJ4146-007":{url:"https://www.zalando.es/nike-sportswear-air-force-1-07-unisex-zapatillas-light-bonecoconut-milk-black-ni112o0y5-q14.html?size=45"},"CW2288-111":"https://www.zalando.es/nike-sportswear-air-force-1-07-zapatillas-white-ni112n022-a11.html","CT2302-100":"https://www.zalando.es/nike-sportswear-air-force-1-zapatillas-whiteblack-ni112o0h3-a11.html"};
+const visualMatches={"CW2288-111":"https://www.zalando.es/nike-sportswear-air-force-1-07-zapatillas-white-ni112n022-a11.html","CT2302-100":"https://www.zalando.es/nike-sportswear-air-force-1-zapatillas-whiteblack-ni112o0h3-a11.html"};
 function renderVisualMatch(m){
  const box=q('#visual-offer');
- const match=visualMatches[m.sku];
- const detail=typeof match==='object'?match:null;
- const url=detail?.url||match;box.hidden=!url;
- if(url){
-  box.querySelector('.offer-product strong').textContent=detail?'89,95 €':'Desde 95,95 €';
-  box.querySelector('.offer-delivery strong').textContent=detail?'0 € estándar consultado':'0 € estándar desde 25,90 €; consulta excepciones';
-  box.querySelector('.offer-total strong').textContent=detail?'89,95 €':'Por confirmar';
-  box.querySelector('.offer-sizes strong').textContent=detail?'Tallas EU 42, 44 y 45 consultadas':'Tallas EU sin comprobar';
-  box.querySelector('.offer-sizes span').textContent=detail?'Precio consultado el 17 dic 2026. Confirma la talla y la referencia en Zalando.':'Confirma talla y referencia en Zalando.';
- }
+ const url=visualMatches[m.sku];box.hidden=!url;
  const link=q('#visual-offer-link');
  if(url){link.href=safeURL(url);link.setAttribute('aria-label','Ver coincidencia visual de '+m.sku+' en Zalando (abre otra pestaña)');}
  else link.removeAttribute('href');
  const extra=q('#visual-savings');if(extra){extra.replaceChildren();if(url){const card=globalThis.FORMA07_SAVINGS?.offer('Zalando',null,null);if(card)extra.append(card);}}
 }
 function estimateDelivery(name,price){
- const known={ '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'AFEW STORE':[8.99,''], 'NOIRFONCE':[0,''],
+ const known={ Zalando:[0,''], '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'AFEW STORE':[8.99,''], 'NOIRFONCE':[0,''],
   'Foot Locker':[5.49,' sin FLX'], Footshop:[5.49,' mínimo'], Privalia:[3.95,' mínimo'] };
  const info=name==='Nike'?[price>=99?0:5,price>=99?'':' sin cuenta']:known[name];
  if(!info)return ['Total con envío',name==='Gorilla Outlet'?'Por confirmar en cesta':'Por confirmar'];
