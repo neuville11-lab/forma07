@@ -9,6 +9,7 @@ const models=[
 
 const shopAdditions={
   "CW2288-111": [
+    ["AFEW STORE","AF",94.99,"https://en.afew-store.com/products/nike-air-force-1-07-white-white","Tallas consultadas · Envío a España",["41","42.5","44","44.5","45","45.5"]],
     ["Gorilla Outlet","GO",91,"https://www.gorillaoutlet.es/product/zapatillas-nike-air-force-1-07-cw2288-111-originales-caja-original-p-0194500874923","Último par al consultar · EU 42",["42"],null,"2026-12-17T20:00:00+01:00"],
     ["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-111","Tallas vistas: 38,5 / 45,5 / 46",["38.5","45.5","46"]],
     [
@@ -30,7 +31,8 @@ const shopAdditions={
       "SN",
       119.99,
       "https://www.snipes.com/es-es/p/nike-air-force-1-%2707-blanco-1727",
-      "Envío gratis indicado"
+      "Envío gratis · Tallas consultadas",
+      ["40","40.5","41","42","43","44","44.5","45","45.5","46","48"]
     ],
     [
       "Footshop",
@@ -47,7 +49,8 @@ const shopAdditions={
       "SN",
       119.99,
       "https://www.snipes.com/es-es/p/nike-1-air-force-1-07-negro-17040",
-      "Envío gratis indicado"
+      "Envío gratis · Tallas consultadas",
+      ["40","41","42.5","43","44","45.5","46"]
     ],
     [
       "AW LAB",
@@ -78,7 +81,8 @@ const shopAdditions={
       "SN",
       119.99,
       "https://www.snipes.com/es-es/p/nike-air-force-1-weiss-834",
-      "Envío gratis indicado"
+      "Envío gratis · Tallas consultadas",
+      ["40","40.5","41","42","42.5","43","44","44.5","45","45.5"]
     ],
     [
       "AW LAB",
@@ -582,6 +586,7 @@ function postalFor(name,price){
  if(name==='11teamsports')return '0 € estándar';
  if(name==='AW LAB')return '0 € estándar';
  if(name==='SNIPES')return '0 € estándar';
+ if(name==='AFEW STORE')return '8,99 € estándar a España';
  if(name==='Footshop')return 'Desde 5,49 € según opción';
  if(name==='Privalia')return 'Desde 3,95 € · se confirma en la cesta';
  if(name==='Private Sport Shop')return 'Importe a confirmar en la tienda';
@@ -861,7 +866,7 @@ function renderVisualMatch(m){
  const extra=q('#visual-savings');if(extra){extra.replaceChildren();if(url){const card=globalThis.FORMA07_SAVINGS?.offer('Zalando',null,null);if(card)extra.append(card);}}
 }
 function estimateDelivery(name,price){
- const known={ '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'NOIRFONCE':[0,''],
+ const known={ '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'AFEW STORE':[8.99,''], 'NOIRFONCE':[0,''],
   'Foot Locker':[5.49,' sin FLX'], Footshop:[5.49,' mínimo'], Privalia:[3.95,' mínimo'] };
  const info=name==='Nike'?[price>=99?0:5,price>=99?'':' sin cuenta']:known[name];
  if(!info)return ['Total con envío',name==='Gorilla Outlet'?'Por confirmar en cesta':'Por confirmar'];
