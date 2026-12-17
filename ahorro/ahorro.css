@@ -55,3 +55,30 @@
 .cashback-ranked>li::marker{font-weight:850;color:#245948}
 .cashback-alternatives{padding:.52rem .2rem .15rem;margin-top:.4rem}
 .cashback-alternatives summary{color:#16473c;font-weight:720;cursor:pointer}
+
+/* One scan-friendly row per portal. Details remain one tap away. */
+.cashback-ranked{list-style:none;padding:0;gap:.32rem}
+.cashback-comparison .saving-note{margin:.16rem 0 .45rem}
+.cashback-line{background:#fff;border:1px solid #dfe8df;border-radius:10px;overflow:hidden}
+.cashback-line>summary{list-style:none;display:grid;grid-template-columns:36px minmax(0,1fr) max-content 10px;align-items:center;gap:.45rem;min-height:54px;padding:.42rem .52rem;margin:0;font:inherit;cursor:pointer}
+.cashback-line>summary::-webkit-details-marker{display:none}
+.offer-saving .cashback-line>summary>span:first-child{margin:0}
+.cashback-logo{display:grid;place-items:center;width:36px;height:36px;border-radius:7px;background:#fff;overflow:hidden;color:#235448;font-size:1rem}
+.cashback-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.cashback-name,.cashback-value{min-width:0;display:grid;gap:.08rem;line-height:1.16}
+.cashback-name strong,.cashback-name small{overflow-wrap:anywhere}
+.cashback-name strong{font-size:.92rem;color:#18342f}
+.cashback-name small,.cashback-value small{font-size:.69rem;color:#4e655a;font-weight:650}
+.cashback-value{text-align:right;font-variant-numeric:tabular-nums}
+.cashback-value strong{font-size:.93rem;color:#15533d}
+.cashback-chevron{width:7px;height:7px;border-right:1.5px solid #416158;border-bottom:1.5px solid #416158;transform:rotate(45deg);align-self:center}
+.cashback-line[open] .cashback-chevron{transform:rotate(225deg)}
+.cashback-line-detail{border-top:1px solid #ebefea;padding:.55rem .65rem;color:#263a32;font-size:.81rem;line-height:1.4}
+.cashback-line-detail p{margin:.25rem 0 .38rem}
+.cashback-line-detail a{color:#064f4e;font-weight:730}
+.saving-fold{border:1px solid #dfe8df;border-radius:8px;background:#fff;min-width:0}
+.saving-fold>summary{padding:.44rem .55rem;cursor:pointer;font-size:.79rem;line-height:1.3}
+.saving-fold>summary strong{font-size:.79rem}
+.saving-fold .saving-entry{border:0;border-top:1px solid #ebefea;border-radius:0 0 8px 8px}
+.saving-provider-heading{display:flex;align-items:center;gap:.5rem}
+@media(max-width:385px){.cashback-line>summary{grid-template-columns:32px minmax(0,1fr) max-content 8px;gap:.36rem;padding-inline:.37rem}.cashback-logo{width:32px;height:32px}.cashback-name strong,.cashback-value strong{font-size:.87rem}}

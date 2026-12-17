@@ -9,6 +9,17 @@ const euro=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).f
 function current(e){return (!e.until||Date.now()<Date.parse(e.until))&&(!e.reviewAfter||Date.now()<Date.parse(e.reviewAfter));}
 function rows(merchant,sku){return (d.shops[merchant]||[]).filter(e=>current(e)&&(!e.sku||sku===undefined||e.sku===sku));}
 const cents=n=>Math.round(n*100)/100;
+const percent=n=>new Intl.NumberFormat("es-ES",{style:"percent",maximumFractionDigits:2}).format(n/100);
+const logoFiles={"ShopBuddies":"shopbuddies",CashbackXL:"cashbackxl",Rakuten:"rakuten",TopCashback:"topcashback",Beruby:"beruby",BestPrice:"bestprice",Widilo:"widilo",iGraal:"igraal"};
+const logoRoot=new URL("logos/",document.currentScript.src);
+function logo(brand){
+ const base=node("span",null,"cashback-logo");base.setAttribute("aria-hidden","true");
+ if(!logoFiles[brand])return base;
+ const img=node("img");img.alt="";img.width=36;img.height=36;img.decoding="async";
+ img.addEventListener("error",()=>{img.remove();base.textContent=brand.slice(0,1);},{once:true});
+ img.src=new URL(logoFiles[brand]+".png",logoRoot).href;base.append(img);return base;
+}
+const brandOf=e=>e.brand||Object.keys(logoFiles).find(name=>e.title.startsWith(name+" · "));
 function estimate(item,price){
  if(!Number.isFinite(price)||price<=0||(item.min&&price<item.min))return null;
  const box=node("div",null,"saving-estimate");
@@ -21,7 +32,7 @@ function estimate(item,price){
    metric(label+" · podrías recuperar",cashback);
    metric(label+" · coste tras cashback",cents(price-cashback));
   }
-  box.append(node("small","Simulación del producto sin portes, sobre base sin IVA (21 %). Solo si el portal valida la compra; pagas el precio completo en caja."));
+  box.append(node("small","Estimación sin IVA ni portes en la base. El portal debe validar la compra."));
   return box;
  }
  const discount=c.fixed??cents(price*c.percent/100);
@@ -41,18 +52,51 @@ function row(item,price){
  card.append(link("Ver condiciones ↗",item.href));
  return card;
 }
+function cashRow(item,price){
+ const brand=brandOf(item);
+ const card=node("details",null,"cashback-line");
+ const summary=node("summary"),identity=node("span",null,"cashback-name"),amount=node("span",null,"cashback-value");
+ const rates=item.calc?.rates?.map(x=>x.rate)??[];
+ const rateLabel=rates.length>1 ? percent(Math.min(...rates))+"–"+percent(Math.max(...rates)) :
+   rates.length===1 ? percent(rates[0]) : item.title.match(/(?:Hasta |hasta )?[0-9]+(?:,[0-9]+)?\s?%/)?.[0]??"";
+ const short=brand==="BestPrice" ? "Nivel Negro · por verificar" :
+    item.flag || (brand==="CashbackXL"&&item.title.includes("para Nike") ? "Para Nike" :
+    rates.length>1 ? "Nuevo o habitual" : brand==="ShopBuddies" ? "Compra online" : "Cashback online");
+ identity.append(node("strong",brand),node("small",short));
+ const estimated=Number.isFinite(price)&&rates.length===1 ? cents(price/1.21*rates[0]/100) : null;
+ if(estimated!==null){amount.append(node("strong",euro(estimated)),node("small",rateLabel+" cashback"));}
+ else{amount.append(node("strong",rateLabel||"Consultar"));if(rateLabel)amount.append(node("small",item.flag?"No aplicado":"cashback"));}
+ const toggle=node("span","", "cashback-chevron");toggle.setAttribute("aria-hidden","true");
+ summary.append(logo(brand),identity,amount,toggle);
+ const detail=node("div",null,"cashback-line-detail");
+ detail.append(node("strong",item.title.replace(new RegExp("^"+brand+" · "), "")),node("p",item.detail));
+ const scenario=estimate(item,price);
+ if(scenario){
+  if(estimated!==null)detail.append(node("p","El producto quedaría en "+euro(cents(price-estimated))+" tras el reembolso, sin contar el envío.","saving-note"));
+  else detail.append(scenario);
+ }
+ detail.append(link("Ver condiciones ↗",item.href));
+ card.append(summary,detail);return card;
+}
+function compactOfferRow(item,price){
+ const fold=node("details",null,"saving-fold");
+ const head=node("summary");
+ head.append(node("span",kinds[item.tag],"saving-chip saving-"+item.tag),node("strong",item.short||item.title));
+ const content=row(item,price);content.querySelector(".saving-entry-header")?.remove();fold.append(head,content);return fold;
+}
 function grouped(entries,price){
- const known=entries.filter(e=>e.brand&&e.rate).sort((a,b)=>b.rate-a.rate);
- const extra=entries.filter(e=>e.brand&&!e.rate);
- const plain=entries.filter(e=>!e.brand);
+ const cashback=entries.filter(e=>e.tag==="cashback"&&brandOf(e));
+ const known=cashback.filter(e=>e.rate).sort((a,b)=>b.rate-a.rate);
+ const extra=cashback.filter(e=>!e.rate);
+ const plain=entries.filter(e=>!cashback.includes(e));
  const list=node("div",null,"saving-entry-list");
- plain.forEach(e=>list.append(row(e,price)));
+ plain.forEach(e=>list.append(compactOfferRow(e,price)));
  if(known.length||extra.length){
   const block=node("section",null,"cashback-comparison");
-  block.append(node("strong","Compara cashback"),node("p","Elige un solo portal. Ordenado por tasa publicada. El importe depende de las condiciones de tu compra; no se descuenta en caja.","saving-note"));
+  block.append(node("strong","Cashback"),node("p","Elige un portal. Recuperas el dinero solo si valida la compra.","saving-note"));
   if(known.length){
-   const ranked=node("ol",null,"cashback-ranked");
-   known.slice(0,3).forEach(e=>{const li=node("li");li.append(row(e,price));ranked.append(li);});
+   const ranked=node("ul",null,"cashback-ranked");
+   known.slice(0,3).forEach(e=>{const li=node("li");li.append(cashRow(e,price));ranked.append(li);});
    block.append(ranked);
   }
   if(extra.length||known.length>3){
@@ -60,7 +104,7 @@ function grouped(entries,price){
    const hasBlack=extra.some(e=>e.brand==="BestPrice");
    other.append(node("summary",hasBlack?"Más opciones, incluido BestPrice Negro":"Más opciones y condiciones"));
    const rest=node("div",null,"saving-entry-list");
-   [...known.slice(3),...extra].forEach(e=>rest.append(row(e,price)));other.append(rest);block.append(other);
+   [...known.slice(3),...extra].forEach(e=>rest.append(cashRow(e,price)));other.append(rest);block.append(other);
   }
   list.append(block);
  }
@@ -70,7 +114,7 @@ function offer(merchant,sku,price){
  const entries=rows(merchant,sku);if(!entries.length)return null;
  const block=node("details",null,"offer-saving"),summary=node("summary"),main=node("span","Ahorro extra"),types=node("span",null,"saving-summary-types");
  const highlights=entries.filter(e=>e.short);
- if(entries.some(e=>e.brand)){
+ if(entries.some(e=>e.tag==="cashback"&&brandOf(e))){
   if(highlights[0])types.append(node("span",highlights[0].short,"saving-chip saving-"+highlights[0].tag));
   types.append(node("span","Comparar cashback","saving-chip saving-cashback"));
  }
@@ -78,7 +122,7 @@ function offer(merchant,sku,price){
  else [...new Set(entries.map(e=>e.tag))].forEach(t=>types.append(node("span",kinds[t],"saving-chip saving-"+t)));
  summary.append(main,types);
  const list=grouped(entries,price);
- block.append(summary,list,node("p","No se suman entre sí. El precio y el orden del comparador no cambian por ahorros pendientes.","saving-note"));
+ block.append(summary,list);
  return block;
 }
 globalThis.FORMA07_SAVINGS={offer};
@@ -88,7 +132,8 @@ function guide(){
  const provider=byId("saving-providers");
  for(const p of d.providers){
   const card=node("article",null,"saving-provider");
-  card.append(node("h3",p.brand),node("p",p.amount||"Sin cifra verificada","saving-bonus"),node("span",p.state,"saving-chip saving-saldo"),node("p",p.rule),link("Ver condiciones ↗",p.href));
+  const heading=node("h3",null,"saving-provider-heading");heading.append(logo(p.brand),node("span",p.brand));
+  card.append(heading,node("p",p.amount||"Sin cifra verificada","saving-bonus"),node("span",p.state,"saving-chip saving-saldo"),node("p",p.rule),link("Ver condiciones ↗",p.href));
   if(p.provision)card.append(document.createTextNode(" · "),link("Cómo retirar ↗",p.provision));
   provider.append(card);
  }
