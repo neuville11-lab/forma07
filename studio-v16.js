@@ -50,7 +50,7 @@ const shopAdditions={
       119.99,
       "https://www.snipes.com/es-es/p/nike-1-air-force-1-07-negro-17040",
       "Envío gratis · Tallas consultadas",
-      ["40","41","45.5","46"]
+      ["40","41","42.5","45.5","46"]
     ],
     [
       "AW LAB",
@@ -68,7 +68,7 @@ const shopAdditions={
     ]
   ],
   "CT2302-100": [
-    ["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ct2302-100","Tallas vistas: 38,5 / 39 / 40 / 40,5 / 46 / 47,5",["38.5","39","40","40.5","46","47.5"]],
+    ["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ct2302-100","Tallas vistas: 38,5 / 39 / 40 / 40,5 / 45,5 / 46 / 47,5",["38.5","39","40","40.5","45.5","46","47.5"]],
     [
       "Dooers Sneakers",
       "DS",
