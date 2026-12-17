@@ -50,7 +50,7 @@ const shopAdditions={
       119.99,
       "https://www.snipes.com/es-es/p/nike-1-air-force-1-07-negro-17040",
       "Envío gratis · Tallas consultadas",
-      ["40","41","42.5","43","44","45.5","46"]
+      ["40","41","45.5","46"]
     ],
     [
       "AW LAB",
