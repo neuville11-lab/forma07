@@ -34,25 +34,99 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       },
       {
         "tag": "cashback",
-        "title": "Beruby · 1,40 % para Nike sin descuento",
-        "detail": "Sobre la base elegible, sin IVA ni envío. No lo cuentes en zapatillas rebajadas ni con códigos que Beruby no admita.",
-        "href": "https://es.beruby.com/foot-locker",
+        "brand": "ShopBuddies",
+        "title": "4 % en compra online",
+        "detail": "Tasa pública para Foot Locker. No vemos una exclusión de Nike en la ficha pública, pero el par concreto no se ha validado. No admite tarjetas regalo ni códigos de otras webs.",
+        "href": "https://shopbuddies.es/es-ES/cashback/cashback-foot-locker",
         "reviewAfter": "2026-12-19T23:59:59+01:00",
-        "short": "1,40 % después, solo Nike sin rebaja",
         "calc": {
           "rates": [
             {
-              "rate": 1.4,
-              "label": "Nike sin descuento"
+              "rate": 4,
+              "label": "Con cashback validado"
             }
           ]
-        }
+        },
+        "rate": 4
       },
       {
         "tag": "cashback",
-        "title": "Widilo · consulta el tramo de tu compra",
-        "detail": "La tasa destacada de la tienda no confirma el porcentaje para una Air Force 1. Comprueba marca, canal y cupón permitido.",
-        "href": "https://www.widilo.es/codigo-descuento/foot-locker"
+        "brand": "CashbackXL",
+        "title": "2 % para Nike",
+        "detail": "La tabla nombra explícitamente a Nike en el tramo del 2 %. El 6 % se reserva a otras marcas. Consulta las condiciones antes de activar.",
+        "href": "https://www.cashbackxl.es/todas-las-tiendas-y-marcas/foot-locker",
+        "reviewAfter": "2026-12-19T23:59:59+01:00",
+        "calc": {
+          "rates": [
+            {
+              "rate": 2,
+              "label": "Con cashback validado"
+            }
+          ]
+        },
+        "rate": 2
+      },
+      {
+        "tag": "cashback",
+        "brand": "Rakuten",
+        "title": "2 % en la web",
+        "detail": "La tasa pública es para la web de Foot Locker, también en móvil. No aplica en la app de la tienda; confirma el par antes de activar.",
+        "href": "https://rakuten.es/tiendas/foot-locker",
+        "reviewAfter": "2026-12-19T23:59:59+01:00",
+        "calc": {
+          "rates": [
+            {
+              "rate": 2,
+              "label": "Con cashback validado"
+            }
+          ]
+        },
+        "rate": 2
+      },
+      {
+        "tag": "cashback",
+        "brand": "TopCashback",
+        "title": "2 % en marcas Top, sin cupón",
+        "detail": "El 6 % anunciado es para marcas no Top. La ficha no lista las marcas de cada tramo: verifica la tasa antes de comprar este par.",
+        "href": "https://www.topcashback.es/foot-locker/",
+        "reviewAfter": "2026-12-19T23:59:59+01:00",
+        "flag": "Ver tramo"
+      },
+      {
+        "tag": "cashback",
+        "brand": "Beruby",
+        "title": "1,40 % para Nike sin rebaja",
+        "detail": "La tarifa nombra a Nike y excluye sus productos con descuento. Base sin IVA ni portes.",
+        "href": "https://es.beruby.com/foot-locker",
+        "reviewAfter": "2026-12-19T23:59:59+01:00",
+        "flag": "Solo sin rebaja"
+      },
+      {
+        "tag": "cashback",
+        "brand": "BestPrice",
+        "title": "Hasta 10 % reportado con nivel Negro",
+        "detail": "La oferta también figura como hasta el 5 % sin ese nivel en un comparador externo. BestPrice pide iniciar sesión para comprobar la ficha de Foot Locker; no hemos verificado la tasa vigente, la base ni si admite esta referencia.",
+        "href": "https://bestprice.com/es-es/home",
+        "reviewAfter": "2026-12-19T23:59:59+01:00",
+        "flag": "Requiere verificar en cuenta"
+      },
+      {
+        "tag": "cashback",
+        "brand": "Widilo",
+        "title": "La tasa para Nike no está clara",
+        "detail": "Su ficha muestra cifras distintas. Comprueba el tramo para Nike y el código permitido antes de activar.",
+        "href": "https://www.widilo.es/codigo-descuento/foot-locker",
+        "reviewAfter": "2026-12-19T23:59:59+01:00",
+        "flag": "Por comprobar"
+      },
+      {
+        "tag": "cashback",
+        "brand": "iGraal",
+        "title": "Sin tasa española confirmada",
+        "detail": "No hemos localizado una ficha pública española de Foot Locker con porcentaje verificable para este par.",
+        "href": "https://intercom-help.eu/es-igraal/es/articles/471235-como-puedo-comprar-a-traves-de-la-pagina-web-de-igraal",
+        "reviewAfter": "2026-12-19T23:59:59+01:00",
+        "flag": "Por comprobar"
       }
     ],
     "Gorilla Outlet": [
@@ -106,9 +180,53 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       },
       {
         "tag": "cashback",
-        "title": "Beruby · hasta 3,50 % en la tienda",
+        "title": "3,50 % anunciado en SNIPES",
         "detail": "No confirmado para este par. Los lanzamientos recientes o compras con cupones no autorizados pueden quedar fuera.",
         "href": "https://es.beruby.com/snipes",
+        "reviewAfter": "2026-12-19T23:59:59+01:00",
+        "brand": "Beruby",
+        "rate": 3.5,
+        "calc": {
+          "rates": [
+            {
+              "rate": 3.5,
+              "label": "Con cashback validado"
+            }
+          ]
+        }
+      },
+      {
+        "tag": "cashback",
+        "brand": "ShopBuddies",
+        "title": "5 % en compra online",
+        "rate": 5,
+        "calc": {
+          "rates": [
+            {
+              "rate": 5,
+              "label": "Con cashback validado"
+            }
+          ]
+        },
+        "detail": "Tasa pública de la tienda. No admite tarjetas regalo ni códigos de otras webs. La elegibilidad del par no está validada.",
+        "href": "https://shopbuddies.es/es-ES/cashback/cashback-snipes",
+        "reviewAfter": "2026-12-19T23:59:59+01:00"
+      },
+      {
+        "tag": "cashback",
+        "brand": "Rakuten",
+        "title": "3 % anunciado en SNIPES",
+        "rate": 3,
+        "calc": {
+          "rates": [
+            {
+              "rate": 3,
+              "label": "Con cashback validado"
+            }
+          ]
+        },
+        "detail": "Tasa pública de la tienda para compras elegibles. Verifica las condiciones de la referencia antes de comprar.",
+        "href": "https://rakuten.es/tiendas/snipes",
         "reviewAfter": "2026-12-19T23:59:59+01:00"
       }
     ],
@@ -132,8 +250,8 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       },
       {
         "tag": "cashback",
-        "title": "Beruby · 4,20 % primera compra / 2,80 % posteriores",
-        "detail": "La base elegible excluye IVA y portes; hay productos excluidos. Comprueba la referencia antes de comprar.",
+        "title": "4,20 % primera compra / 2,80 % posteriores",
+        "detail": "Excluye IVA, portes y lanzamientos ULE. Si ya compraste antes, compara su 2,80 % con el 4 % de CashbackXL.",
         "href": "https://es.beruby.com/footshop",
         "reviewAfter": "2026-12-19T23:59:59+01:00",
         "short": "4,20 % nuevo cliente / 2,80 % habitual",
@@ -148,7 +266,26 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
               "label": "Cliente recurrente"
             }
           ]
-        }
+        },
+        "brand": "Beruby",
+        "rate": 4.2
+      },
+      {
+        "tag": "cashback",
+        "brand": "CashbackXL",
+        "title": "4 % en compras elegibles",
+        "rate": 4,
+        "calc": {
+          "rates": [
+            {
+              "rate": 4,
+              "label": "Con cashback validado"
+            }
+          ]
+        },
+        "detail": "Sin IVA ni portes. No admite lanzamientos ULE, compras en el portal de lanzamientos ni cupones externos.",
+        "href": "https://www.cashbackxl.es/todas-las-tiendas-y-marcas/footshop",
+        "reviewAfter": "2026-12-19T23:59:59+01:00"
       }
     ],
     "Private Sport Shop": [

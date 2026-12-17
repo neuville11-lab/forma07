@@ -49,3 +49,9 @@
 .saving-estimate span,.saving-estimate>small{font-size:.77rem;line-height:1.35}
 .saving-estimate strong{font-size:1.12rem;font-variant-numeric:tabular-nums}
 .saving-estimate>small{grid-column:1/-1;color:#3c584d}
+
+.cashback-comparison{min-width:0;border-top:1px solid #c8dcd3;padding-top:.55rem}
+.cashback-ranked{margin:.45rem 0 0;padding-left:1.55rem;display:grid;gap:.45rem}
+.cashback-ranked>li::marker{font-weight:850;color:#245948}
+.cashback-alternatives{padding:.52rem .2rem .15rem;margin-top:.4rem}
+.cashback-alternatives summary{color:#16473c;font-weight:720;cursor:pointer}

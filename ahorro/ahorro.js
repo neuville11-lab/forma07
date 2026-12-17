@@ -21,7 +21,7 @@ function estimate(item,price){
    metric(label+" · podrías recuperar",cashback);
    metric(label+" · coste tras cashback",cents(price-cashback));
   }
-  box.append(node("small","Simulación del producto sin portes, sobre base sin IVA (21 %). Solo si Beruby valida la compra; pagas el precio completo en caja."));
+  box.append(node("small","Simulación del producto sin portes, sobre base sin IVA (21 %). Solo si el portal valida la compra; pagas el precio completo en caja."));
   return box;
  }
  const discount=c.fixed??cents(price*c.percent/100);
@@ -33,7 +33,7 @@ function estimate(item,price){
 function row(item,price){
  const card=node("article",null,"saving-entry");
  const a=node("div",null,"saving-entry-header");
- a.append(node("span",kinds[item.tag],"saving-chip saving-"+item.tag),node("strong",item.title));
+ a.append(node("span",item.flag||kinds[item.tag],"saving-chip saving-"+(item.flag?"limite":item.tag)),node("strong",item.brand?item.brand+" · "+item.title:item.title));
  card.append(a,node("p",item.detail));
  if(item.min&&Number.isFinite(price)&&price<item.min)card.append(node("p","El precio publicado de este par no alcanza el mínimo de "+euro(item.min)+".","saving-note"));
  if(item.until)card.append(node("p","Hasta "+new Intl.DateTimeFormat("es-ES",{dateStyle:"medium",timeZone:"Europe/Madrid"}).format(new Date(item.until))+".","saving-note"));
@@ -41,15 +41,43 @@ function row(item,price){
  card.append(link("Ver condiciones ↗",item.href));
  return card;
 }
+function grouped(entries,price){
+ const known=entries.filter(e=>e.brand&&e.rate).sort((a,b)=>b.rate-a.rate);
+ const extra=entries.filter(e=>e.brand&&!e.rate);
+ const plain=entries.filter(e=>!e.brand);
+ const list=node("div",null,"saving-entry-list");
+ plain.forEach(e=>list.append(row(e,price)));
+ if(known.length||extra.length){
+  const block=node("section",null,"cashback-comparison");
+  block.append(node("strong","Compara cashback"),node("p","Elige un solo portal. Ordenado por tasa publicada. El importe depende de las condiciones de tu compra; no se descuenta en caja.","saving-note"));
+  if(known.length){
+   const ranked=node("ol",null,"cashback-ranked");
+   known.slice(0,3).forEach(e=>{const li=node("li");li.append(row(e,price));ranked.append(li);});
+   block.append(ranked);
+  }
+  if(extra.length||known.length>3){
+   const other=node("details",null,"cashback-alternatives");
+   const hasBlack=extra.some(e=>e.brand==="BestPrice");
+   other.append(node("summary",hasBlack?"Más opciones, incluido BestPrice Negro":"Más opciones y condiciones"));
+   const rest=node("div",null,"saving-entry-list");
+   [...known.slice(3),...extra].forEach(e=>rest.append(row(e,price)));other.append(rest);block.append(other);
+  }
+  list.append(block);
+ }
+ return list;
+}
 function offer(merchant,sku,price){
  const entries=rows(merchant,sku);if(!entries.length)return null;
  const block=node("details",null,"offer-saving"),summary=node("summary"),main=node("span","Ahorro extra"),types=node("span",null,"saving-summary-types");
  const highlights=entries.filter(e=>e.short);
- if(highlights.length)highlights.slice(0,2).forEach(e=>types.append(node("span",e.short,"saving-chip saving-"+e.tag)));
+ if(entries.some(e=>e.brand)){
+  if(highlights[0])types.append(node("span",highlights[0].short,"saving-chip saving-"+highlights[0].tag));
+  types.append(node("span","Comparar cashback","saving-chip saving-cashback"));
+ }
+ else if(highlights.length)highlights.slice(0,2).forEach(e=>types.append(node("span",e.short,"saving-chip saving-"+e.tag)));
  else [...new Set(entries.map(e=>e.tag))].forEach(t=>types.append(node("span",kinds[t],"saving-chip saving-"+t)));
  summary.append(main,types);
- const list=node("div",null,"saving-entry-list");
- entries.forEach(e=>list.append(row(e,price)));
+ const list=grouped(entries,price);
  block.append(summary,list,node("p","No se suman entre sí. El precio y el orden del comparador no cambian por ahorros pendientes.","saving-note"));
  return block;
 }
@@ -74,7 +102,7 @@ function guide(){
   for(const name of names){
    const b=node("section",null,"saving-merchant"), heading=node("h3",name);
    b.append(heading);const entries=rows(name);
-   if(entries.length){const items=node("div",null,"saving-entry-list");entries.forEach(e=>items.append(row(e)));b.append(items);}
+   if(entries.length)b.append(grouped(entries));
    else b.append(node("p","Sin descuento adicional comprobado para los pares del catálogo.","saving-note"));
    target.append(b);
   }
