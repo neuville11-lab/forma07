@@ -82,7 +82,7 @@ const shopAdditions={
       119.99,
       "https://www.snipes.com/es-es/p/nike-air-force-1-weiss-834",
       "Envío gratis · Tallas consultadas",
-      ["40","40.5","41","42","42.5","43","44","44.5","45","45.5"]
+      ["40","40.5","41","42","42.5","43","44","44.5","45","45.5","47.5"]
     ],
     [
       "AW LAB",
@@ -139,7 +139,7 @@ const archiveModels=[
       "#eeebd7"
     ],
     "shops": [
-      ["Zalando","ZA",89.95,"https://www.zalando.es/nike-sportswear-air-force-1-07-unisex-zapatillas-light-bonecoconut-milk-black-ni112o0y5-q14.html?size=45","Vendido y enviado por Zalando · Tallas consultadas",["42","44","45"]],
+      ["Zalando","ZA",89.95,"https://www.zalando.es/nike-sportswear-air-force-1-07-unisex-zapatillas-light-bonecoconut-milk-black-ni112o0y5-q14.html?size=45","Vendido y enviado por Zalando · Tallas consultadas",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]],
       [
         "Nike",
         "NI",
