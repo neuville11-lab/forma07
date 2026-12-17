@@ -599,7 +599,7 @@ const footLockerDec15={
   "FL",
   95,
   "https://www.footlocker.es/es/product/~/314109249004.html",
-  "Tallas vistas: 40 / 40,5 / 41 / 44 / 44,5 / 45 / 46 / 47,5",
+  "Stock en tienda física · Envío no confirmado",
   [
    "40",
    "40.5",
@@ -616,7 +616,7 @@ const footLockerDec15={
   "FL",
   95,
   "https://www.footlocker.es/es/product/~/315350114302.html",
-  "Tallas vistas: 35,5 / 36 / 36,5 / 37,5 / 38,5 / 39 / 40 / 40,5 / 41 / 42 / 42,5",
+  "Stock en tienda física · Envío no confirmado",
   [
    "35.5",
    "36",
@@ -636,12 +636,13 @@ const footLockerDec15={
   "FL",
   100,
   "https://www.footlocker.es/es/product/~/315350173902.html",
-  "Tallas vistas: 35,5 / 36 / 36,5 / 38,5",
+  "Tallas online consultadas",
   [
    "35.5",
    "36",
    "36.5",
-   "38.5"
+   "38.5",
+   "41"
   ]
  ],
  "IV5732-100": [
@@ -649,7 +650,7 @@ const footLockerDec15={
   "FL",
   80,
   "https://www.footlocker.es/es/product/~/314109774704.html",
-  "Tallas vistas: 45,5",
+  "Stock en tienda física · Envío no confirmado",
   [
    "45.5"
   ]
