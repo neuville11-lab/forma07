@@ -2,12 +2,34 @@
 (()=>{"use strict";
 const d=globalThis.FORMA07_SAVING_DATA;
 if(!d)return;
-const kinds={caja:"En caja",cashback:"Cashback posterior",saldo:"Vale futuro",limite:"Sin aplicar"};
+const kinds={caja:"En caja",posible:"Descuento posible",cashback:"Cashback posterior",saldo:"Vale futuro",limite:"Sin aplicar"};
 const node=(tag,text,cls)=>{const a=document.createElement(tag);if(text!=null)a.textContent=text;if(cls)a.className=cls;return a;};
 const link=(text,url)=>{const a=node("a",text);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;};
 const euro=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(n);
 function current(e){return (!e.until||Date.now()<Date.parse(e.until))&&(!e.reviewAfter||Date.now()<Date.parse(e.reviewAfter));}
 function rows(merchant,sku){return (d.shops[merchant]||[]).filter(e=>current(e)&&(!e.sku||sku===undefined||e.sku===sku));}
+const cents=n=>Math.round(n*100)/100;
+function estimate(item,price){
+ if(!Number.isFinite(price)||price<=0||(item.min&&price<item.min))return null;
+ const box=node("div",null,"saving-estimate");
+ const metric=(label,value)=>{const a=node("div");a.append(node("span",label),node("strong",euro(value)));box.append(a);};
+ if(item.shippingFree){metric("Total estimado con FLX y envío estándar",price);return box;}
+ const c=item.calc;if(!c)return null;
+ if(c.rates){
+  for(const {rate,label} of c.rates){
+   const cashback=cents(price/1.21*rate/100);
+   metric(label+" · podrías recuperar",cashback);
+   metric(label+" · coste tras cashback",cents(price-cashback));
+  }
+  box.append(node("small","Simulación del producto sin portes, sobre base sin IVA (21 %). Solo si Beruby valida la compra; pagas el precio completo en caja."));
+  return box;
+ }
+ const discount=c.fixed??cents(price*c.percent/100);
+ if(discount>=price)return null;
+ metric("Producto si la cesta aplica el descuento",cents(price-discount));
+ box.append(node("small","Estimación sin portes. No se aplica al precio anunciado ni se suma a otros cupones o cashback."));
+ return box;
+}
 function row(item,price){
  const card=node("article",null,"saving-entry");
  const a=node("div",null,"saving-entry-header");
@@ -15,18 +37,20 @@ function row(item,price){
  card.append(a,node("p",item.detail));
  if(item.min&&Number.isFinite(price)&&price<item.min)card.append(node("p","El precio publicado de este par no alcanza el mínimo de "+euro(item.min)+".","saving-note"));
  if(item.until)card.append(node("p","Hasta "+new Intl.DateTimeFormat("es-ES",{dateStyle:"medium",timeZone:"Europe/Madrid"}).format(new Date(item.until))+".","saving-note"));
+ const scenario=estimate(item,price);if(scenario)card.append(scenario);
  card.append(link("Ver condiciones ↗",item.href));
  return card;
 }
 function offer(merchant,sku,price){
  const entries=rows(merchant,sku);if(!entries.length)return null;
  const block=node("details",null,"offer-saving"),summary=node("summary"),main=node("span","Ahorro extra"),types=node("span",null,"saving-summary-types");
- const tags=[...new Set(entries.map(e=>e.tag))];
- tags.forEach(t=>types.append(node("span",kinds[t],"saving-chip saving-"+t)));
+ const highlights=entries.filter(e=>e.short);
+ if(highlights.length)highlights.slice(0,2).forEach(e=>types.append(node("span",e.short,"saving-chip saving-"+e.tag)));
+ else [...new Set(entries.map(e=>e.tag))].forEach(t=>types.append(node("span",kinds[t],"saving-chip saving-"+t)));
  summary.append(main,types);
  const list=node("div",null,"saving-entry-list");
  entries.forEach(e=>list.append(row(e,price)));
- block.append(summary,list,node("p","Salvo precio ya rebajado en tienda, estas opciones no se restan del total mostrado.","saving-note"));
+ block.append(summary,list,node("p","No se suman entre sí. El precio y el orden del comparador no cambian por ahorros pendientes.","saving-note"));
  return block;
 }
 globalThis.FORMA07_SAVINGS={offer};

@@ -1,5 +1,5 @@
 globalThis.FORMA07_SAVING_DATA = Object.freeze({
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "shops": {
     "Nike": [
       {
@@ -11,8 +11,9 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       {
         "tag": "cashback",
         "title": "iGraal · comprueba la tasa de tu cuenta",
-        "detail": "iGraal muestra Nike entre sus comercios. No hay tasa ni elegibilidad confirmadas para esta referencia.",
-        "href": "https://play.google.com/store/apps/details?gl=es&hl=es&id=fr.snapp.igraal"
+        "detail": "No hemos confirmado una tasa de iGraal ni su aplicación a estas Air Force. Comprueba en tu cuenta si la tienda y el producto son elegibles antes de activar la extensión.",
+        "href": "https://intercom-help.eu/es-igraal/es/articles/471226-como-me-registro-en-igraal",
+        "reviewAfter": "2026-12-19T23:59:59+01:00"
       }
     ],
     "Foot Locker": [
@@ -20,20 +21,32 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
         "tag": "caja",
         "title": "5,49 € menos de envío con FLX",
         "detail": "Envío estándar: 5,49 € sin FLX y 0 € si eres miembro. Es ahorro en portes, no en la zapatilla.",
-        "href": "https://help.footlocker.eu/hc/es/articles/17463680080913-Entrega"
+        "href": "https://help.footlocker.eu/hc/es/articles/17463680080913-Entrega",
+        "short": "Envío estándar a 0 € con FLX",
+        "shippingFree": true
       },
       {
-        "tag": "caja",
+        "tag": "posible",
         "title": "10 % para estudiantes o de 15 a 25 años",
         "detail": "Requiere validar la condición y generar un código. Aplicación a esta referencia y compatibilidad no confirmadas.",
-        "href": "https://www.footlocker.es/es/offers.html"
+        "href": "https://www.footlocker.es/es/offers.html",
+        "short": "10 % para jóvenes y estudiantes · por comprobar"
       },
       {
         "tag": "cashback",
         "title": "Beruby · 1,40 % para Nike sin descuento",
         "detail": "Sobre la base elegible, sin IVA ni envío. No lo cuentes en zapatillas rebajadas ni con códigos que Beruby no admita.",
         "href": "https://es.beruby.com/foot-locker",
-        "reviewAfter": "2026-12-19T00:00:00+01:00"
+        "reviewAfter": "2026-12-19T23:59:59+01:00",
+        "short": "1,40 % después, solo Nike sin rebaja",
+        "calc": {
+          "rates": [
+            {
+              "rate": 1.4,
+              "label": "Nike sin descuento"
+            }
+          ]
+        }
       },
       {
         "tag": "cashback",
@@ -50,43 +63,41 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
         "href": "https://www.gorillaoutlet.es/legal/condiciones-de-venta"
       }
     ],
-    "NOIRFONCE": [],
-    "11teamsports": [
+    "NOIRFONCE": [
       {
         "tag": "limite",
-        "title": "Regalo con pedido superior a 160 €",
-        "detail": "En la ficha consultada aparece un regalo por superar el importe indicado. No rebaja el precio de este par por sí solo.",
-        "href": "https://11teamsports.es/p/nike-air-force-1-07-cw2288-111",
-        "sku": "CW2288-111",
-        "reviewAfter": "2026-12-19T00:00:00+01:00"
+        "title": "Newsletter sin cupón confirmado",
+        "detail": "La tienda permite suscribirse a sus novedades y publica rebajas directas. No encontramos un código adicional verificable para este par.",
+        "href": "https://noirfonce.eu/es-es/pages/f-a-q"
+      }
+    ],
+    "11teamsports": [
+      {
+        "tag": "posible",
+        "title": "−5 % con Champions Club",
+        "detail": "El club anuncia un 5 % en casi todos los productos. No hemos verificado que se aplique a esta referencia. Si el precio ya es de socio, no lo vuelvas a restar.",
+        "href": "https://11teamsports.es/pg/11teamsports-champions-club",
+        "reviewAfter": "2026-12-19T23:59:59+01:00"
       }
     ],
     "AW LAB": [
       {
-        "tag": "limite",
+        "tag": "posible",
         "title": "Promoción en artículos seleccionados",
         "detail": "La campaña de Navidad indica 10 % con mínimo de 85 € en su selección. Las referencias ’07 del catálogo no están confirmadas.",
         "href": "https://es.aw-lab.com/promociones/promo/",
-        "reviewAfter": "2026-12-19T00:00:00+01:00"
+        "reviewAfter": "2026-12-19T23:59:59+01:00",
+        "short": "10 % en selección desde 85 €",
+        "min": 85
+      },
+      {
+        "tag": "saldo",
+        "title": "AW LAB Club · puntos y vales",
+        "detail": "El registro suma puntos. Los vales dependen del nivel y se usan en compras posteriores; no son un descuento inmediato por alta.",
+        "href": "https://es.aw-lab.com/awlab-club.html"
       }
     ],
     "SNIPES": [
-      {
-        "tag": "caja",
-        "title": "Blanco / Blanco: rebaja directa a 95,99 €",
-        "detail": "Precio ya mostrado por SNIPES, no un código que se acumule. Comprueba talla concreta y precio en tienda.",
-        "href": "https://www.snipes.com/es-es/p/nike-air-force-1-%2707-blanco-1727",
-        "sku": "CW2288-111",
-        "reviewAfter": "2026-12-19T00:00:00+01:00"
-      },
-      {
-        "tag": "caja",
-        "title": "Negro / Negro: rebaja directa a 95,99 €",
-        "detail": "Precio ya mostrado por SNIPES, no un código que se acumule. Comprueba talla concreta y precio en tienda.",
-        "href": "https://www.snipes.com/es-es/p/nike-1-air-force-1-07-negro-17040",
-        "sku": "CW2288-001",
-        "reviewAfter": "2026-12-19T00:00:00+01:00"
-      },
       {
         "tag": "limite",
         "title": "Bienvenida del 10 %: Air Force 1 suelen quedar fuera",
@@ -98,24 +109,20 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
         "title": "Beruby · hasta 3,50 % en la tienda",
         "detail": "No confirmado para este par. Los lanzamientos recientes o compras con cupones no autorizados pueden quedar fuera.",
         "href": "https://es.beruby.com/snipes",
-        "reviewAfter": "2026-12-19T00:00:00+01:00"
+        "reviewAfter": "2026-12-19T23:59:59+01:00"
       }
     ],
     "Footshop": [
       {
-        "tag": "caja",
-        "title": "Rebaja directa en Negro / Negro",
-        "detail": "Footshop publica 108,49 € en lugar de 119,99 €. Es el precio de la ficha, no un cupón adicional. Comprueba stock por talla.",
-        "href": "https://www.footshop.es/es/zapatillas-hombre/98497-nike-air-force-1-07-black-black.html",
-        "sku": "CW2288-001",
-        "reviewAfter": "2026-12-19T00:00:00+01:00"
-      },
-      {
-        "tag": "caja",
+        "tag": "posible",
         "title": "Cupón de 8 € desde 125 €",
         "detail": "Bono de Footshop Club para nuevos registros. Vale 10 días; comprueba en cesta si el artículo y el resto de condiciones encajan.",
         "href": "https://www.footshop.es/es/footshop-club",
-        "min": 125
+        "min": 125,
+        "short": "−8 € desde 125 €",
+        "calc": {
+          "fixed": 8
+        }
       },
       {
         "tag": "saldo",
@@ -128,7 +135,20 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
         "title": "Beruby · 4,20 % primera compra / 2,80 % posteriores",
         "detail": "La base elegible excluye IVA y portes; hay productos excluidos. Comprueba la referencia antes de comprar.",
         "href": "https://es.beruby.com/footshop",
-        "reviewAfter": "2026-12-19T00:00:00+01:00"
+        "reviewAfter": "2026-12-19T23:59:59+01:00",
+        "short": "4,20 % nuevo cliente / 2,80 % habitual",
+        "calc": {
+          "rates": [
+            {
+              "rate": 4.2,
+              "label": "Primera compra"
+            },
+            {
+              "rate": 2.8,
+              "label": "Cliente recurrente"
+            }
+          ]
+        }
       }
     ],
     "Private Sport Shop": [
@@ -141,18 +161,45 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
     ],
     "Privalia": [
       {
-        "tag": "caja",
+        "tag": "posible",
         "title": "10 € al registrarte con invitación",
-        "detail": "Cheque para el invitado, con 30 días de validez. Solo compras elegibles vendidas y expedidas por Privalia, no Marketplace ni multicampaña. No confirmado para este par.",
-        "href": "https://ayuda.privalia.es/article/577-como-funciona"
+        "detail": "Cheque de 10 € para nuevas cuentas invitadas. Solo compras elegibles vendidas y expedidas por Privalia, no Marketplace ni multicampaña. Comprueba mínimo, vigencia y si se aplica a la cesta. El padrino también puede recibir un cheque; no hay enlace personal publicado aquí.",
+        "href": "https://ayuda.privalia.es/article/577-como-funciona",
+        "short": "−10 € con invitación, si se acepta",
+        "calc": {
+          "fixed": 10
+        },
+        "reviewAfter": "2026-12-19T23:59:59+01:00"
       }
     ],
     "Zalando": [
       {
-        "tag": "caja",
+        "tag": "posible",
         "title": "10 € de invitación, si la recibes",
         "detail": "Tarjeta regalo para una primera compra elegible con una invitación individual. No es un código público; hay artículos excluidos.",
-        "href": "https://www.zalando.es/refer-a-friend-tc//"
+        "href": "https://www.zalando.es/refer-a-friend-tc//",
+        "short": "−10 € con invitación, si se acepta",
+        "calc": {
+          "fixed": 10
+        },
+        "reviewAfter": "2026-12-19T23:59:59+01:00"
+      }
+    ],
+    "AFEW STORE": [
+      {
+        "tag": "posible",
+        "title": "Descuento para estudiantes",
+        "detail": "Requiere Student Beans. No encontramos un cupón universal de bienvenida ni confirmación para esta referencia.",
+        "href": "https://en.afew-store.com/pages/student-discount"
+      }
+    ],
+    "Dooers Sneakers": [
+      {
+        "tag": "posible",
+        "title": "Cupón al suscribirte a la newsletter",
+        "detail": "La tienda anuncia un cupón de primera compra, pero muestra porcentajes distintos en portada y en ayuda. Usa la cifra del correo recibido. Las bases excluyen productos ya rebajados más del 10 % y otros cupones. Sin stock apto de este modelo comprobado.",
+        "href": "https://www.dooerssneakers.com/es-es/terminosycondicionespromociones",
+        "reviewAfter": "2026-12-19T23:59:59+01:00"
       }
     ]
   },
