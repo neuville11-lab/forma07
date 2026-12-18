@@ -484,6 +484,8 @@ const privateSportEditions=[
   }
 ];
 const privaliaEditions=[
+  {"sku":"II9807-002","title":"LV8 · Blanco / Beige","group":"Hombre","colors":["#eeeae1","#c8b698"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105877986","Precio socio · Envío por confirmar",["39","40"]]]},
+  {"sku":"IR0951-201","title":"LV8 Denim · Beige / Gris","group":"Hombre","colors":["#cdbc9c","#a7a4a0"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919135","Precio socio · Envío por confirmar",["38.5","39","40","49.5"]]]},
   {"sku":"IV4721-100","title":"SE · Blanco / Rosa pálido","group":"Mujer","colors":["#f4f0e9","#ead8da"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105876091","Precio socio · Envío por confirmar",["42.5","43","44","44.5"]]]},
   {"sku":"IV5732-001","title":"Gris","group":"Hombre","colors":["#a6a6a2","#e9e9e8"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105876473","Precio socio · Envío por confirmar",["38.5","40.5","44.5","45.5","47.5","49.5"]]]},
   {"sku":"IR5596-900","title":"Plaid · Cuadros multicolor","group":"Mujer","colors":["#bc9e7f","#565657","#a75b5d"],"shops":[["Privalia","PR",59.99,"https://es.privalia.com/gr/product/915078/104919194","Precio socio · Envío por confirmar",["35.5","36","37.5","38","38.5","39","40","40.5","41"]]]},
