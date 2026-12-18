@@ -1,5 +1,8 @@
 name: Radar Vinted
 on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/radar-vinted.yml, scripts/radar-vinted.mjs]
   workflow_dispatch:
     inputs:
       sku:
@@ -24,10 +27,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/radar-vinted.mjs
+      - name: Comprobar la conexión y actualizar la muestra
+        run: |
+          if [ -z "$COMPSAPI_KEY" ]; then
+            echo "::error::Falta el secreto de repositorio COMPSAPI_KEY."
+            exit 1
+          fi
+          node scripts/radar-vinted.mjs
         env:
           COMPSAPI_KEY: ${{ secrets.COMPSAPI_KEY }}
-          RADAR_SKU: ${{ inputs.sku }}
+          RADAR_SKU: ${{ github.event_name == 'push' && 'CW2288-111' || inputs.sku }}
       - name: Guardar solo estadísticas agregadas
         run: |
           if git diff --quiet -- radar/vinted-margen.json; then exit 0; fi
