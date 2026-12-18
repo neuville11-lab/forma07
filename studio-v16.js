@@ -484,6 +484,7 @@ const privateSportEditions=[
   }
 ];
 const privaliaEditions=[
+  {"sku":"IH7332-001","title":"Soft Pearl / White / Ghost","group":"Hombre","colors":["#ddd8cc","#f6f5f0","#dce0e8"],"shops":[["Privalia","PR",54.99,"https://es.privalia.com/gr/product/915078/104918637","Precio socio · Envío por confirmar",["38.5","39","40","40.5","41","45","45.5","47","49.5"]]]},
   {
     "sku": "IO4842-100",
     "title": "Blanco · Piel premium",
@@ -698,7 +699,7 @@ function photoLinks(m){
 function externalPhoto(text,href,kind){
  const a=el('a',text,kind);a.href=safeURL(href);a.target='_blank';a.rel='noopener noreferrer';return a;
 }
-const photoHosts=new Set(['static.nike.com','www.nike.sa','asset.snipes.com','i1.t4s.cz','assets.footlocker.com','images.footlocker.com']);
+const photoHosts=new Set(['static.nike.com','www.nike.sa','asset.snipes.com','i1.t4s.cz','assets.footlocker.com','images.footlocker.com','media.veepee.com']);
 function originalSource(value){
  try{const u=new URL(value);return u.protocol==='https:'&&photoHosts.has(u.hostname)?u.href:'';}catch{return '';}
 }
@@ -929,9 +930,10 @@ function renderOffers(){
   const condition=(ship||'').replace(/\s*·?\s*Tallas vistas:\s*.*$/i,'').trim();
   if(condition&&!/^Envío gratis/.test(condition))store.append(el('small',condition,'offer-condition'));
   if(until)store.append(el('small','Campaña hasta el '+new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'Europe/Madrid'}).format(new Date(until)),'offer-condition'));
-  const [totalLabel,total]=estimateDelivery(name,price);
+  const shippingUnconfirmed=(ship||'').includes('Envío por confirmar');
+  const [totalLabel,total]=shippingUnconfirmed?['Total con envío','Por confirmar en cesta']:estimateDelivery(name,price);
   const metrics=el('div',null,'offer-metrics');
-  metrics.append(offerMetric('Producto',euro.format(price),'offer-product'),offerMetric('Envío',postalFor(name,price),'offer-delivery'),offerMetric(totalLabel,total,'offer-total'));
+  metrics.append(offerMetric('Producto',euro.format(price),'offer-product'),offerMetric('Envío',shippingUnconfirmed?'Por confirmar en cesta':postalFor(name,price),'offer-delivery'),offerMetric(totalLabel,total,'offer-total'));
   li.append(store,metrics,link,offerSizes(availability,wanted));
   const savings=globalThis.FORMA07_SAVINGS?.offer(name,m.sku,price);if(savings)li.append(savings);
   list.append(li);
