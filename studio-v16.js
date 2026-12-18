@@ -45,6 +45,7 @@ const shopAdditions={
     ]
   ],
   "CW2288-001": [
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-black-black-ni-cw2288-001","Envío estándar gratis · No acumulable con códigos ni bienvenida",["40","40.5","42","42.5","44","44.5","45","45.5","46","47","47.5","49.5"]],
     ["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-001","Talla vista: 38,5",["38.5"]],
     [
       "SNIPES",
@@ -70,6 +71,7 @@ const shopAdditions={
     ]
   ],
   "CT2302-100": [
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["39","40.5","44","44.5","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
     ["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ct2302-100","Tallas vistas: 38,5 / 39 / 40 / 40,5 / 45,5 / 46 / 47,5",["38.5","39","40","40.5","45.5","46","47.5"]],
     [
       "Dooers Sneakers",
@@ -247,6 +249,7 @@ const archiveModels=[
       "#f2eee7"
     ],
     "shops": [
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["36","36.5","39","40.5","44.5"]],
       [
         "Nike",
         "NI",
@@ -591,7 +594,7 @@ function postalFor(name,price){
  if(name==='11teamsports')return '0 € estándar';
  if(name==='AW LAB')return '0 € estándar';
  if(name==='SNIPES')return '0 € estándar';
- if(name==='Ekinsport')return 'Estándar anunciado gratis · confirma modalidad en la cesta';
+ if(name==='Ekinsport')return '0 € estándar indicado';
  if(name==='Otrium')return '8,95 € estándar a España peninsular';
  if(name==='AFEW STORE')return '8,99 € estándar a España';
  if(name==='Footshop')return 'Desde 5,49 € según opción';
@@ -876,7 +879,7 @@ function renderVisualMatch(m){
  const extra=q('#visual-savings');if(extra){extra.replaceChildren();if(url){const card=globalThis.FORMA07_SAVINGS?.offer('Zalando',null,null);if(card)extra.append(card);}}
 }
 function estimateDelivery(name,price){
- const known={ Zalando:[0,''], '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'AFEW STORE':[8.99,''], Otrium:[8.95,''], 'NOIRFONCE':[0,''],
+ const known={ Zalando:[0,''], '11teamsports':[0,''], Ekinsport:[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'AFEW STORE':[8.99,''], Otrium:[8.95,''], 'NOIRFONCE':[0,''],
   'Foot Locker':[5.49,' sin FLX'], Footshop:[5.49,' mínimo'], Privalia:[3.95,' mínimo'] };
  const info=name==='Nike'?[price>=99?0:5,price>=99?'':' sin cuenta']:known[name];
  if(!info)return ['Total con envío',name==='Gorilla Outlet'?'Por confirmar en cesta':'Por confirmar'];
