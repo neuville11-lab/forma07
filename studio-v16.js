@@ -664,6 +664,9 @@ const catalog=[
  ...privaliaEditions,
  {sku:'IV5732-100',title:'Blanco / Game Royal',group:'Hombre',colors:['#f6f5f0','#244aaa'],shops:[]}
 ].map(m=>footLockerDec15[m.sku]?({...m,shops:[...m.shops,footLockerDec15[m.sku]]}):m);
+if(document.currentScript?.hasAttribute('data-radar-catalog')){
+ globalThis.FORMA07_RADAR_CATALOG=catalog.map(m=>({sku:m.sku,title:m.title,offers:currentShops(m).map(o=>[...o.slice(0,5),productSizes(o)||[]])}));
+}else{
 function catalogueByPrice(term,group){
  return catalog.map((model,index)=>{
   const shops=currentShops(model);
@@ -954,3 +957,5 @@ function openPriceHash(){
 }
 window.addEventListener('hashchange',openPriceHash);openPriceHash();
 
+
+}

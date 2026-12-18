@@ -12,7 +12,7 @@ const o={sku:"SKU",size:"42",condition:"new",buy:4000,expenses:500,cashback:0,or
 const comps=[6000,7000,8000,9000,10000].map(price=>({sku:"SKU",size:"42",condition:"new",kind:"observed",price,date}));
 assert.equal(estimate(o,comps,now).profit,2500);
 assert.equal(estimate(o,[{...comps[0],kind:"active"}],now).profit,null);
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {})});
 try{
  const page=await browser.newPage({viewport:{width:390,height:844}});
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
@@ -59,7 +59,7 @@ try{
  try{await frame.locator("#key-settings").getByText("CompsAPI · Clave guardada",{exact:true}).waitFor({timeout:15000});}catch(e){console.log("diagnostics",await page.evaluate(()=>window.calls),errors,await frame.locator("#key-settings").innerText(),await frame.locator("#key-status").innerText());throw e;}
  await frame.locator("#quick-url").fill("https://www.nike.com/es/t/test");
  await frame.getByRole("button",{name:"Analizar rentabilidad"}).click();
- await frame.locator("#quick-result").getByText("Evaluar compra · margen orientativo antes de gastos").waitFor();
+ await frame.locator("#quick-result").getByText("Margen positivo antes de gastos").waitFor();
  await frame.locator("#provider-offer").selectOption({index:1});
  await frame.getByRole("button",{name:"Consultar ventas"}).click();
  await frame.locator("#provider-result").getByText("Mediana",{exact:true}).waitFor();
@@ -79,6 +79,27 @@ try{
  await frame.locator("#quick-result").getByText("Mediana",{exact:true}).waitFor();
  await page.evaluate(()=>window.RentavioRadar.reset());
  assert.equal(await page.locator("iframe").count(),0);
+ const g=await browser.newPage({viewport:{width:375,height:812}});
+ const publicErrors=[];g.on("pageerror",e=>publicErrors.push(e.message));
+ await g.route("https://force.test/**",r=>{
+  const u=new URL(r.request().url()),path=u.pathname==="/radar/"?"radar/index.html":u.pathname.slice(1);
+  let body;try{body=readFileSync(path,"utf8");}catch{body="";}
+  return r.fulfill({contentType:path.endsWith(".js")?"application/javascript; charset=utf-8":"text/html; charset=utf-8",body});
+ });
+ await g.goto("https://force.test/radar/");
+ const gFrame=g.frameLocator("iframe"), inUrl=gFrame.locator("#quick-url");
+ const submit=gFrame.getByRole("button",{name:"Identificar zapatilla"});
+ await inUrl.fill("https://www.zalando.es/nike-sportswear-air-force-1-07-unisex-zapatillas-light-bonecoconut-milk-black-ni112o0y5-q14.html?size=45");
+ await submit.click();
+ await gFrame.locator("#quick-result").getByText("Zalando · FJ4146-007",{exact:true}).waitFor();
+ await gFrame.locator("#quick-result").getByText(/Precio del producto: 89,95/).waitFor();
+ await gFrame.locator("#quick-result").getByText(/API de ventas todavía no está disponible sin sesión/).waitFor();
+ await inUrl.fill("https://www.zalando.es/nike-sportswear-air-force-1-zapatillas-whiteblack-ni112o0h3-a11.html");
+ await submit.click();
+ await gFrame.locator("#quick-result").getByText(/No calculamos el margen con un parecido visual/).waitFor();
+ assert.equal(await gFrame.getByRole("link",{name:/Consultar ventas/}).count(),0);
+ await g.close();
+ assert.deepEqual(publicErrors,[]);
  assert.deepEqual(errors,[]);
  console.log("Radar: cálculo, navegador móvil, guardado simulado, borrador y proveedor simulado OK");
 }finally{await browser.close()}
