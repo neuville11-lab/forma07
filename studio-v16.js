@@ -484,6 +484,7 @@ const privateSportEditions=[
   }
 ];
 const privaliaEditions=[
+  {"sku":"IO4842-500","title":"Violeta","group":"Mujer","colors":["#68516f","#b59fbe"],"shops":[["Privalia","PR",84.99,"https://es.privalia.com/gr/product/915078/105876398","Precio socio · Envío por confirmar",["35.5","36","36.5","37.5","38","39","40","40.5","41","42","42.5","43"]]]},
   {"sku":"II9807-002","title":"LV8 · Blanco / Beige","group":"Hombre","colors":["#eeeae1","#c8b698"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105877986","Precio socio · Envío por confirmar",["39","40"]]]},
   {"sku":"IR0951-201","title":"LV8 Denim · Beige / Gris","group":"Hombre","colors":["#cdbc9c","#a7a4a0"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919135","Precio socio · Envío por confirmar",["38.5","39","40","49.5"]]]},
   {"sku":"IV4721-100","title":"SE · Blanco / Rosa pálido","group":"Mujer","colors":["#f4f0e9","#ead8da"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105876091","Precio socio · Envío por confirmar",["42.5","43","44","44.5"]]]},
@@ -676,7 +677,7 @@ const footLockerDec15={
 };
 const snipesEditions=[
   {"sku":"II9807-700","title":"LV8 · Twine / Linen","group":"Hombre","colors":["#c2a983","#dfd1bd"],"shops":[["SNIPES","SN",70.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-107036","Precio sin código",["40","40.5","41","42","42.5"]]]},
-  {"sku":"II9807-100","title":"LV8 · Off-White / Summit White","group":"Hombre","colors":["#dbd9d3","#eae7e1"],"shops":[["SNIPES","SN",70.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-gris-97839","Precio sin código",["40"]]]},
+  {"sku":"II9807-100","title":"LV8 · Off-White / Summit White","group":"Hombre","colors":["#dbd9d3","#eae7e1"],"shops":[["SNIPES","SN",70,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-gris-97839","Precio sin código",["40"]],["Privalia","PR",44.99,"https://es.privalia.com/gr/product/915078/104919210","Precio socio · Envío por confirmar",["38.5","39","40","40.5","41","42.5","44.5","45.5","47"]]]},
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[["SNIPES","SN",70.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lx-blanco-43613","Precio sin código",["38.5"]]]},
 ];
 const catalog=[
