@@ -33,7 +33,7 @@ try{
     if(b.action==="set"){window.configured[b.provider]=true;return {data:{configured:true}}}
     if(b.action==="product"&&b.url.includes("zalando.es"))return {data:{product:{url:b.url,shop:"Zalando",brand:"Nike",sku:"",storeSku:"NI112O0H3-A11",name:"Nike air force 1 white black",price:null,fromPrice:null,sizes:[],partial:true}}};
     if(b.action==="product")return {data:{product:{url:"https://www.nike.com/es/t/test",shop:"Nike",brand:"Nike",sku:"TEST-001",name:"Pegasus 41",price:40,sizes:[{size:"42",price:40,available:true}]}}};
-    if(b.action==="scan")return {data:{rows:[70,75,80,85,90].map(price=>({size:"42",price,exact:true,newItem:true,estimated:false}))}};
+    if(b.action==="scan")return {data:{rows:[70,75,80,85,90].map(price=>({size:"42",price,exact:true,newItem:true,newWithTags:true,estimated:false}))}};
     return {data:{count:5,median:80,p25:70,p75:90,days:5,currency:"EUR",items:[]}}}}
   };
   window.RentavioRadar.mount("test-user",d=>{window.draft=d},client).then(()=>{document.querySelector("details").open=true});
@@ -59,7 +59,7 @@ try{
  try{await frame.locator("#key-settings").getByText("CompsAPI · Clave guardada",{exact:true}).waitFor({timeout:15000});}catch(e){console.log("diagnostics",await page.evaluate(()=>window.calls),errors,await frame.locator("#key-settings").innerText(),await frame.locator("#key-status").innerText());throw e;}
  await frame.locator("#quick-url").fill("https://www.nike.com/es/t/test");
  await frame.getByRole("button",{name:"Analizar rentabilidad"}).click();
- await frame.locator("#quick-result").getByText("Margen positivo antes de gastos").waitFor();
+ await frame.locator("#quick-result").getByText("Compensa antes de gastos").waitFor();
  await frame.locator("#provider-offer").selectOption({index:1});
  await frame.getByRole("button",{name:"Consultar ventas"}).click();
  await frame.locator("#provider-result").getByText("Mediana",{exact:true}).waitFor();
@@ -80,6 +80,8 @@ try{
  await page.evaluate(()=>window.RentavioRadar.reset());
  assert.equal(await page.locator("iframe").count(),0);
  const g=await browser.newPage({viewport:{width:375,height:812}});
+ const testSales={version:1,provider:"CompsAPI",products:{"CW2288-111":{checkedAt:new Date(Date.now()-1000).toISOString(),sizes:{"42":{count:5,mean:135},"43":{count:1}}}}};
+ await g.route("https://raw.githubusercontent.com/neuville11-lab/forma07/main/radar/vinted-margen.json",r=>r.fulfill({contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify(testSales)}));
  const publicErrors=[];g.on("pageerror",e=>publicErrors.push(e.message));
  await g.route("https://force.test/**",r=>{
   const u=new URL(r.request().url()),path=u.pathname==="/radar/"?"radar/index.html":u.pathname.slice(1);
@@ -93,7 +95,7 @@ try{
  await submit.click();
  await gFrame.locator("#quick-result").getByText("Zalando · FJ4146-007",{exact:true}).waitFor();
  await gFrame.locator("#quick-result").getByText(/Precio del producto: 89,95/).waitFor();
- await gFrame.locator("#quick-result").getByText(/API de ventas todavía no está disponible sin sesión/).waitFor();
+ await gFrame.locator("#quick-result").getByText(/Todavía no hay una estimación con ventas de Vinted/).waitFor();
  await inUrl.fill("https://www.zalando.es/nike-sportswear-air-force-1-zapatillas-whiteblack-ni112o0h3-a11.html");
  await submit.click();
  await gFrame.locator("#quick-result").getByText(/No calculamos el margen con un parecido visual/).waitFor();
@@ -102,6 +104,11 @@ try{
  await submit.click();
  await gFrame.locator("#quick-result").getByText("SNIPES · CW2288-111",{exact:true}).waitFor();
  assert.equal(await gFrame.getByRole("link",{name:"Ver ficha original"}).getAttribute("href"),"https://www.snipes.com/es-es/p/nike-air-force-1-07-blanco-1727");
+ await gFrame.locator("#quick-result").locator('input[aria-label="Talla EU"]').fill("42");
+ await gFrame.locator("#quick-result").getByText("Compensa antes de gastos",{exact:true}).waitFor();
+ await gFrame.locator("#quick-result").getByText(/15,01/).waitFor();
+ await gFrame.locator("#quick-result").locator('input[aria-label="Talla EU"]').fill("43");
+ await gFrame.locator("#quick-result").getByText("No hay datos suficientes",{exact:true}).waitFor();
  await inUrl.fill("https://www.snipes.com/es-es/p/nike-air-force-1-07-blanco-1727?color=unverified");
  await submit.click();
  await gFrame.locator("#quick-result").getByText(/No hemos podido identificar la referencia/).waitFor();
