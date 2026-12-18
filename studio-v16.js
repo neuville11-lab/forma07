@@ -9,7 +9,7 @@ const models=[
 
 const shopAdditions={
   "CW2288-111": [
-    ["Ekinsport","EK",94.99,"https://www.ekinsport.com/es/air-force-1-07-white-white-ni-cw2288-111","Oferta de Navidad · no acumulable",["40","42.5","44","44.5","45","45.5","46","47","47.5","48.5","49.5","52.5"]],
+    ["Ekinsport","EK",94.99,"https://www.ekinsport.com/es/air-force-1-07-white-white-ni-cw2288-111","Oferta de Navidad · no acumulable",["40","44","44.5","45","45.5","46","47","47.5","48.5","49.5","52.5"]],
     ["AFEW STORE","AF",94.99,"https://en.afew-store.com/products/nike-air-force-1-07-white-white","Tallas consultadas · Envío a España",["42.5","44","44.5","45","45.5"]],
     ["Gorilla Outlet","GO",91,"https://www.gorillaoutlet.es/product/zapatillas-nike-air-force-1-07-cw2288-111-originales-caja-original-p-0194500874923","Último par al consultar · EU 42",["42"],null,"2026-12-17T20:00:00+01:00"],
     ["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-111","Tallas vistas: 38,5 / 45,5 / 46",["38.5","45.5","46"]],
@@ -45,7 +45,7 @@ const shopAdditions={
     ]
   ],
   "CW2288-001": [
-    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-black-black-ni-cw2288-001","Envío estándar gratis · No acumulable con códigos ni bienvenida",["40","40.5","42","42.5","44","44.5","45","45.5","46","47","47.5","49.5"]],
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-black-black-ni-cw2288-001","Envío estándar gratis · No acumulable con códigos ni bienvenida",["40","40.5","41","42","42.5","44","44.5","45","45.5","46","47","47.5","49.5"]],
     ["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-001","Talla vista: 38,5",["38.5"]],
     [
       "SNIPES",
@@ -71,7 +71,7 @@ const shopAdditions={
     ]
   ],
   "CT2302-100": [
-    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["39","40.5","44","44.5","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["39","40","40.5","44","44.5","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
     ["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ct2302-100","Tallas vistas: 38,5 / 39 / 40 / 40,5 / 45,5 / 46 / 47,5",["38.5","39","40","40.5","45.5","46","47.5"]],
     [
       "Dooers Sneakers",
@@ -249,7 +249,7 @@ const archiveModels=[
       "#f2eee7"
     ],
     "shops": [
-    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["36","36.5","39","40.5","44.5"]],
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["36","36.5","39","40.5","43","44.5"]],
       [
         "Nike",
         "NI",
@@ -484,6 +484,7 @@ const privateSportEditions=[
   }
 ];
 const privaliaEditions=[
+  {"sku":"IU7557-236","title":"Crema II / Plata metalizado / Blanco","group":"Mujer","colors":["#e5dac8","#c2c2bf","#faf9f2"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/105878176","Precio socio · Envío por confirmar",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43"]]]},
   {"sku":"IH7332-001","title":"Soft Pearl / White / Ghost","group":"Hombre","colors":["#ddd8cc","#f6f5f0","#dce0e8"],"shops":[["Privalia","PR",54.99,"https://es.privalia.com/gr/product/915078/104918637","Precio socio · Envío por confirmar",["38.5","39","40","40.5","41","45","45.5","47","49.5"]]]},
   {
     "sku": "IO4842-100",
