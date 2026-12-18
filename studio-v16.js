@@ -45,7 +45,7 @@ const shopAdditions={
     ]
   ],
   "CW2288-001": [
-    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-black-black-ni-cw2288-001","Envío estándar gratis · No acumulable con códigos ni bienvenida",["40","40.5","41","42","42.5","44","44.5","45","45.5","46","47","47.5","49.5"]],
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-black-black-ni-cw2288-001","Envío estándar gratis · No acumulable con códigos ni bienvenida",["40","41","42","44","44.5","45","45.5","46","47","47.5","49.5"]],
     ["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-001","Talla vista: 38,5",["38.5"]],
     [
       "SNIPES",
@@ -249,7 +249,7 @@ const archiveModels=[
       "#f2eee7"
     ],
     "shops": [
-    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["36","36.5","39","40.5","43","44.5"]],
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["36","36.5","39","40.5","44.5"]],
       [
         "Nike",
         "NI",
@@ -484,6 +484,7 @@ const privateSportEditions=[
   }
 ];
 const privaliaEditions=[
+  {"sku":"FJ4146-133","title":"Blanco","group":"Hombre","colors":["#eeeae1","#ddd7c8"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105875747","Precio socio · Envío por confirmar",["40","42.5","43"]]]},
   {"sku":"IO4842-500","title":"Violeta","group":"Mujer","colors":["#68516f","#b59fbe"],"shops":[["Privalia","PR",84.99,"https://es.privalia.com/gr/product/915078/105876398","Precio socio · Envío por confirmar",["35.5","36","36.5","37.5","38","39","40","40.5","41","42","42.5","43"]]]},
   {"sku":"II9807-002","title":"LV8 · Blanco / Beige","group":"Hombre","colors":["#eeeae1","#c8b698"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105877986","Precio socio · Envío por confirmar",["39","40"]]]},
   {"sku":"IR0951-201","title":"LV8 Denim · Beige / Gris","group":"Hombre","colors":["#cdbc9c","#a7a4a0"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919135","Precio socio · Envío por confirmar",["38.5","39","40","49.5"]]]},
