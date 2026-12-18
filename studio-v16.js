@@ -103,6 +103,7 @@ const archiveModels=[
       "#ebe9e2"
     ],
     "shops": [
+      ["Otrium","OT",67.99,"https://www.otrium.es/product/nike-air-force-1-07-mens-shoes-black-white","Tallas verificadas · envío separado",["38.5","47","47.5","48.5","50.5","51.5","52.5"]],
       [
         "Nike",
         "NI",
@@ -139,7 +140,7 @@ const archiveModels=[
       "#eeebd7"
     ],
     "shops": [
-      ["Zalando","ZA",89.95,"https://www.zalando.es/nike-sportswear-air-force-1-07-unisex-zapatillas-light-bonecoconut-milk-black-ni112o0y5-q14.html?size=45","Vendido y enviado por Zalando · Tallas consultadas",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]],
+      ["Zalando","ZA",95.95,"https://www.zalando.es/nike-sportswear-air-force-1-07-unisex-zapatillas-light-bonecoconut-milk-black-ni112o0y5-q14.html?size=45","Vendido y enviado por Zalando · Tallas consultadas",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]],
       [
         "Nike",
         "NI",
@@ -588,6 +589,7 @@ function postalFor(name,price){
  if(name==='11teamsports')return '0 € estándar';
  if(name==='AW LAB')return '0 € estándar';
  if(name==='SNIPES')return '0 € estándar';
+ if(name==='Otrium')return '8,95 € estándar a España peninsular';
  if(name==='AFEW STORE')return '8,99 € estándar a España';
  if(name==='Footshop')return 'Desde 5,49 € según opción';
  if(name==='Privalia')return 'Desde 3,95 € · se confirma en la cesta';
@@ -871,7 +873,7 @@ function renderVisualMatch(m){
  const extra=q('#visual-savings');if(extra){extra.replaceChildren();if(url){const card=globalThis.FORMA07_SAVINGS?.offer('Zalando',null,null);if(card)extra.append(card);}}
 }
 function estimateDelivery(name,price){
- const known={ Zalando:[0,''], '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'AFEW STORE':[8.99,''], 'NOIRFONCE':[0,''],
+ const known={ Zalando:[0,''], '11teamsports':[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'AFEW STORE':[8.99,''], Otrium:[8.95,''], 'NOIRFONCE':[0,''],
   'Foot Locker':[5.49,' sin FLX'], Footshop:[5.49,' mínimo'], Privalia:[3.95,' mínimo'] };
  const info=name==='Nike'?[price>=99?0:5,price>=99?'':' sin cuenta']:known[name];
  if(!info)return ['Total con envío',name==='Gorilla Outlet'?'Por confirmar en cesta':'Por confirmar'];
