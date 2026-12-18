@@ -34,7 +34,7 @@ const shopAdditions={
       119.99,
       "https://www.snipes.com/es-es/p/nike-air-force-1-%2707-blanco-1727",
       "Envío gratis · Tallas consultadas",
-      ["40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48","48.5"]
+      ["40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47.5","48","48.5"]
     ],
     [
       "Footshop",
@@ -86,7 +86,7 @@ const shopAdditions={
       119.99,
       "https://www.snipes.com/es-es/p/nike-air-force-1-weiss-834",
       "Envío gratis · Tallas consultadas",
-      ["40","40.5","41","42","42.5","43","44","44.5","45","45.5","47.5"]
+      ["40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47.5"]
     ],
     [
       "AW LAB",
@@ -596,7 +596,7 @@ function postalFor(name,price){
  if(name==='Foot Locker')return '5,49 € sin FLX · 0 € con FLX';
  if(name==='11teamsports')return '0 € estándar';
  if(name==='AW LAB')return '0 € estándar';
- if(name==='SNIPES')return '0 € estándar';
+ if(name==='SNIPES')return price>=85?'0 € estándar':'6,99 € estándar';
  if(name==='Ekinsport')return '0 € estándar indicado';
  if(name==='Otrium')return '8,95 € estándar a España peninsular';
  if(name==='AFEW STORE')return '8,99 € estándar a España';
@@ -668,7 +668,13 @@ const footLockerDec15={
   ]
  ]
 };
+const snipesEditions=[
+  {"sku":"II9807-700","title":"LV8 · Twine / Linen","group":"Hombre","colors":["#c2a983","#dfd1bd"],"shops":[["SNIPES","SN",70.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-107036","Precio sin código",["40","40.5","41","42","42.5"]]]},
+  {"sku":"II9807-100","title":"LV8 · Off-White / Summit White","group":"Hombre","colors":["#dbd9d3","#eae7e1"],"shops":[["SNIPES","SN",70.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-gris-97839","Precio sin código",["40"]]]},
+  {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[["SNIPES","SN",70.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lx-blanco-43613","Precio sin código",["38.5"]]]},
+];
 const catalog=[
+ ...snipesEditions,
  ...models.map((m,i)=>({...m,group:'Hombre',colors:[['#efede1'],['#272725'],['#eceae0','#262528']][i],shops:[...m.shops,...shopAdditions[m.sku]]})),
  ...archiveModels.map(m=>({...m,shops:[...m.shops,...(m.sku==='CT2302-002'?[privateSportOffer]:[]),...(privaliaOfferBySku[m.sku]?[privaliaOfferBySku[m.sku]]:[])]})),
  ...privateSportEditions,
@@ -882,7 +888,7 @@ function renderVisualMatch(m){
  const extra=q('#visual-savings');if(extra){extra.replaceChildren();if(url){const card=globalThis.FORMA07_SAVINGS?.offer('Zalando',null,null);if(card)extra.append(card);}}
 }
 function estimateDelivery(name,price){
- const known={ Zalando:[0,''], '11teamsports':[0,''], Ekinsport:[0,''], 'AW LAB':[0,''], 'SNIPES':[0,''], 'AFEW STORE':[8.99,''], Otrium:[8.95,''], 'NOIRFONCE':[0,''],
+ const known={ Zalando:[0,''], '11teamsports':[0,''], Ekinsport:[0,''], 'AW LAB':[0,''], 'SNIPES':[price>=85?0:6.99,''], 'AFEW STORE':[8.99,''], Otrium:[8.95,''], 'NOIRFONCE':[0,''],
   'Foot Locker':[5.49,' sin FLX'], Footshop:[5.49,' mínimo'], Privalia:[3.95,' mínimo'] };
  const info=name==='Nike'?[price>=99?0:5,price>=99?'':' sin cuenta']:known[name];
  if(!info)return ['Total con envío',name==='Gorilla Outlet'?'Por confirmar en cesta':'Por confirmar'];
