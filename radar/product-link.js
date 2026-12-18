@@ -7,10 +7,23 @@
  const hostKey=u=>u.hostname.toLowerCase().replace(/^www\./,"");
  const pathKey=u=>u.pathname.replace(/\/$/,"").toLowerCase();
  const variantKeys=u=>[...u.searchParams].filter(([k])=>/^(?:dwvar_.*_color|variant|color|colour)$/i.test(k));
- const same=(a,b)=>a.protocol==="https:"&&hostKey(a)===hostKey(b)&&pathKey(a)===pathKey(b)&&variantKeys(a).every(([k,v])=>b.searchParams.get(k)===v)&&variantKeys(b).every(([k,v])=>a.searchParams.get(k)===v);
+ const catalogueId=u=>{
+  const h=hostKey(u),p=pathKey(u);
+  if(h==="snipes.com"){const m=p.match(/^\/([a-z]{2}-[a-z]{2})\/p\/[^/]+-(\d{3,10})(?:\.html)?$/);return m?"snipes:"+m[1]+":"+m[2]:"";}
+  if(h==="zalando.es"){const m=p.match(/^\/[^/]+-([a-z0-9]{9}-[a-z0-9]{3})\.html$/);return m?"zalando:"+m[1]:"";}
+  if(h==="footlocker.es"){const m=p.match(/^\/(?:es\/)?product\/(?!model\/)(?:[^/]+\/)+(\d{8,16})\.html$/);return m?"footlocker:"+m[1]:"";}
+  return "";
+ };
+ const same=(a,b)=>{
+  if(a.protocol!=="https:"||b.protocol!=="https:"||hostKey(a)!==hostKey(b))return false;
+  const id=catalogueId(a);
+  return (pathKey(a)===pathKey(b)||!!id&&id===catalogueId(b))&&variantKeys(a).every(([k,v])=>b.searchParams.get(k)===v)&&variantKeys(b).every(([k,v])=>a.searchParams.get(k)===v);
+ };
  const sizeOf=v=>/^\d{2}(?:[.,]\d{1,2})?$/.test(v||"")&&Number(v.replace(",", "."))>=20&&Number(v.replace(",", "."))<=60?String(Number(v.replace(",", "."))):"";
  function product(value){
   const u=new URL(String(value));if(u.protocol!=="https:"||u.username||u.password||u.port||u.href.length>1500||u.pathname==="/")throw Error("Pega un enlace HTTPS a una ficha de producto.");
+  for(const k of [...u.searchParams.keys()])if(/^(?:utm_.+|gclid|gbraid|wbraid|gad_.+|fbclid|msclkid)$/i.test(k))u.searchParams.delete(k);
+  u.hash="";
   let path;try{path=decodeURIComponent(u.pathname)}catch{path=u.pathname}
   const host=hostKey(u),shop=[...allowed].find(([x])=>host===x||host.endsWith("."+x))?.[1]||host;
   const brand=shop==="Adidas"||/\badidas\b/i.test(path)?"Adidas":shop==="Nike"||/\bnike\b/i.test(path)?"Nike":"";

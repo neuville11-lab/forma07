@@ -98,6 +98,13 @@ try{
  await submit.click();
  await gFrame.locator("#quick-result").getByText(/No calculamos el margen con un parecido visual/).waitFor();
  assert.equal(await gFrame.getByRole("link",{name:/Consultar ventas/}).count(),0);
+ await inUrl.fill("https://www.snipes.com/es-es/p/nike-air-force-1-07-blanco-1727?utm_source=google&utm_medium=cpc&gbraid=example&gclid=example");
+ await submit.click();
+ await gFrame.locator("#quick-result").getByText("SNIPES · CW2288-111",{exact:true}).waitFor();
+ assert.equal(await gFrame.getByRole("link",{name:"Ver ficha original"}).getAttribute("href"),"https://www.snipes.com/es-es/p/nike-air-force-1-07-blanco-1727");
+ await inUrl.fill("https://www.snipes.com/es-es/p/nike-air-force-1-07-blanco-1727?color=unverified");
+ await submit.click();
+ await gFrame.locator("#quick-result").getByText(/No hemos podido identificar la referencia/).waitFor();
  await g.close();
  assert.deepEqual(publicErrors,[]);
  assert.deepEqual(errors,[]);
