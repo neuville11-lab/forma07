@@ -18,7 +18,8 @@ const shopAdditions={
       "11",
       98.4,
       "https://11teamsports.es/p/nike-air-force-1-07-cw2288-111",
-      "Envío gratis indicado"
+      "Envío gratis indicado · Tallas consultadas",
+      ["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47.5","48.5","49.5","51.5","52.5"]
     ],
     [
       "AW LAB",
