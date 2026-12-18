@@ -1,5 +1,6 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "IH7332-001": {"photo":"https://media.veepee.com/v1/media/8016ecc1-1c62-4767-baf6-a7d219f16230","gallery":"https://es.privalia.com/gr/product/915078/104918637","source":"Privalia","member":true,"gallerySource":"Privalia","angles":["https://media.veepee.com/v1/media/0806b4a9-518a-4153-8e75-909682c4505d","https://media.veepee.com/v1/media/68ba0ece-d787-4820-a7ba-c99bebd06a07","https://media.veepee.com/v1/media/8048efa3-d720-496d-9169-593634e0a45c","https://media.veepee.com/v1/media/6c24c220-c9ec-4c33-ba5f-9677a37cd44f","https://media.veepee.com/v1/media/5004ca61-a0b0-4604-95c4-986faf1e69fd"]},
   "IV5732-100": {
     "photo": "https://assets.footlocker.com/is/image/FLDM/314109774704_01?fmt=webp-alpha&bfc=on&wid=500&hei=500",
     "gallery": "https://www.footlocker.es/es/product/~/314109774704.html",
