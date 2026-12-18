@@ -484,6 +484,7 @@ const privateSportEditions=[
   }
 ];
 const privaliaEditions=[
+  {"sku":"IR5596-900","title":"Plaid · Cuadros multicolor","group":"Mujer","colors":["#bc9e7f","#565657","#a75b5d"],"shops":[["Privalia","PR",59.99,"https://es.privalia.com/gr/product/915078/104919194","Precio socio · Envío por confirmar",["35.5","36","37.5","38","38.5","39","40","40.5","41"]]]},
   {"sku":"HV4406-001","title":"Beige claro · Ante","group":"Mujer","colors":["#d7c9b7","#efe4d9"],"shops":[["Privalia","PR",54.99,"https://es.privalia.com/gr/product/915078/105876948","Precio socio · Envío por confirmar",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43"]]]},
   {"sku":"II9807-300","title":"LV8 · Dusty Olive / Celadon","group":"Hombre","colors":["#8b8563","#b7be9e","#827753"],"shops":[["Privalia","PR",49.99,"https://es.privalia.com/gr/product/915078/104919498","Precio socio · Envío por confirmar",["39","40","40.5","41","42","42.5","44","44.5","45","47","47.5","49.5"]]]},
   {"sku":"IU7557-236","title":"Crema II / Plata metalizado / Blanco","group":"Mujer","colors":["#e5dac8","#c2c2bf","#faf9f2"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/105878176","Precio socio · Envío por confirmar",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43"]]]},
