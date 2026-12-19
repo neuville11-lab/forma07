@@ -18,8 +18,9 @@ async function market(sku){
  const sizes={};
  for(const [size,e] of Object.entries(v.sizes)){
   if(!/^\d{2}(?:\.\d{1,2})?$/.test(size)||!Number.isInteger(e?.count)||e.count<0)continue;
-  if(e.count<5)sizes[size]={count:e.count};
-  else if(Number.isFinite(e.mean)&&e.mean>0)sizes[size]={count:e.count,mean:e.mean};
+  const possible=Number.isInteger(e.possible)&&e.possible>0&&e.possible<=1000?e.possible:0;
+  if(e.count<5)sizes[size]={count:e.count,possible};
+  else if(Number.isFinite(e.mean)&&e.mean>0)sizes[size]={count:e.count,mean:e.mean,possible};
  }
  return {checkedAt:v.checkedAt,sizes};
 }
