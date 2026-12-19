@@ -689,6 +689,8 @@ const snipesEditions=[
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[]},
 ];
 const catalog=[
+ {"sku":"IV3472-002","title":"LV8 · Negro / Antracita","group":"Hombre","colors":["#1b1b1b","#373636"],"shops":[["AFEW STORE","AF",119.99,"https://en.afew-store.com/products/nike-air-force-1-07-lv8-black-black-anthracite","Envío estándar a España: 8,99 €",["41","43","44","44.5","45.5","46","47","47.5"]]]},
+ {"sku":"IV3472-001","title":"LV8 · Iron Grey","group":"Hombre","colors":["#656461","#424140"],"shops":[["AFEW STORE","AF",119.99,"https://en.afew-store.com/products/nike-air-force-1-07-lv8-iron-grey-iron-grey-dk-smoke-grey","Envío estándar a España: 8,99 €",["41","42","43","44","44.5","45"]]]},
  {"sku":"CJ9179-002","title":"WB · Wolf Grey / Negro","group":"Hombre","colors":["#989b9b","#222325"],"shops":[["Zalando","ZA",93.59,"https://www.zalando.es/nike-sportswear-air-force-1-07-zapatillas-wolf-greyblack-ni115o00d-c11.html?size=41","Envío estándar gratis · Precio solo en tallas indicadas",["40.5","41","43","44"]]]},
  {"sku":"IX7786-289","title":"LV8 · Cave Stone","group":"Hombre","colors":["#625850","#302e2c"],"shops":[["NOIRFONCE","NF",114.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ix7786-289","Envío estándar gratis en Península",["38.5","39","40.5","44"]]]},
  {"sku":"HJ4465-700","title":"LV8 · Buff Gold / Sail","group":"Hombre","colors":["#c5a664","#e9e3d3"],"shops":[["Zalando","ZA",89.99,"https://www.zalando.es/nike-sportswear-air-force-1-zapatillas-buff-goldsail-ni112o12k-b11.html?size=42","Envío estándar gratis · Vende Oxígeno Ibersport",["42"]]]},
