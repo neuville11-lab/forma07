@@ -344,7 +344,8 @@ const archiveModels=[
         "NI",
         119.99,
         "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-v0ot8Z6a/IX7363-104"
-      ]
+      ],
+      ["AFEW STORE","AF",119.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-lt-orewood-brn-tattoo-pale-ivory","Envío estándar a España: 8,99 €",["36.5","37.5","38","38.5","39","40","40.5","41"]]
     ]
   },
   {
@@ -695,6 +696,12 @@ const snipesEditions=[
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[]},
 ];
 const catalog=[
+ {"sku":"II7630-001","title":"LV8 · Antracita / Blanco / Naranja","group":"Mujer","colors":["#2c2d31","#eae7df","#c96b32"],"shops":[["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ii7630-001","Envío estándar gratis en Península",["36","36.5","38","40"]]]},
+ {"sku":"IX7786-001","title":"LV8 · Iron Grey / Sail","group":"Hombre","colors":["#615d58","#ebe3d3"],"shops":[["AFEW STORE","AF",103.99,"https://en.afew-store.com/products/nike-air-force-1-07-lv8-iron-grey-sail","Envío estándar a España: 8,99 €",["42","44.5","45"]]]},
+ {"sku":"IQ0136-600","title":"Rust Pink / Particle Rose","group":"Mujer","colors":["#a96365","#d69c9b"],"shops":[["AFEW STORE","AF",103.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-rust-pink-particle-rose","Envío estándar a España: 8,99 €",["37.5","38","38.5","39","40","40.5","41"]]]},
+ {"sku":"IQ0136-200","title":"Cacao Wow / Soft Pearl / Team Green","group":"Mujer","colors":["#46392d","#e7e0d1","#295040"],"shops":[["AFEW STORE","AF",103.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-cacao-wow-soft-pearl-team-green","Envío estándar a España: 8,99 €",["37.5","38","38.5","39","40","40.5","41"]]]},
+ {"sku":"FJ4146-006","title":"Negro / Coconut Milk / Velvet Brown","group":"Hombre","colors":["#222022","#cfbf9f","#48362d"],"shops":[["AFEW STORE","AF",119.99,"https://en.afew-store.com/products/nike-air-force-1-07-black-coconut-milk-velvet-brown","Envío estándar a España: 8,99 €",["42","42.5","43","44","44.5","45","46","47","47.5","48.5"]]]},
+ {"sku":"IX0155-100","title":"SE · Blanco / Vast Grey / Plata","group":"Mujer","colors":["#f6f5f0","#c3c0bd"],"shops":[["AFEW STORE","AF",129.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-se-white-vast-grey-metallic-silver","Envío estándar a España: 8,99 €",["36.5","37.5","38","38.5","39","40","40.5","41"]]]},
  {"sku":"IV3472-002","title":"LV8 · Negro / Antracita","group":"Hombre","colors":["#1b1b1b","#373636"],"shops":[["AFEW STORE","AF",119.99,"https://en.afew-store.com/products/nike-air-force-1-07-lv8-black-black-anthracite","Envío estándar a España: 8,99 €",["41","43","44","44.5","45.5","46","47","47.5"]]]},
  {"sku":"IV3472-001","title":"LV8 · Iron Grey","group":"Hombre","colors":["#656461","#424140"],"shops":[["AFEW STORE","AF",119.99,"https://en.afew-store.com/products/nike-air-force-1-07-lv8-iron-grey-iron-grey-dk-smoke-grey","Envío estándar a España: 8,99 €",["41","42","43","44","44.5","45"]]]},
  {"sku":"CJ9179-002","title":"WB · Wolf Grey / Negro","group":"Hombre","colors":["#989b9b","#222325"],"shops":[["Zalando","ZA",93.59,"https://www.zalando.es/nike-sportswear-air-force-1-07-zapatillas-wolf-greyblack-ni115o00d-c11.html?size=41","Envío estándar gratis · Precio solo en tallas indicadas",["40.5","41","43","44"]]]},
