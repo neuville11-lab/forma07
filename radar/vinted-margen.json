@@ -3,7 +3,7 @@
   "provider": "CompsAPI",
   "products": {
     "CW2288-111": {
-      "checkedAt": "2026-12-19T01:30:37.155Z",
+      "checkedAt": "2026-12-19T01:34:29.874Z",
       "sizes": {
         "36": {
           "count": 0,
@@ -27,6 +27,6 @@
   },
   "quota": {
     "month": "2026-12",
-    "attempts": 3
+    "attempts": 5
   }
 }
