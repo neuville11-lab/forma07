@@ -1,5 +1,14 @@
 {
   "version": 1,
   "provider": "CompsAPI",
-  "products": {}
+  "products": {
+    "CW2288-111": {
+      "checkedAt": "2026-12-19T01:26:18.973Z",
+      "sizes": {}
+    }
+  },
+  "quota": {
+    "month": "2026-12",
+    "attempts": 1
+  }
 }
