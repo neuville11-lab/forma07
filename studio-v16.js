@@ -71,15 +71,8 @@ const shopAdditions={
     ]
   ],
   "CT2302-100": [
-    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["39","40.5","44","44.5","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["39","40.5","44","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
     ["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ct2302-100","Tallas vistas: 38,5 / 39 / 40 / 40,5 / 45,5 / 46 / 47,5",["38.5","39","40","40.5","45.5","46","47.5"]],
-    [
-      "Dooers Sneakers",
-      "DS",
-      83.3,
-      "https://www.dooerssneakers.com/es-es/nike-zapatillas-hombre-air-force-1-07-ct2302-1000968978-p",
-      "Envío gratis en Península"
-    ],
     [
       "SNIPES",
       "SN",
