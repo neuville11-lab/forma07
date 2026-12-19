@@ -23,7 +23,7 @@ function possibleClassic(x,sku){
  const conflict=classicColors[sku==="CW2288-111"?"CW2288-001":"CW2288-111"];
  return !conflict.test(title+" "+tags)&&!/\b(?:red|rouge|roj[oa]|green|vert|verde|blue|bleu|azul|pink|rose|rosa|beige|silver|gris|gray|grey|crema|cream|sail|gold|dorado|marfil|ivoire|multicolou?r)\b/.test(title+" "+tags);
 }
-export function summarize(items,sku,now,allowCandidates=false){
+export function summarize(items,sku,now,allowCandidates=false,includeRanges=false){
  if(!skuRe.test(sku)||!Array.isArray(items))throw Error("Datos no válidos");
  const token=new RegExp("(?:^|[^A-Z0-9])"+sku.replace("-","[- .]?")+"(?:$|[^A-Z0-9])","i");
  const entries=new Map(),sizes=new Map();
@@ -38,13 +38,25 @@ export function summarize(items,sku,now,allowCandidates=false){
   entries.set(key,{size:n,exact,price});
  }
  for(const {size,exact,price} of entries.values()){
-  if(!sizes.has(size))sizes.set(size,{prices:[],possible:0});
-  const group=sizes.get(size); if(exact)group.prices.push(price);else group.possible++;
+  if(!sizes.has(size))sizes.set(size,{prices:[],candidatePrices:[]});
+  const group=sizes.get(size); if(exact)group.prices.push(price);else group.candidatePrices.push(price);
  }
- return Object.fromEntries([...sizes].map(([size,{prices,possible}])=>{
-  const count=prices.length;
-  return [size,{count,...(count>=5?{mean:Math.round(prices.reduce((sum,n)=>sum+n,0)*100/count)/100}:{}),...(possible?{possible}: {})}];
+ return Object.fromEntries([...sizes].map(([size,{prices,candidatePrices}])=>{
+  const count=prices.length,possible=candidatePrices.length;
+  const range=a=>a.length?[Math.min(...a),Math.max(...a)]:null;
+  return [size,{count,...(count>=5?{mean:Math.round(prices.reduce((sum,n)=>sum+n,0)*100/count)/100}:{}),...(possible?{possible}: {}),...(includeRanges?{exactEuros:range(prices),possibleEuros:range(candidatePrices)}:{})}];
  }));
+}
+export function reverseSample(items, skus, now){
+ const confirmed=[],possible=[];
+ for(const sku of skus){
+  for(const [size,e] of Object.entries(summarize(items,sku,now,true,true))){
+   if(e.count)confirmed.push({sku,size,n:e.count,price:e.exactEuros});
+   if(e.possible)possible.push({color:sku==="CW2288-111"?"blanco":"negro",size,n:e.possible,price:e.possibleEuros});
+  }
+ }
+ const ordered=list=>list.sort((a,b)=>b.n-a.n||Number(a.size)-Number(b.size));
+ return {sampleRows:items.length,confirmed:ordered(confirmed).slice(0,20),possible:ordered(possible).slice(0,20)};
 }
 function catalog(){
  const ctx=vm.createContext({document:{currentScript:{hasAttribute:()=>true}},URL});
@@ -82,6 +94,7 @@ async function run(){
   const exact=await search(sku); if(!exact)break;
   if(Object.hasOwn(classicColors,sku)&&classics===undefined&&count<60){
    classics=await search("Nike Air Force 1");
+   if(Array.isArray(classics)) console.log("RADAR_REVERSE_AGGREGATE "+JSON.stringify(reverseSample(classics,catalog(),now)));
   }
   const broad=Object.hasOwn(classicColors,sku)&&Array.isArray(classics);
   const sizes=summarize(broad?[...exact,...classics]:exact,sku,now,broad);
