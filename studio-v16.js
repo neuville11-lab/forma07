@@ -742,7 +742,12 @@ function externalPhoto(text,href,kind){
 }
 const photoHosts=new Set(['static.nike.com','www.nike.sa','asset.snipes.com','i1.t4s.cz','assets.footlocker.com','images.footlocker.com','media.veepee.com']);
 function originalSource(value){
- try{const u=new URL(value);return u.protocol==='https:'&&photoHosts.has(u.hostname)?u.href:'';}catch{return '';}
+ try{
+  const u=new URL(value);
+  if(u.protocol!=='https:'||u.port||u.username||u.password)return '';
+  const retailerCdn=u.hostname==='cdn.shopify.com'&&/^\/s\/files\/1\/(?:0933\/1060|2718\/4356)\/files\/[^/]+$/i.test(u.pathname);
+  return photoHosts.has(u.hostname)||retailerCdn?u.href:'';
+ }catch{return '';}
 }
 // Preserve the original shoe photograph; frame the photographed subject, not its surrounding whitespace.
 const photoFrames=new Map(Object.entries(globalThis.FORMA07_FRAMING||{}).map(([url,frame])=>[originalSource(url),frame]));
