@@ -689,6 +689,8 @@ const snipesEditions=[
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[]},
 ];
 const catalog=[
+ {"sku":"CJ9179-002","title":"WB · Wolf Grey / Negro","group":"Hombre","colors":["#989b9b","#222325"],"shops":[["Zalando","ZA",93.59,"https://www.zalando.es/nike-sportswear-air-force-1-07-zapatillas-wolf-greyblack-ni115o00d-c11.html?size=41","Envío estándar gratis · Precio solo en tallas indicadas",["40.5","41","43","44"]]]},
+ {"sku":"IX7786-289","title":"LV8 · Cave Stone","group":"Hombre","colors":["#625850","#302e2c"],"shops":[["NOIRFONCE","NF",114.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ix7786-289","Envío estándar gratis en Península",["38.5","39","40.5","44"]]]},
  {"sku":"HJ4465-700","title":"LV8 · Buff Gold / Sail","group":"Hombre","colors":["#c5a664","#e9e3d3"],"shops":[["Zalando","ZA",89.99,"https://www.zalando.es/nike-sportswear-air-force-1-zapatillas-buff-goldsail-ni112o12k-b11.html?size=42","Envío estándar gratis · Vende Oxígeno Ibersport",["42"]]]},
  ...snipesEditions,
  ...models.map((m,i)=>({...m,group:'Hombre',colors:[['#efede1'],['#272725'],['#eceae0','#262528']][i],shops:[...m.shops,...shopAdditions[m.sku]]})),
