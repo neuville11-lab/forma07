@@ -689,6 +689,7 @@ const snipesEditions=[
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[]},
 ];
 const catalog=[
+ {"sku":"HJ4465-700","title":"LV8 · Buff Gold / Sail","group":"Hombre","colors":["#c5a664","#e9e3d3"],"shops":[["Zalando","ZA",89.99,"https://www.zalando.es/nike-sportswear-air-force-1-zapatillas-buff-goldsail-ni112o12k-b11.html?size=42","Envío estándar gratis · Vende Oxígeno Ibersport",["42"]]]},
  ...snipesEditions,
  ...models.map((m,i)=>({...m,group:'Hombre',colors:[['#efede1'],['#272725'],['#eceae0','#262528']][i],shops:[...m.shops,...shopAdditions[m.sku]]})),
  ...archiveModels.map(m=>({...m,shops:[...m.shops,...(m.sku==='CT2302-002'?[privateSportOffer]:[]),...(privaliaOfferBySku[m.sku]?[privaliaOfferBySku[m.sku]]:[])]})),
