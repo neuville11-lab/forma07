@@ -689,6 +689,7 @@ const snipesEditions=[
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[]},
 ];
 const catalog=[
+ {"sku":"CJ9179-200","title":"WB · Flax / Marrón trigo","group":"Hombre","colors":["#b79057","#a57a49"],"shops":[["Ekinsport","EK",107.99,"https://www.ekinsport.com/es/air-force-1-07-wb-flax-wheat-gum-light-brown-black-ni-cj9179-200","Envío estándar gratis",["39","40","41","42","42.5","43","44","45","45.5","46","47.5","48.5","49.5","50.5"]]]},
  {"sku":"IO9803-200","title":"Realtree · Rattan / Seal Brown","group":"Hombre","colors":["#bda382","#594936"],"shops":[["NOIRFONCE","NF",119.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-io9803-200","Envío estándar gratis en Península",["41","42","42.5","43"]]]},
  {"sku":"IW2353-001","title":"LE · Family Reunion Air Soul","group":"Hombre","colors":["#2c2525","#883e3c"],"shops":[["NOIRFONCE","NF",115.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-le-iw2353-001","Envío estándar gratis en Península",["40","41","42","42.5","43","44","44.5","45","45.5","46","47.5"]]]},
  {"sku":"HQ2037-100","title":"LV8 · Blanco / Azul Royal","group":"Hombre","colors":["#f3f2ec","#234282"],"shops":[["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-lv8-white-deep-royal-blue-ni-hq2037-100","Envío estándar gratis en Península · No acumulable con códigos",["45","46","49.5"]]]},
@@ -743,7 +744,8 @@ function originalSource(value){
   if(u.protocol!=='https:'||u.port||u.username||u.password)return '';
   const retailerCdn=u.hostname==='cdn.shopify.com'&&/^\/s\/files\/1\/(?:0933\/1060|2718\/4356)\/files\/[^/]+$/i.test(u.pathname);
   const ekinPhoto=u.hostname==='www.ekinsport.com'&&/^\/media\/catalog\/product\/N\/I\/NI_[A-Z0-9]{6}-\d{3}_[A-F0-9]+_\d+\.jpg$/i.test(u.pathname);
-  return photoHosts.has(u.hostname)||retailerCdn||ekinPhoto?u.href:'';
+  const ekinFlax=["https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_0.webp","https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_1.webp","https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_2.webp"].includes(u.href);
+  return photoHosts.has(u.hostname)||retailerCdn||ekinPhoto||ekinFlax?u.href:'';
  }catch{return '';}
 }
 // Preserve the original shoe photograph; frame the photographed subject, not its surrounding whitespace.
