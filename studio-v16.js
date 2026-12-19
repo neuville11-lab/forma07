@@ -396,7 +396,7 @@ const privateSportEditions=[
       "#d6d5d9"
     ],
     "shops": [
-      ["SNIPES","SN",60,"https://www.snipes.com/es-es/p/nike-air-force-1-07-blanco-97906","Precio sin código",["36.5","39"]],
+      ["SNIPES","SN",60,"https://www.snipes.com/es-es/p/nike-air-force-1-07-blanco-97906","Precio sin código",["39"]],
       [
         "Private Sport Shop",
         "PS",
@@ -696,6 +696,7 @@ const snipesEditions=[
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[]},
 ];
 const catalog=[
+ {"sku":"HQ2037-100","title":"LV8 · Blanco / Azul Royal","group":"Hombre","colors":["#f3f2ec","#234282"],"shops":[["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-lv8-white-deep-royal-blue-ni-hq2037-100","Envío estándar gratis en Península · No acumulable con códigos",["45","46","49.5"]]]},
  {"sku":"II7630-001","title":"LV8 · Antracita / Blanco / Naranja","group":"Mujer","colors":["#2c2d31","#eae7df","#c96b32"],"shops":[["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ii7630-001","Envío estándar gratis en Península",["36","36.5","38","40"]]]},
  {"sku":"IX7786-001","title":"LV8 · Iron Grey / Sail","group":"Hombre","colors":["#615d58","#ebe3d3"],"shops":[["AFEW STORE","AF",103.99,"https://en.afew-store.com/products/nike-air-force-1-07-lv8-iron-grey-sail","Envío estándar a España: 8,99 €",["42","44.5","45"]]]},
  {"sku":"IQ0136-600","title":"Rust Pink / Particle Rose","group":"Mujer","colors":["#a96365","#d69c9b"],"shops":[["AFEW STORE","AF",103.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-rust-pink-particle-rose","Envío estándar a España: 8,99 €",["37.5","38","38.5","39","40","40.5","41"]]]},
@@ -746,7 +747,8 @@ function originalSource(value){
   const u=new URL(value);
   if(u.protocol!=='https:'||u.port||u.username||u.password)return '';
   const retailerCdn=u.hostname==='cdn.shopify.com'&&/^\/s\/files\/1\/(?:0933\/1060|2718\/4356)\/files\/[^/]+$/i.test(u.pathname);
-  return photoHosts.has(u.hostname)||retailerCdn?u.href:'';
+  const ekinPhoto=u.hostname==='www.ekinsport.com'&&/^\/media\/catalog\/product\/N\/I\/NI_[A-Z0-9]{6}-\d{3}_[A-F0-9]+_\d+\.jpg$/i.test(u.pathname);
+  return photoHosts.has(u.hostname)||retailerCdn||ekinPhoto?u.href:'';
  }catch{return '';}
 }
 // Preserve the original shoe photograph; frame the photographed subject, not its surrounding whitespace.
