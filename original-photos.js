@@ -1,5 +1,6 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "IW1234-100": {"photo":"https://asset.snipes.com/images/f_auto,q_100/02626152_1/Air-Force-1-'07-LV8","gallery":"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-blanco-101090","source":"SNIPES","gallerySource":"SNIPES"},
   "DM0211-001": {"photo":"https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-fresh-black-black-black-dm0211-001.jpg?v=1666878502","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-fresh-dm0211-001","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IM5750-100": {"photo":"https://noirfonce.eu/cdn/shop/files/e_fed6bb7f-b5ce-45b1-89fe-0a4091444d20.jpg?v=1783160405","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-edge-im5750-100","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IV3416-301": {"photo":"https://noirfonce.eu/cdn/shop/files/e_1_a65b5655-6199-4568-8493-a375043a9bfd.jpg?v=1793177003","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-tech-ess-iv3416-301","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
