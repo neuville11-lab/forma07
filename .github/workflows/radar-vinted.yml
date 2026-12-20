@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validar el filtro de ventas
+        run: node tests/radar-vinted.mjs
       - name: Comprobar la conexión y actualizar la muestra
         run: |
           if [ -z "$COMPSAPI_KEY" ]; then
@@ -36,7 +38,7 @@ jobs:
           node scripts/radar-vinted.mjs
         env:
           COMPSAPI_KEY: ${{ secrets.COMPSAPI_KEY }}
-          RADAR_SKU: ${{ github.event_name == 'push' && 'CW2288-111' || inputs.sku }}
+          RADAR_SKU: ${{ inputs.sku || '' }}
       - name: Guardar solo estadísticas agregadas
         run: |
           if git diff --quiet -- radar/vinted-margen.json; then exit 0; fi

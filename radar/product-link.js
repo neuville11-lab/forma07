@@ -40,10 +40,13 @@
   const visualKey=shop==="Zalando"?[...visual.keys()].find(k=>path.toLowerCase().endsWith(k+".html")):"";
   const offer=match?.o;
   const sizes=(offer?.[5]||[]).map(size=>({size:sizeOf(String(size)),price:offer[2],available:!/física|envío no confirmado/i.test(offer[4]||"")})).filter(x=>x.size);
+  // Tarifas estándar peninsulares del comparador, solo para fichas verificadas.
+  const shipping=offer&&!/env[ií]o (?:por confirmar|no confirmado)|solo (?:en )?tienda/i.test(offer[4]||"")?
+   (shop==="SNIPES"?(offer[2]>=85?0:6.99):shop==="NOIRFONCE"?(offer[2]>=80?0:3.90):null):null;
   const urlSize=sizeOf(u.searchParams.get("size")||u.searchParams.get("talla"));
   const selectedSize=urlSize||((sizes.length===1&&sizes[0].available)?sizes[0].size:"");
   const name=model?"Nike Air Force 1 ’07 · "+model.title:visualKey?"Nike Air Force 1 · "+visual.get(visualKey):path.split("/").filter(Boolean).findLast(x=>x.length>10&&/[a-z]{3}-[a-z]{3}/i.test(x))?.replace(/\.html$/i,"").replace(/[-_]+/g," ").slice(0,115)||"Ficha de tienda";
-  return {name,sku,shop,brand:model?"Nike":brand,url:u.href,price:Number.isFinite(offer?.[2])?offer[2]:null,sizes,selectedSize,viaCatalog:!!offer,partial:!sku,visualMatch:!!visualKey};
+  return {name,sku,shop,brand:model?"Nike":brand,url:u.href,price:Number.isFinite(offer?.[2])?offer[2]:null,sizes,selectedSize,shipping,viaCatalog:!!offer,partial:!sku,visualMatch:!!visualKey};
  }
  globalThis.Force07ProductLink=Object.freeze({product,sizeOf});
 })();

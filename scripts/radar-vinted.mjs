@@ -61,7 +61,8 @@ export function reverseSample(items, skus, now){
 function catalog(){
  const ctx=vm.createContext({document:{currentScript:{hasAttribute:()=>true}},URL});
  vm.runInContext(readFileSync("studio-v16.js","utf8"),ctx,{timeout:1500});
- return [...new Set(ctx.FORMA07_RADAR_CATALOG.filter(m=>m.offers.length&&skuRe.test(m.sku)).map(m=>m.sku))];
+ const offers=ctx.FORMA07_RADAR_CATALOG.filter(m=>m.offers.some(o=>o[5]?.length&&o[2]>0)&&skuRe.test(m.sku));
+ return [...new Set(offers.sort((a,b)=>Math.min(...a.offers.filter(o=>o[5]?.length&&o[2]>0).map(o=>o[2]))-Math.min(...b.offers.filter(o=>o[5]?.length&&o[2]>0).map(o=>o[2]))).map(m=>m.sku))];
 }
 async function run(){
  const key=process.env.COMPSAPI_KEY?.trim();
@@ -70,7 +71,11 @@ async function run(){
  if(data.version!==1||!data.products||data.provider!=="CompsAPI")throw Error("Archivo de resultados no válido");
  let skus=catalog(); const requested=(process.env.RADAR_SKU||"").trim().toUpperCase();
  if(requested){if(!skus.includes(requested))throw Error("Referencia fuera del catálogo");skus=[requested];}
- else skus=skus.filter(s=>now-Date.parse(data.products[s]?.checkedAt||"2020-01-01")>=14*DAY);
+ else {
+  const age=s=>Date.parse(data.products[s]?.checkedAt)||0;
+  // New references first; for the same coverage tier, prioritize cheaper buy prices.
+  skus=skus.filter(s=>now-age(s)>=14*DAY).sort((a,b)=>age(a)-age(b)).slice(0,6);
+ }
  const attempts=data.quota?.month===month?Number(data.quota.attempts):0;
  if(!Number.isInteger(attempts)||attempts<0)throw Error("Registro de cuota no válido");
  let count=attempts, saved=0;
