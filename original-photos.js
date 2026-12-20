@@ -1,5 +1,9 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "DM0211-001": {"photo":"https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-fresh-black-black-black-dm0211-001.jpg?v=1666878502","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-fresh-dm0211-001","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
+  "IM5750-100": {"photo":"https://noirfonce.eu/cdn/shop/files/e_fed6bb7f-b5ce-45b1-89fe-0a4091444d20.jpg?v=1783160405","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-edge-im5750-100","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
+  "IV3416-301": {"photo":"https://noirfonce.eu/cdn/shop/files/e_1_a65b5655-6199-4568-8493-a375043a9bfd.jpg?v=1793177003","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-tech-ess-iv3416-301","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
+  "IV6822-399": {"photo":"https://noirfonce.eu/cdn/shop/files/Nike_Zapatilla_Air_Force_1_Icon_Verde_1.jpg?v=1786626676","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-lx-iv6822-399","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "FQ8714-004": {"photo":"https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LV8_Black_Summit_White_-_Gum_Light_Brown_FQ8714-004.jpg?v=1726485746","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-107-lv8-fq8714-004","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "FJ4146-114": {"photo":"https://www.ekinsport.com/media/catalog/product/N/I/NI_FJ4146-114_6affacfec8da7_1.jpg","gallery":"https://www.ekinsport.com/es/air-force-1-07-white-smokey-blue-ni-fj4146-114","source":"Ekinsport","gallerySource":"Ekinsport"},
   "IU5604-300": {"photo":"https://asset.snipes.com/images/f_auto,q_100/02910009_1/Nike-Air-Force-1-'07-LV8-verde","gallery":"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-verde-109133","source":"SNIPES","gallerySource":"SNIPES"},
