@@ -601,7 +601,7 @@ const productSizes=s=>s[5]||Object.entries(shopSizes).find(([key])=>s[3].include
 function postalFor(name,price){
  if(name==='Gorilla Outlet')return 'Por confirmar en cesta';
  if(name==='Zalando')return '0 € estándar consultado';
- if(name==='NOIRFONCE')return '0 € estándar en Península';
+ if(name==='NOIRFONCE')return price>=80?'0 € GLS en Península':'3,90 € GLS en Península';
  if(name==='Nike')return price>=99?'0 € estándar':'5 € sin cuenta · 0 € Nike Member';
  if(name==='Foot Locker')return '5,49 € sin FLX · 0 € con FLX';
  if(name==='11teamsports')return '0 € estándar';
@@ -933,7 +933,7 @@ function renderVisualMatch(m){
  const extra=q('#visual-savings');if(extra){extra.replaceChildren();if(url){const card=globalThis.FORMA07_SAVINGS?.offer('Zalando',null,null);if(card)extra.append(card);}}
 }
 function estimateDelivery(name,price){
- const known={ Zalando:[0,''], '11teamsports':[0,''], Ekinsport:[0,''], 'AW LAB':[0,''], 'SNIPES':[price>=85?0:6.99,''], 'AFEW STORE':[8.99,''], Otrium:[8.95,''], 'NOIRFONCE':[0,''],
+ const known={ Zalando:[0,''], '11teamsports':[0,''], Ekinsport:[0,''], 'AW LAB':[0,''], 'SNIPES':[price>=85?0:6.99,''], 'AFEW STORE':[8.99,''], Otrium:[8.95,''], 'NOIRFONCE':[price>=80?0:3.90,''],
   'Foot Locker':[5.49,' sin FLX'], Footshop:[5.49,' mínimo'], Privalia:[3.95,' mínimo'] };
  const info=name==='Nike'?[price>=99?0:5,price>=99?'':' sin cuenta']:known[name];
  if(!info)return ['Total con envío',name==='Gorilla Outlet'?'Por confirmar en cesta':'Por confirmar'];
