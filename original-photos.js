@@ -1,5 +1,8 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "DV7186-300": {"photo":"https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-lx-mica-green-coconut-milk-photon-dust-dv7186-300.jpg?v=1682024009","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lx-dv7186-300","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
+  "IM8062-368": {"photo":"https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LX_IM8062-368.jpg?v=1763376482","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lx-im8062-368","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
+  "IH1943-002": {"photo":"https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_Lx_Vibram_IH1943-002.jpg?v=1784629370","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-lx-vibram-ih1943-002","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "DQ7658-101": {"photo":"https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-lv8-sail-malachitte-white-metallic-gold-dq7658-101.jpg?v=1720793819","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-dq7658-101","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IM5752-300": {"photo":"https://noirfonce.eu/cdn/shop/files/b_1_fcb9a10f-5418-4df2-9fe6-c9e1e174b204.jpg?v=1780916656","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-lv8-sport-im5752-300","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IR0951-002": {"photo":"https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_Lv8_IR0951-002.jpg?v=1779102049","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ir0951-002","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
