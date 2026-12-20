@@ -1,5 +1,6 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "FJ4146-114": {"photo":"https://www.ekinsport.com/media/catalog/product/N/I/NI_FJ4146-114_6affacfec8da7_1.jpg","gallery":"https://www.ekinsport.com/es/air-force-1-07-white-smokey-blue-ni-fj4146-114","source":"Ekinsport","gallerySource":"Ekinsport"},
   "IU5604-300": {"photo":"https://asset.snipes.com/images/f_auto,q_100/02910009_1/Nike-Air-Force-1-'07-LV8-verde","gallery":"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-verde-109133","source":"SNIPES","gallerySource":"SNIPES"},
   "IU7592-078": {"photo":"https://noirfonce.eu/cdn/shop/files/b_1_aa621e7f-4fd2-42b8-833a-d597ae7133b3.jpg?v=1783159901","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-iu7592-078","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IQ0136-100": {"photo":"https://noirfonce.eu/cdn/shop/files/IQ0136-100_1.jpg?v=1789826154","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-100","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
