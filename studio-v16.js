@@ -689,6 +689,7 @@ const snipesEditions=[
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[]},
 ];
 const catalog=[
+ {"sku":"FQ8714-004","title":"LV8 · Black Gum","group":"Hombre","colors":["#262524","#b88358"],"shops":[["NOIRFONCE","NF",79.99,"https://noirfonce.eu/es-es/products/nike-air-force-107-lv8-fq8714-004","Envío GLS a Península: 3,90 €",["38.5"]]]},
  {"sku":"FJ4146-114","title":"Blanco / Smokey Blue","group":"Hombre","colors":["#f3f2ec","#78909e"],"shops":[["Ekinsport","EK",107.99,"https://www.ekinsport.com/es/air-force-1-07-white-smokey-blue-ni-fj4146-114","Envío estándar gratis para pedidos superiores a 60 €",["46","47","49.5"]]]},
  {"sku":"IU5604-300","title":"LV8 · Verde · Ante y malla","group":"Hombre","colors":["#687361","#d5d5c8"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-verde-109133","Envío estándar gratis desde 85 €",["41","42","42.5","43","44","44.5","45","46"]]]},
  {"sku":"IU7592-078","title":"LV8 · Vast Grey / Gris claro","group":"Unisex","colors":["#c4c2bd","#e6e3dd"],"shops":[["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-iu7592-078","Envío estándar gratis en Península",["36.5"]]]},
@@ -751,7 +752,7 @@ function originalSource(value){
   const retailerCdn=u.hostname==='cdn.shopify.com'&&/^\/s\/files\/1\/(?:0933\/1060|2718\/4356)\/files\/[^/]+$/i.test(u.pathname);
   const ekinPhoto=u.hostname==='www.ekinsport.com'&&/^\/media\/catalog\/product\/N\/I\/NI_[A-Z0-9]{6}-\d{3}_[A-F0-9]+_\d+\.jpg$/i.test(u.pathname);
   const ekinFlax=["https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_0.webp","https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_1.webp","https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_2.webp"].includes(u.href);
-  const noirfonceCatalogPhoto=["https://noirfonce.eu/cdn/shop/files/b_1_aa621e7f-4fd2-42b8-833a-d597ae7133b3.jpg?v=1783159901","https://noirfonce.eu/cdn/shop/files/IQ0136-100_1.jpg?v=1789826154","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_IR1981-100.jpg?v=1778497972","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LV8_IQ5228-100.jpg?v=1772019926"].includes(u.href);
+  const noirfonceCatalogPhoto=["https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LV8_Black_Summit_White_-_Gum_Light_Brown_FQ8714-004.jpg?v=1726485746","https://noirfonce.eu/cdn/shop/files/b_1_aa621e7f-4fd2-42b8-833a-d597ae7133b3.jpg?v=1783159901","https://noirfonce.eu/cdn/shop/files/IQ0136-100_1.jpg?v=1789826154","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_IR1981-100.jpg?v=1778497972","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LV8_IQ5228-100.jpg?v=1772019926"].includes(u.href);
   return photoHosts.has(u.hostname)||retailerCdn||ekinPhoto||ekinFlax||noirfonceCatalogPhoto?u.href:'';
  }catch{return '';}
 }
