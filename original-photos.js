@@ -1,5 +1,6 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "IU7592-078": {"photo":"https://noirfonce.eu/cdn/shop/files/b_1_aa621e7f-4fd2-42b8-833a-d597ae7133b3.jpg?v=1783159901","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-iu7592-078","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IQ0136-100": {"photo":"https://noirfonce.eu/cdn/shop/files/IQ0136-100_1.jpg?v=1789826154","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-100","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IR1981-100": {"photo":"https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_IR1981-100.jpg?v=1778497972","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-white-croc-ir1981-100","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IQ5228-100": {"photo":"https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LV8_IQ5228-100.jpg?v=1772019926","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-iq5228-100","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},

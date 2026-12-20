@@ -689,6 +689,7 @@ const snipesEditions=[
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[]},
 ];
 const catalog=[
+ {"sku":"IU7592-078","title":"LV8 · Vast Grey / Gris claro","group":"Unisex","colors":["#c4c2bd","#e6e3dd"],"shops":[["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-iu7592-078","Envío estándar gratis en Península",["36.5"]]]},
  {"sku":"IQ0136-100","title":"Sail / Light Bone · Ante","group":"Mujer","colors":["#e8ddcb","#c5b7a4"],"shops":[["NOIRFONCE","NF",116.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-100","Envío estándar gratis en Península",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]]},
  {"sku":"IR1981-100","title":"White Croc · Blanco","group":"Hombre","colors":["#f2eee7"],"shops":[["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-white-croc-ir1981-100","Envío estándar gratis en Península",["40"]]]},
  {"sku":"IQ5228-100","title":"LV8 · Blanco / Plata metalizado","group":"Hombre","colors":["#f3f0e9","#b8b8ba"],"shops":[["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-iq5228-100","Envío estándar gratis en Península",["46"]]]},
@@ -748,7 +749,7 @@ function originalSource(value){
   const retailerCdn=u.hostname==='cdn.shopify.com'&&/^\/s\/files\/1\/(?:0933\/1060|2718\/4356)\/files\/[^/]+$/i.test(u.pathname);
   const ekinPhoto=u.hostname==='www.ekinsport.com'&&/^\/media\/catalog\/product\/N\/I\/NI_[A-Z0-9]{6}-\d{3}_[A-F0-9]+_\d+\.jpg$/i.test(u.pathname);
   const ekinFlax=["https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_0.webp","https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_1.webp","https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_2.webp"].includes(u.href);
-  const noirfonceCatalogPhoto=["https://noirfonce.eu/cdn/shop/files/IQ0136-100_1.jpg?v=1789826154","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_IR1981-100.jpg?v=1778497972","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LV8_IQ5228-100.jpg?v=1772019926"].includes(u.href);
+  const noirfonceCatalogPhoto=["https://noirfonce.eu/cdn/shop/files/b_1_aa621e7f-4fd2-42b8-833a-d597ae7133b3.jpg?v=1783159901","https://noirfonce.eu/cdn/shop/files/IQ0136-100_1.jpg?v=1789826154","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_IR1981-100.jpg?v=1778497972","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LV8_IQ5228-100.jpg?v=1772019926"].includes(u.href);
   return photoHosts.has(u.hostname)||retailerCdn||ekinPhoto||ekinFlax||noirfonceCatalogPhoto?u.href:'';
  }catch{return '';}
 }
