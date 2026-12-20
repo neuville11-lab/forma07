@@ -1,5 +1,6 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "II7398-100": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_W_Sail_Sail_-_Muslin_II7398-100.jpg?v=1753875404","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-ii7398-100","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "HV4406-200": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_W_HV4406-200.jpg?v=1758621066","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-hv4406-200","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "DO9456-100": {"photo":"https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-lx-coconut-milk-light-bone-lemon-wash-do9456-100.jpg?v=1783370301","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lx-do9456-100","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "DZ2708-400": {"photo":"https://noirfonce.eu/cdn/shop/files/nike-air-force-1-07-lx-w-star-blue-sail-gum-light-brown-dz2708-400.jpg?v=1712865249","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lx-dz2708-400","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
