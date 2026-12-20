@@ -684,7 +684,7 @@ const snipesEditions=[
  {"sku":"FJ4146-201","title":"Beige","group":"Hombre","colors":["#c7b8a6","#a99987"],"shops":[["SNIPES","SN",80,"https://www.snipes.com/es-es/p/nike-air-force-1-07-beige-97831","Precio sin código",["42","45"]]]},
  {"sku":"IV5102-100","title":"SE · Blanco","group":"Mujer","colors":["#f0eee6","#efeee8"],"shops":[["SNIPES","SN",80,"https://www.snipes.com/es-es/p/nike-air-force-1-07-se-blanco-101134","Precio sin código",["36.5","37.5","38","38.5","39","40","40.5"]]]},
  {"sku":"IR0951-001","title":"LV8 Denim · Gris claro","group":"Hombre","colors":["#c7c3b9","#a97b54"],"shops":[["SNIPES","SN",80,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-denim-beige-97835","Precio sin código",["42"]]]},
-  {"sku":"II9807-700","title":"LV8 · Twine / Linen","group":"Hombre","colors":["#c2a983","#dfd1bd"],"shops":[["SNIPES","SN",70.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-107036","Precio sin código",["40","40.5","41","42","42.5"]]]},
+  {"sku":"II9807-700","title":"LV8 · Twine / Linen","group":"Hombre","colors":["#c2a983","#dfd1bd"],"shops":[["SNIPES","SN",70.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-107036","Precio sin código",["40","40.5","41","42"]]]},
   {"sku":"II9807-100","title":"LV8 · Off-White / Summit White","group":"Hombre","colors":["#dbd9d3","#eae7e1"],"shops":[["SNIPES","SN",70,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-gris-97839","Precio sin código",["40"]]]},
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[]},
 ];
