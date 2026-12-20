@@ -11,8 +11,11 @@ function save(state){localStorage.setItem(key,JSON.stringify(state));}
 let snapshot;
 async function loadSnapshot(){
  if(!snapshot){
-  const readJson=url=>fetch(url,{credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(3500)}).then(async r=>r.ok?await r.json():null).catch(()=>null);
-  snapshot=readJson("https://raw.githubusercontent.com/neuville11-lab/forma07/main/radar/vinted-margen.json").then(raw=>raw??readJson("./vinted-margen.json"));
+  const readJson=url=>fetch(url,{credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8500)}).then(async r=>r.ok?await r.json():null).catch(()=>null);
+  const valid=d=>d?.version===1&&d.provider==="CompsAPI"&&d.products&&typeof d.products==="object";
+  const recent=d=>Math.max(0,...Object.values(d.products).map(v=>Date.parse(v?.checkedAt)||0));
+  snapshot=Promise.all([readJson("./vinted-margen.json"),readJson("https://raw.githubusercontent.com/neuville11-lab/forma07/main/radar/vinted-margen.json")])
+   .then(found=>found.filter(valid).sort((a,b)=>recent(b)-recent(a))[0]??null);
  }
  const data=await snapshot;
  if(!data)snapshot=null;
