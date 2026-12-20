@@ -689,6 +689,7 @@ const snipesEditions=[
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[]},
 ];
 const catalog=[
+ {"sku":"IU5604-300","title":"LV8 · Verde · Ante y malla","group":"Hombre","colors":["#687361","#d5d5c8"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-verde-109133","Envío estándar gratis desde 85 €",["41","42","42.5","43","44","44.5","45","46"]]]},
  {"sku":"IU7592-078","title":"LV8 · Vast Grey / Gris claro","group":"Unisex","colors":["#c4c2bd","#e6e3dd"],"shops":[["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-iu7592-078","Envío estándar gratis en Península",["36.5"]]]},
  {"sku":"IQ0136-100","title":"Sail / Light Bone · Ante","group":"Mujer","colors":["#e8ddcb","#c5b7a4"],"shops":[["NOIRFONCE","NF",116.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-100","Envío estándar gratis en Península",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]]},
  {"sku":"IR1981-100","title":"White Croc · Blanco","group":"Hombre","colors":["#f2eee7"],"shops":[["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-white-croc-ir1981-100","Envío estándar gratis en Península",["40"]]]},
