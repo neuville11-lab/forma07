@@ -1,5 +1,9 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "DQ7658-101": {"photo":"https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-lv8-sail-malachitte-white-metallic-gold-dq7658-101.jpg?v=1720793819","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-dq7658-101","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
+  "IM5752-300": {"photo":"https://noirfonce.eu/cdn/shop/files/b_1_fcb9a10f-5418-4df2-9fe6-c9e1e174b204.jpg?v=1780916656","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-lv8-sport-im5752-300","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
+  "IR0951-002": {"photo":"https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_Lv8_IR0951-002.jpg?v=1779102049","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ir0951-002","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
+  "IM5752-400": {"photo":"https://noirfonce.eu/cdn/shop/files/b_1_825833df-61d7-4c8f-9ef2-bc2e4f664ebb.jpg?v=1780916443","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-lv8-sport-im5752-400","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IW1234-100": {"photo":"https://asset.snipes.com/images/f_auto,q_100/02626152_1/Air-Force-1-'07-LV8","gallery":"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-blanco-101090","source":"SNIPES","gallerySource":"SNIPES"},
   "DM0211-001": {"photo":"https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-fresh-black-black-black-dm0211-001.jpg?v=1666878502","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-fresh-dm0211-001","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IM5750-100": {"photo":"https://noirfonce.eu/cdn/shop/files/e_fed6bb7f-b5ce-45b1-89fe-0a4091444d20.jpg?v=1783160405","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-edge-im5750-100","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
