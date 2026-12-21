@@ -301,7 +301,8 @@ const archiveModels=[
         "NI",
         90.99,
         "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-hjtc0QR2/IV6039-001"
-      ]
+      ],
+      ["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iv6039-001","Envío estándar gratis en Península",["36"]]
     ]
   },
   {
@@ -691,6 +692,8 @@ const snipesEditions=[
 ];
 const noirfonceVerifiedOffers={"IO4842-500":["NOIRFONCE","NF",85.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prem-w-io4842-500","Envío estándar gratis en Península",["36.5","37.5","38","39","40"]],"IQ0136-600":["NOIRFONCE","NF",95.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-600","Envío estándar gratis en Península",["36","36.5","38","38.5","40","41"]],"IO4842-100":["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prem-w-io4842-100","Envío estándar gratis en Península",["36","36.5","37.5","38","38.5","40","40.5"]],"IQ0136-200":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-200","Envío estándar gratis en Península",["36","36.5","37.5","38","38.5","39","40","40.5"]],"IR0951-001":["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ir0951-001","Envío GLS a Península: 3,90 €",["38.5"]],"II9807-100":["NOIRFONCE","NF",79.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ii9807-100","Envío GLS a Península: 3,90 €",["38.5"]],"CJ9179-200":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-wb-wheat-cj9179-200","Envío estándar gratis en Península",["36","37.5","40.5"]],"FJ4146-117":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-fj4146-117","Envío estándar gratis en Península",["40.5","41","45"]],"FJ4146-006":["NOIRFONCE","NF",107.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-fj4146-006","Envío estándar gratis en Península",["37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47.5"]]};
 const catalog=[
+ {"sku":"FB8251-700","title":"SE · Bronzine / Playful Pink","group":"Mujer","colors":["#ad8651"],"shops":[["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-se-w-fb8251-700","Envío GLS a Península: 3,90 €",["37.5"]]]},
+ {"sku":"IX5099-600","title":"SE · Arctic Pink","group":"Mujer","colors":["#f1c9d4"],"shops":[["NOIRFONCE","NF",116.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-se-sff-w-ix5099-600","Envío estándar gratis en Península",["36","36.5","39","44.5"]]]},
  {"sku":"HV4406-600","title":"Burgundy Crush · Burdeos","group":"Mujer","colors":["#522e38"],"shops":[["AFEW STORE","AF",110.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-burgundy-crush-burgundy-crush-black","Envío estándar a España: 8,99 €",["37.5","38","38.5","39","40"]]]},
  {"sku":"IO0442-200","title":"Field Brown · Marrón / Sail","group":"Mujer","colors":["#785c49"],"shops":[["AFEW STORE","AF",113.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-field-brown-sail-field-brown","Envío estándar a España: 8,99 €",["37.5","38","38.5","40"]]]},
  {"sku":"FV6519-200","title":"Premium · Safari Oil Green","group":"Mujer","colors":["#747858","#c9a58e"],"shops":[["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prm-w-fv6519-200","Envío estándar gratis en Península",["36"]]]},
