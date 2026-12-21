@@ -2,7 +2,7 @@ name: Radar anuncios de Vinted España
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/radar-vinted-activos.yml']
+    paths: ['.github/workflows/radar-vinted-activos.yml', 'scripts/radar-vinted-activos.mjs', 'scripts/vinted-foto.mjs']
   workflow_dispatch:
     inputs:
       sku:
@@ -27,6 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: command -v tesseract >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng)
       - run: node --test tests/radar-vinted-activos.mjs
       - run: node scripts/radar-vinted-activos.mjs
         env:

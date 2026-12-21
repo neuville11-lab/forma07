@@ -116,31 +116,38 @@ function renderAsks(panel,model,size,data){
  const date=Date.parse(entry?.checkedAt),age=Date.now()-date;
  const row=age>=0&&age<8*86400000?entry.sizes?.[size]:null;
  const name=node("h4","Precios anunciados en Vinted");
- const source=node("a","Buscar esta referencia en Vinted ↗");
- source.href="https://www.vinted.es/catalog?search_text="+encodeURIComponent(model.sku);
+ const source=node("a","Buscar por modelo en Vinted ↗");
+ const searchName=model.sku==="CW2288-111"?"Nike Air Force 1 blancas":model.sku==="CW2288-001"?"Nike Air Force 1 negras":"Nike Air Force 1 "+model.title;
+ source.href="https://www.vinted.es/catalog?search_text="+encodeURIComponent(searchName);
  source.target="_blank";source.rel="noopener noreferrer";
  panel.replaceChildren(name);
+ const linksFor=(examples,method=false)=>{
+  const links=node("ul");
+  for(const r of Array.isArray(examples)?examples.slice(0,5):[]){
+   let u;try{u=new URL(r.url);}catch{continue;}
+   if(u.origin!=="https://www.vinted.es"||!/^\/items\/\d+/.test(u.pathname)||!Number.isFinite(r.price))continue;
+   const it=node("li"),a=node("a",eur.format(r.price)+" · Ver anuncio ↗");
+   a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";it.append(a);
+   if(Number.isSafeInteger(r.favourites))it.append(document.createTextNode(" · "+r.favourites+" "+(r.favourites===1?"favorito":"favoritos")));
+   if(method&&r.evidence==="photo_label")it.append(document.createTextNode(" · Referencia leída en la foto"));
+   links.append(it);
+  }
+  return links;
+ };
  if(!data)panel.append(node("p","No se han podido cargar los anuncios. Puedes abrir la búsqueda en Vinted."));
  else if(!Number.isFinite(date)||age<0||age>=8*86400000)panel.append(node("p","Aún no tenemos una consulta reciente de anuncios para esta referencia."));
- else if(!Number.isInteger(row?.count)||row.count<1||!Number.isFinite(row.min)||!Number.isFinite(row.median))panel.append(node("p","La última consulta no encontró anuncios con referencia exacta para esta talla. Puede haber otros sin referencia en el título."));
+ else if(!Number.isInteger(row?.count)||row.count<1||!Number.isFinite(row.min)||!Number.isFinite(row.median))panel.append(node("p","No pudimos verificar anuncios de este modelo y talla en la última consulta."));
  else {
   const values=node("div",null,"picker-metrics");
   for(const [label,value] of [["Desde",eur.format(row.min)],["Mediana",eur.format(row.median)],["Anuncios comparables",String(row.count)]]){
    const p=node("p");p.append(node("strong",value),node("small",label));values.append(p);
   }
   panel.append(values);
-  const links=node("ul");
-  for(const r of Array.isArray(row.examples)?row.examples.slice(0,5):[]){
-   let u;try{u=new URL(r.url);}catch{continue;}
-   if(u.origin!=="https://www.vinted.es"||!/^\/items\/\d+/.test(u.pathname)||!Number.isFinite(r.price))continue;
-   const it=node("li"),a=node("a",eur.format(r.price)+" · Ver anuncio ↗");
-   a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";it.append(a);
-   if(Number.isSafeInteger(r.favourites))it.append(document.createTextNode(" · "+r.favourites+" "+(r.favourites===1?"favorito":"favoritos")));
-   links.append(it);
-  }
-  if(links.children.length)panel.append(links);
-  panel.append(node("p","Precios pedidos por vendedores, sin envío ni protección al comprador. Los favoritos indican interés, no ventas."));
+  const links=linksFor(row.examples,true);if(links.children.length)panel.append(links);
  }
+ const possible=linksFor(row?.possible);
+ if(possible.children.length)panel.append(node("h4","Parecidos por título, sin confirmar"),node("p","Coinciden en modelo, color y talla, pero no se pudo verificar la variante en la foto. No cuentan para la mediana."),possible);
+ if(row?.count||possible.children.length)panel.append(node("p","Precios pedidos por vendedores, sin envío ni protección al comprador. Los favoritos indican interés, no ventas."));
  if(Number.isFinite(date)&&age>=0&&age<8*86400000)panel.append(node("p","Consulta: "+new Intl.DateTimeFormat("es-ES",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Madrid"}).format(date)+". Mismo modelo, talla y estado: nuevo con etiquetas."));
  panel.append(source);
 }

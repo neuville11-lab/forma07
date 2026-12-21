@@ -8,3 +8,18 @@ test("solo pares exactos, comprables, nuevos con etiquetas y en euros; agrupa po
  assert.equal(g["38.5"].count,3); assert.equal(g["38.5"].min,65); assert.equal(g["38.5"].median,80);
  assert.equal(g["38.5"].examples.at(-1).favourites,3); assert.equal(g["43"].min,73);
 });
+import {labelCodes,photoUrls} from "../scripts/vinted-foto.mjs";
+test("referencia corroborada en foto, variantes conflictivas excluidas y candidatos excluidos de la mediana",()=>{
+ const model={sku:"CW2288-111",title:"Blanco / Blanco"};
+ const plain=id=>row(id,id*10,{}, {title:"Nike Air Force 1 blancas"});
+ const confirmed=plain(12), conflict=plain(13), similar=plain(14);
+ const incorrect=row(15,35,{}, {title:"Nike Air Force 1 Shadow blancas"});
+ const mismatched=row(16,44,{}, {title:"Nike Air Force 1 blancas CW2288-001"});
+ const otherColor=row(17,44,{}, {title:"Nike Air Force 1 blancas y negras"});
+ const actual=groupActive([row(1,80),confirmed,conflict,similar,incorrect,mismatched,otherColor],model.sku,{model,photos:new Map([[confirmed.url,labelCodes("NIKE\nCW2288 — 111\nUS 7")],[conflict.url,labelCodes("CW2288-001")]])});
+ const size=actual["38.5"];
+ assert.equal(size.count,2);assert.equal(size.median,100);
+ assert.equal(size.examples[1].evidence,"photo_label");
+ assert.deepEqual(size.possible.map(x=>x.url),[similar.url]);
+ assert.deepEqual(photoUrls({images:["https://images1.vinted.net/photo.jpg",{url:"https://images2.vinted.net/label.jpg"},"https://images1.vinted.net.evil.test/fake.jpg"]}),["https://images2.vinted.net/label.jpg","https://images1.vinted.net/photo.jpg"]);
+});
