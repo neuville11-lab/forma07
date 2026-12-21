@@ -751,11 +751,13 @@ const catalog=[
 if(document.currentScript?.hasAttribute('data-radar-catalog')){
  globalThis.FORMA07_RADAR_CATALOG=catalog.map(m=>({sku:m.sku,title:m.title,offers:currentShops(m).map(o=>[...o.slice(0,5),productSizes(o)||[]])}));
 }else{
-function catalogueByPrice(term,group){
+const offersInSize=(shops,wanted)=>wanted?shops.filter(offer=>productSizes(offer)?.includes(wanted)):shops;
+const sortedSizes=values=>[...new Set(values)].sort((a,b)=>Number(a)-Number(b));
+function catalogueByPrice(term,group,wanted){
  return catalog.map((model,index)=>{
-  const shops=currentShops(model);
+  const shops=offersInSize(currentShops(model),wanted);
   return {model,index,shops,min:Math.min(...shops.map(offer=>offer[2]))};
- }).filter(({model})=>(!group||model.group===group)&&term.split(/\s+/).every(t=>normalize(model.title+' '+model.sku+' '+model.group).includes(t)))
+ }).filter(({model,shops})=>(!wanted||shops.length>0)&&(!group||model.group===group)&&term.split(/\s+/).every(t=>normalize(model.title+' '+model.sku+' '+model.group).includes(t)))
    .sort((a,b)=>(a.min===b.min?0:a.min-b.min)||a.index-b.index);
 }
 let comparison=-1;
@@ -874,7 +876,8 @@ const sizeWomen=sizeMen.filter(v=>Number(v)<=44.5);
 function setSizes(){
  const current=size.value;
  size.replaceChildren(new Option('Sin seleccionar',''));
- const sizes=catalog[comparison].group==='Mujer'?sizeWomen:sizeMen;
+ const model=catalog[comparison], baseline=model.group==='Mujer'?sizeWomen:sizeMen;
+ const sizes=sortedSizes([...baseline,...currentShops(model).flatMap(offer=>productSizes(offer)||[])]);
  sizes.forEach(v=>size.add(new Option(v.replace('.',','),v)));
  if(sizes.includes(current))size.value=current;
 }
@@ -920,12 +923,16 @@ studioDeal.addEventListener('click',event=>{
  event.preventDefault();chooseComparison(active,true,event.currentTarget);history.replaceState(null,'',comparisonUrl(active,size.value));
 });
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
-const search=q('#catalog-search'),gender=q('#catalog-group'),grid=q('#catalog-items');
+const search=q('#catalog-search'),gender=q('#catalog-group'),catalogSize=q('#catalog-size'),grid=q('#catalog-items');
+const availableCatalogSizes=sortedSizes(catalog.flatMap(m=>currentShops(m).flatMap(offer=>productSizes(offer)||[])));
+availableCatalogSizes.forEach(v=>catalogSize?.add(new Option(v.replace('.',','),v)));
 function showCatalog(){
- const term=normalize(search.value), group=gender.value;
- const shown=catalogueByPrice(term,group);
- q('#catalog-count').textContent=shown.length+' de '+catalog.length+' referencias';
- q('#catalog-empty').hidden=shown.length!==0;
+ const term=normalize(search.value), group=gender.value, wanted=catalogSize?.value||'';
+ const shown=catalogueByPrice(term,group,wanted);
+ q('#catalog-count').textContent=shown.length+' de '+catalog.length+' referencias'+(wanted?' · Talla EU '+wanted.replace('.',','):'');
+ const empty=q('#catalog-empty');
+ empty.textContent=wanted?'No hay ofertas con la talla EU '+wanted.replace('.',',')+' para estos filtros. Prueba otra talla o ajusta la búsqueda.':'No hay referencias para esa búsqueda. Prueba otro color o código.';
+ empty.hidden=shown.length!==0;
  grid.replaceChildren();
  for(const {model:m,index:i,shops,min} of shown){
   const li=el('li',null,'catalog-card');
@@ -935,9 +942,9 @@ function showCatalog(){
   if(shops.length)cost.append(el('span','Desde','catalog-price-prefix'),el('strong',euro.format(min),'catalog-price-value'));
   else cost.append(el('span','Sin oferta vigente','catalog-price-empty'));
   content.append(cost);
-  const anchor=el('a',shops.length>1?'Comparar precios':shops.length?'Ver precio consultado':'Ver referencia','catalog-link');anchor.href=comparisonUrl(i);
+  const anchor=el('a',shops.length>1?'Comparar precios':shops.length?'Ver precio consultado':'Ver referencia','catalog-link');anchor.href=comparisonUrl(i,wanted);
   anchor.setAttribute('aria-label',anchor.textContent+' de '+m.sku);
-  anchor.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();chooseComparison(i,true,event.currentTarget);history.replaceState(null,'',comparisonUrl(i,size.value));});
+  anchor.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();chooseComparison(i,true,event.currentTarget,wanted||undefined);history.replaceState(null,'',comparisonUrl(i,size.value));});
   const actions=el('div',null,'catalog-actions'), links=photoLinks(m);
   if(originalSource(links?.photo)){
    const cover=externalPhoto('',links.photo,'catalog-real-cover');
@@ -951,12 +958,12 @@ function showCatalog(){
 
  }
 }
-search.addEventListener('input',showCatalog);gender.addEventListener('change',showCatalog);
+search.addEventListener('input',showCatalog);gender.addEventListener('change',showCatalog);catalogSize?.addEventListener('change',showCatalog);
 
 const visualMatches={"CW2288-111":"https://www.zalando.es/nike-sportswear-air-force-1-07-zapatillas-white-ni112n022-a11.html","CT2302-100":"https://www.zalando.es/nike-sportswear-air-force-1-zapatillas-whiteblack-ni112o0h3-a11.html"};
-function renderVisualMatch(m){
+function renderVisualMatch(m,wanted){
  const box=q('#visual-offer');
- const url=visualMatches[m.sku];box.hidden=!url;
+ const url=!wanted&&visualMatches[m.sku];box.hidden=!url;
  const link=q('#visual-offer-link');
  if(url){link.href=safeURL(url);link.setAttribute('aria-label','Ver coincidencia visual de '+m.sku+' en Zalando (abre otra pestaña)');}
  else link.removeAttribute('href');
@@ -992,11 +999,11 @@ function offerSizes(available,wanted=""){
 }
 function renderOffers(){
  if(comparison<0)return;
- const m=catalog[comparison],wanted=size.value,shops=currentShops(m);renderVisualMatch(m);q('#price-title').textContent=m.title;q('#price-sku').textContent=m.sku;
+ const m=catalog[comparison],wanted=size.value,shops=currentShops(m);renderVisualMatch(m,wanted);q('#price-title').textContent=m.title;q('#price-sku').textContent=m.sku;
  q('#price-note').textContent=wanted?'Talla EU '+wanted.replace('.',',')+': confirma la disponibilidad en cada tienda.':shops.length===0?'Sin ofertas vigentes para esta referencia.':shops.length===1?'1 tienda consultada para esta referencia. Confirma la talla en la tienda.':shops.length+' tiendas, de menor a mayor precio del producto. Confirma la disponibilidad en cada tienda.';
  const list=q('#offers');list.replaceChildren();
- const visibleOffers=shops.filter(s=>!wanted||!productSizes(s)||productSizes(s).includes(wanted));
- if(wanted&&visibleOffers.length!==shops.length)q('#price-note').textContent='Talla EU '+wanted.replace('.',',')+': se ocultan las ofertas que no mostraban esa talla. Confirma la disponibilidad en la tienda.';
+ const visibleOffers=offersInSize(shops,wanted);
+ if(wanted&&visibleOffers.length!==shops.length)q('#price-note').textContent='Talla EU '+wanted.replace('.',',')+': solo se muestran tiendas que indicaban esa talla. Confirma la disponibilidad en la tienda.';
  if(visibleOffers.length===0 && shops.length)list.append(el('li','No hay un precio consultado para esta talla. Prueba otra talla.','price-note'));
  visibleOffers.sort((a,b)=>a[2]-b[2]).forEach((offer,index)=>{
   const [name,initials,price,url,ship]=offer;
