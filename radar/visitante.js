@@ -97,9 +97,18 @@ function offersFor(model){
 }
 let activeSnapshot;
 function loadActive(){
- if(!activeSnapshot)activeSnapshot=fetch("./vinted-activos.json",{credentials:"omit",cache:"no-cache",signal:AbortSignal.timeout(8000)})
-  .then(async r=>r.ok?await r.json():null).then(d=>d?.version===1&&d.market==="es"&&d.products?d.products:null)
-  .catch(()=>null);
+ if(!activeSnapshot){
+  const read=url=>fetch(url,{credentials:"omit",cache:"no-cache",signal:AbortSignal.timeout(6500)})
+   .then(async r=>r.ok?await r.json():null).then(d=>d?.version===1&&d.market==="es"&&d.products?d.products:null).catch(()=>null);
+  activeSnapshot=Promise.all([read("./vinted-activos.json"),read("https://raw.githubusercontent.com/neuville11-lab/forma07/main/radar/vinted-activos.json")]).then(all=>{
+   const sources=all.filter(Boolean);if(!sources.length)return null;
+   const merged=Object.create(null);
+   for(const source of sources)for(const [sku,entry] of Object.entries(source)){
+    if(Number.isFinite(Date.parse(entry?.checkedAt))&&(!merged[sku]||Date.parse(entry.checkedAt)>Date.parse(merged[sku].checkedAt)))merged[sku]=entry;
+   }
+   return merged;
+  });
+ }
  return activeSnapshot;
 }
 function renderAsks(panel,model,size,data){
