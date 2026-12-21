@@ -1,0 +1,44 @@
+name: Radar anuncios de Vinted España
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/radar-vinted-activos.yml']
+  workflow_dispatch:
+    inputs:
+      sku:
+        description: "Referencia del catálogo; vacío para un lote"
+        required: false
+        type: string
+  schedule:
+    - cron: '50 4 * * 2,5'
+permissions:
+  contents: write
+concurrency:
+  group: radar-vinted-cache
+  cancel-in-progress: false
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/radar-vinted-activos.mjs
+      - run: node scripts/radar-vinted-activos.mjs
+        env:
+          COMPSAPI_KEY: ${{ secrets.COMPSAPI_KEY }}
+          ACTIVE_SKU: ${{ inputs.sku || '' }}
+      - name: Publicar precios anunciados sin credenciales
+        if: always()
+        run: |
+          if git diff --quiet -- radar/vinted-activos.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add radar/vinted-activos.json
+          git commit -m "Update Vinted Spain asking prices"
+          git pull --rebase origin main
+          git push origin HEAD:main

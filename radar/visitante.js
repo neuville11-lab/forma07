@@ -95,6 +95,46 @@ function offersFor(model){
  }
  return quotes;
 }
+let activeSnapshot;
+function loadActive(){
+ if(!activeSnapshot)activeSnapshot=fetch("./vinted-activos.json",{credentials:"omit",cache:"no-cache",signal:AbortSignal.timeout(8000)})
+  .then(async r=>r.ok?await r.json():null).then(d=>d?.version===1&&d.market==="es"&&d.products?d.products:null)
+  .catch(()=>null);
+ return activeSnapshot;
+}
+function renderAsks(panel,model,size,data){
+ const entry=data&&Object.hasOwn(data,model.sku)?data[model.sku]:null;
+ const date=Date.parse(entry?.checkedAt),age=Date.now()-date;
+ const row=age>=0&&age<8*86400000?entry.sizes?.[size]:null;
+ const name=node("h4","Precios anunciados en Vinted");
+ const source=node("a","Buscar esta referencia en Vinted ↗");
+ source.href="https://www.vinted.es/catalog?search_text="+encodeURIComponent(model.sku);
+ source.target="_blank";source.rel="noopener noreferrer";
+ panel.replaceChildren(name);
+ if(!data)panel.append(node("p","No se han podido cargar los anuncios. Puedes abrir la búsqueda en Vinted."));
+ else if(!Number.isFinite(date)||age<0||age>=8*86400000)panel.append(node("p","Aún no tenemos una consulta reciente de anuncios para esta referencia."));
+ else if(!Number.isInteger(row?.count)||row.count<1||!Number.isFinite(row.min)||!Number.isFinite(row.median))panel.append(node("p","La última consulta no encontró anuncios con referencia exacta para esta talla. Puede haber otros sin referencia en el título."));
+ else {
+  const values=node("div",null,"picker-metrics");
+  for(const [label,value] of [["Desde",eur.format(row.min)],["Mediana",eur.format(row.median)],["Anuncios comparables",String(row.count)]]){
+   const p=node("p");p.append(node("strong",value),node("small",label));values.append(p);
+  }
+  panel.append(values);
+  const links=node("ul");
+  for(const r of Array.isArray(row.examples)?row.examples.slice(0,5):[]){
+   let u;try{u=new URL(r.url);}catch{continue;}
+   if(u.origin!=="https://www.vinted.es"||!/^\/items\/\d+/.test(u.pathname)||!Number.isFinite(r.price))continue;
+   const it=node("li"),a=node("a",eur.format(r.price)+" · Ver anuncio ↗");
+   a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";it.append(a);
+   if(Number.isSafeInteger(r.favourites))it.append(document.createTextNode(" · "+r.favourites+" "+(r.favourites===1?"favorito":"favoritos")));
+   links.append(it);
+  }
+  if(links.children.length)panel.append(links);
+  panel.append(node("p","Precios pedidos por vendedores, sin envío ni protección al comprador. Los favoritos indican interés, no ventas."));
+ }
+ if(Number.isFinite(date)&&age>=0&&age<8*86400000)panel.append(node("p","Consulta: "+new Intl.DateTimeFormat("es-ES",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Madrid"}).format(date)+". Mismo modelo, talla y estado: nuevo con etiquetas."));
+ panel.append(source);
+}
 function mountPicker(){
  const grid=q("#picker-grid"),search=q("#picker-search"),more=q("#picker-more");
  if(!grid||!search||!more)return;
@@ -102,10 +142,10 @@ function mountPicker(){
  const normalize=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
  const items=(window.FORMA07_RADAR_CATALOG||[]).filter(m=>Array.isArray(m.offers)&&m.offers.length);
  let selected=null,limit=8,revision=0;
- function photo(m){
+ function photo(m,selectedPhoto=false){
   const value=window.FORMA07_ORIGINALS?.[m.sku]?.photo;
   let u;try{u=new URL(value);if(u.protocol!=="https:"||u.username||u.password||u.port)throw Error();}catch{return node("span","Sin foto","picker-placeholder");}
-  const img=node("img");img.src=u.href;img.alt="";img.loading="lazy";img.decoding="async";img.referrerPolicy="no-referrer";
+  const img=node("img");img.src=u.href;img.alt=selectedPhoto?"Nike Air Force 1 ’07 · "+m.title:"";img.loading=selectedPhoto?"eager":"lazy";img.decoding="async";img.referrerPolicy="no-referrer";
   img.addEventListener("error",()=>img.replaceWith(node("span","Sin foto","picker-placeholder")),{once:true});return img;
  }
  function render(){
@@ -129,20 +169,24 @@ function mountPicker(){
   const quote=known[0]??[...options].sort((a,b)=>a.buy-b.buy)[0];
   const price=n=>eur.format(n/100);
   const quoteText=quote.cost===null?"Precio en "+quote.shop+": "+price(quote.buy)+". Envío sin confirmar.":"Mejor total con envío conocido: "+price(quote.cost)+" en "+quote.shop+" ("+price(quote.buy)+" + "+price(quote.ship)+" de envío a Península).";
-  out.replaceChildren(node("p",quoteText),node("p","Consultando la muestra de Vinted…"));
+  const asks=node("section",null,"ask-market"), sold=node("section");
+  asks.append(node("h4","Precios anunciados en Vinted"),node("p","Cargando anuncios de esta talla…"));
+  sold.append(node("p","Cargando ventas verificadas…"));
+  out.replaceChildren(node("p",quoteText),asks,sold);
+  void loadActive().then(data=>{if(request===revision)renderAsks(asks,m,size,data);});
   const current=await market(m.sku);
   if(request!==revision)return;
   const sale=current?.sizes?.[size];
-  out.replaceChildren(node("p",quoteText));
-  if(!sale||sale.count<5){out.append(node("strong","Sin datos suficientes para estimar la rentabilidad"),node("p",current?(sale?.count??0)+" de 5 ventas verificadas necesarias de este modelo y talla, nuevas con etiquetas, en 90 días.":"Aún no hay una consulta reciente de ventas verificadas para esta referencia."));}
+  sold.replaceChildren(node("h4","Ventas verificadas"));
+  if(!sale||sale.count<5){sold.append(node("strong","Sin datos suficientes para estimar la rentabilidad"),node("p",current?(sale?.count??0)+" de 5 ventas verificadas necesarias de este modelo y talla, nuevas con etiquetas, en 90 días.":"Aún no hay una consulta reciente de ventas verificadas para esta referencia."));}
   else{
    const avg=toCents(sale.mean),net=quote.cost===null?null:avg-quote.cost;
-   out.append(node("strong",net===null?"Falta confirmar el envío":net>0?"Deja margen según la muestra":"No deja margen según la muestra"));
+   sold.append(node("strong",net===null?"Falta confirmar el envío":net>0?"Deja margen según la muestra":"No deja margen según la muestra"));
    const metrics=node("div",null,"picker-metrics");
    const metric=(label,value)=>{const p=node("p");p.append(node("strong",value),node("small",label));return p;};
    metrics.append(metric("Media en Vinted",price(avg)),metric("Ventas verificadas",String(sale.count)));
    if(net!==null)metrics.append(metric("Margen estimado", (net>0?"+":"")+price(net)));
-   out.append(metrics,node("p","Ventas de los últimos 90 días, misma referencia y talla, nuevas con etiquetas. El margen no incluye embalaje, servicios opcionales ni impuestos."));
+   sold.append(metrics,node("p","Ventas de los últimos 90 días, misma referencia y talla, nuevas con etiquetas. El margen no incluye embalaje, servicios opcionales ni impuestos."));
   }
   const link=node("a","Ver ficha y ofertas ↗");link.href="../?sku="+encodeURIComponent(m.sku)+"&size="+encodeURIComponent(size)+"#precios";out.append(link);
  }
@@ -150,8 +194,8 @@ function mountPicker(){
   selected=m.sku;++revision;
   for(const b of grid.children)b.setAttribute("aria-pressed",String(b.dataset.sku===selected));
   const quotes=offersFor(m);
-  title.textContent=m.title+" · "+m.sku;detail.hidden=false;detail.style.scrollMarginTop="12px";
-  sizes.replaceChildren();out.replaceChildren(node("p",quotes.size?"Elige tu talla EU para calcular el margen.":"No hay tallas verificadas para calcular el margen."));
+  title.textContent=m.title+" · "+m.sku;q("#picker-photo").replaceChildren(photo(m,true));detail.hidden=false;detail.style.scrollMarginTop="12px";
+  sizes.replaceChildren();out.replaceChildren(node("p",quotes.size?"Toca tu talla EU para ver la comparación.":"No hay tallas disponibles confirmadas para este modelo."));
   for(const size of [...quotes.keys()].sort((a,b)=>+a-+b)){
    const b=node("button",size.replace(".",","));b.type="button";b.dataset.size=size;b.setAttribute("aria-pressed","false");
    b.addEventListener("click",()=>void compare(m,size,quotes));sizes.append(b);
