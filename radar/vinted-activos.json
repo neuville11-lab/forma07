@@ -194,11 +194,76 @@
       "titleSearch": true,
       "basis": "Consulta por referencia",
       "sizes": {}
+    },
+    "FQ8714-002": {
+      "checkedAt": "2026-12-21T23:36:38.913Z",
+      "titleSearch": true,
+      "basis": "Consulta por referencia",
+      "sizes": {},
+      "directAt": "2026-12-21T23:36:38.913Z",
+      "queriedSizes": [
+        "38.5"
+      ]
+    },
+    "FV6519-001": {
+      "checkedAt": "2026-12-21T23:36:38.913Z",
+      "titleSearch": true,
+      "basis": "Consulta por referencia",
+      "sizes": {},
+      "directAt": "2026-12-21T23:36:38.913Z",
+      "queriedSizes": [
+        "36",
+        "36.5"
+      ]
+    },
+    "DQ7658-101": {
+      "checkedAt": "2026-12-21T23:36:38.913Z",
+      "titleSearch": true,
+      "basis": "Consulta por referencia",
+      "sizes": {
+        "45": {
+          "count": 1,
+          "min": 350,
+          "median": 350,
+          "examples": [
+            {
+              "price": 350,
+              "favourites": 0,
+              "url": "https://www.vinted.es/items/10161689827-nike-air-force-1-07-lv8-40th-anniversary-malachite-dq7658-101-eur-45-us-11-uk-10",
+              "evidence": "title_ref"
+            }
+          ]
+        }
+      },
+      "directAt": "2026-12-21T23:36:38.913Z",
+      "queriedSizes": [
+        "38.5"
+      ]
+    },
+    "IO4842-100": {
+      "checkedAt": "2026-12-21T23:36:38.913Z",
+      "titleSearch": true,
+      "basis": "Consulta por referencia",
+      "sizes": {},
+      "directAt": "2026-12-21T23:36:38.913Z",
+      "queriedSizes": [
+        "35.5",
+        "36",
+        "36.5",
+        "37.5",
+        "38",
+        "38.5",
+        "40",
+        "40.5",
+        "44",
+        "44.5"
+      ]
     }
   },
   "quota": {
     "month": "2026-12",
-    "attempts": 14
+    "attempts": 19
   },
-  "coverageRevision": 2
+  "coverageRevision": 3,
+  "sharedCursor": 1
 }
