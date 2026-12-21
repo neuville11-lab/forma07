@@ -1,5 +1,7 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "CJ9179-001": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_Wb_CJ9179-001.jpg?v=1759219192","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-wb-cj9179-001","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
+  "IM5750-001": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/A-Recuperado_0cb60397-dc4e-4ea5-8736-826b90144358.jpg?v=1783160180","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-edge-im5750-001","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IM6485-121": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_Lo_W_IM6485-121.jpg?v=1758798644","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lo-w-im6485-121","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IM5750-101": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_Edge_Stars_IM5750-101.jpg?v=1789459111","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-edge-im5750-101","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IH4461-100": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_IH4461-100.jpg?v=1755682914","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ih4461-100","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
