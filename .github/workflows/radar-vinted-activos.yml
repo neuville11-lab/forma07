@@ -32,6 +32,7 @@ jobs:
       - run: node scripts/radar-vinted-activos.mjs
         env:
           COMPSAPI_KEY: ${{ secrets.COMPSAPI_KEY }}
+          ACTIVE_TRIGGER: ${{ github.event_name }}
           ACTIVE_SKU: ${{ inputs.sku || '' }}
       - name: Publicar precios anunciados sin credenciales
         if: always()

@@ -23,3 +23,12 @@ test("referencia corroborada en foto, variantes conflictivas excluidas y candida
  assert.deepEqual(size.possible.map(x=>x.url),[similar.url]);
  assert.deepEqual(photoUrls({images:["https://images1.vinted.net/photo.jpg",{url:"https://images2.vinted.net/label.jpg"},"https://images1.vinted.net.evil.test/fake.jpg"]}),["https://images2.vinted.net/label.jpg","https://images1.vinted.net/photo.jpg"]);
 });
+import {planDirect} from "../scripts/radar-vinted-activos.mjs";
+test("la rotación refresca primero un hallazgo antiguo y reserva espacio para ofertas nuevas",()=>{
+ const now=Date.parse("2026-12-21T16:09:00Z");
+ const model=(sku,price)=>({sku,offers:[["store","SN",price,"source","",["42"]]]});
+ const catalogue=[model("ZZ1111-001",120),model("ZZ1111-002",80),model("ZZ1111-003",55),model("ZZ1111-004",60),model("ZZ1111-005",95)];
+ const data={products:{"ZZ1111-001":{checkedAt:"2026-12-14T00:00:00Z",sizes:{42:{count:1}}},"ZZ1111-002":{checkedAt:"2026-12-13T00:00:00Z",sizes:{}},"ZZ1111-005":{checkedAt:"2026-12-20T00:00:00Z",sizes:{42:{count:1}}}}};
+ assert.deepEqual(planDirect(catalogue,data,now,3).map(x=>x.sku),["ZZ1111-001","ZZ1111-003","ZZ1111-004"]);
+ assert.deepEqual(planDirect(catalogue,data,now,1).map(x=>x.sku),["ZZ1111-001"]);
+});

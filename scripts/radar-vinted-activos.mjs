@@ -63,27 +63,46 @@ export function groupActive(items,sku,{model=null,photos=new Map()}={}){
  }
  return out;
 }
+const ACTIVE_LIMIT=24;
+const EXPANSION_REVISION=2;
+function offerOptions(m){return m.offers.filter(o=>o[5]?.length&&o[2]>0);}
+const minShop=m=>Math.min(...offerOptions(m).map(o=>o[2]));
+const checked=(data,sku)=>Date.parse(data.products[sku]?.checkedAt)||0;
+const populated=sample=>Object.values(sample?.sizes??{}).some(r=>r.count>0);
+export function planDirect(catalogue,data,now,count){
+ const old=m=>now-checked(data,m.sku);
+ // Keep useful comparables from expiring, but always reserve capacity for new designs.
+ const refresh=catalogue.filter(m=>populated(data.products[m.sku])&&old(m)>=6*DAY)
+  .sort((a,b)=>old(b)-old(a)||minShop(a)-minShop(b));
+ const cheap=(a,b)=>minShop(a)-minShop(b)||a.sku.localeCompare(b.sku);
+ const unseen=catalogue.filter(m=>!checked(data,m.sku)).sort(cheap);
+ const due=catalogue.filter(m=>old(m)>=7*DAY&&checked(data,m.sku)).sort((a,b)=>old(b)-old(a)||cheap(a,b));
+ const pool=count>1?[...refresh.slice(0,1),...unseen,...refresh.slice(1),...due]:[...refresh,...unseen,...due];
+ return [...new Map(pool.map(m=>[m.sku,m])).values()].slice(0,count);
+}
 async function run(){
  const key=process.env.COMPSAPI_KEY?.trim();if(!key)throw Error("Falta configurar COMPSAPI_KEY");
  const data=JSON.parse(readFileSync(dest,"utf8"));
  if(data.version!==1||data.market!=="es"||!data.products)throw Error("Caché inválida");
  const ctx=vm.createContext({document:{currentScript:{hasAttribute:()=>true}},URL});
  vm.runInContext(readFileSync("studio-v16.js","utf8"),ctx,{timeout:1500});
- const cat=ctx.FORMA07_RADAR_CATALOG.filter(m=>skuPattern.test(m.sku)&&m.offers.some(o=>o[5]?.length&&o[2]>0));
+ const cat=ctx.FORMA07_RADAR_CATALOG.filter(m=>skuPattern.test(m.sku)&&offerOptions(m).length);
  const now=Date.now(),month=new Date(now).toISOString().slice(0,7);
  const attempts=data.quota?.month===month?data.quota.attempts:0;
  if(!Number.isInteger(attempts)||attempts<0)throw Error("Cuota inválida");
  let count=attempts, failures=0;
- const age=s=>Date.parse(data.products[s]?.checkedAt)||0;
- const price=m=>Math.min(...m.offers.filter(o=>o[5]?.length&&o[2]>0).map(o=>o[2]));
  const requested=(process.env.ACTIVE_SKU||"").trim().toUpperCase();
- if(requested&&!cat.some(m=>m.sku===requested))throw Error("Referencia fuera del catálogo");
- const priority=["CW2288-111","CW2288-001","II9807-700"];
- const sorted=cat.filter(m=>now-age(m.sku)>7*DAY||!data.products[m.sku]?.titleSearch).sort((a,b)=>(priority.includes(a.sku)?priority.indexOf(a.sku):99)-(priority.includes(b.sku)?priority.indexOf(b.sku):99)||age(a.sku)-age(b.sku)||price(a)-price(b));
+ const named=cat.find(m=>m.sku===requested);
+ if(requested&&!named)throw Error("Referencia fuera del catálogo");
+ const boost=!named&&process.env.ACTIVE_TRIGGER==="push"&&data.coverageRevision!==EXPANSION_REVISION;
+ // One initial expansion only; routine runs pace use across the whole month.
+ const routine=new Date(now).getUTCDay()===2?3:2;
+ const budget=Math.min(ACTIVE_LIMIT-attempts,named?2:boost?8:routine);
+ if(budget<=0){console.log("Cupo mensual de anuncios agotado; se conserva el último resultado.");return;}
  const queries=new Map();
  async function search(q){
   if(queries.has(q))return queries.get(q);
-  if(count>=24)return null;
+  if(count>=ACTIVE_LIMIT||count-attempts>=budget)return null;
   if(count>attempts)await new Promise(r=>setTimeout(r,7000));
   const url=new URL("https://api.compsapi.com/v1/active");
   for(const [k,v] of Object.entries({q,source:"vinted",market:"es",condition:"new_with_tags",per_page:"100"}))url.searchParams.set(k,v);
@@ -95,22 +114,49 @@ async function run(){
   queries.set(q,b.items);
   return b.items;
  }
- const jobs=requested?cat.filter(m=>m.sku===requested):sorted.slice(0,2);
- for(const model of jobs){
-  const {sku}=model;
-  try {
-   const exact=await search(sku);if(!exact)break;
-   const classic=sku==="CW2288-111"||sku==="CW2288-001";
-   const descriptor=model.title.split("·").at(-1).split("/").at(0).trim().split(/\s+/).slice(0,3).join(" ");
-   const broad=await search(classic?"Nike Air Force 1":"Nike Air Force 1 "+descriptor);
-   if(!broad&&data.products[sku]?.titleSearch)break;
-   const candidates=(broad??[]).filter(x=>base(x)&&titleEligible(x)).sort((a,b)=>Number(titlePlausible(b,model))-Number(titlePlausible(a,model)));
-   const photos=await inspectPhotos(candidates);
-   const sizes=groupActive([...exact,...(broad??[])],sku,{model,photos});
-   data.products[sku]={checkedAt:new Date(now).toISOString(),titleSearch:Boolean(broad),sizes};
-   console.log(sku+": "+candidates.length+" candidatos por título; "+photos.size+" con código legible en fotos; "+Object.values(sizes).filter(x=>x.count).length+" tallas comparables; "+Object.values(sizes).filter(x=>x.possible?.length).length+" tallas con candidatos.");
-  }catch(e){console.log(/^Anuncios HTTP/.test(e?.message)?e.message:"La fuente no devolvió una respuesta verificable del mercado español.");failures++;break;}
- }
+ const mark=(model,sizes,titleSearch,basis)=>{
+  data.products[model.sku]={checkedAt:new Date(now).toISOString(),titleSearch,basis,sizes};
+  console.log(model.sku+": "+Object.values(sizes).filter(x=>x.count).length+" tallas comparables; "+Object.values(sizes).filter(x=>x.possible?.length).length+" tallas con candidatos. "+basis);
+ };
+ let scanned=0;
+ try {
+  const wantsBroad=budget>=2;
+  const direct=named?[named]:planDirect(cat,data,now,budget-Number(wantsBroad));
+  // Query once and reuse exact product codes across the whole catalogue.
+  const broad=await (wantsBroad?search(named&&!["CW2288-111","CW2288-001"].includes(named.sku)
+    ?"Nike Air Force 1 "+named.title.split("·").at(-1).split("/").at(0).trim().split(/\s+/).slice(0,3).join(" ")
+    :"Nike Air Force 1"):null);
+  const candidates=(broad??[]).filter(x=>base(x)&&titleEligible(x));
+  const picks=[...cat.filter(m=>["CW2288-111","CW2288-001"].includes(m.sku)),...direct];
+  const rank=x=>Number(picks.some(m=>titlePlausible(x,m)));
+  candidates.sort((a,b)=>rank(b)-rank(a));
+  const photos=await inspectPhotos(candidates);
+  const visited=new Set();
+  for(const model of direct){
+   const exact=await search(model.sku);if(!exact)break;
+   visited.add(model.sku);
+   const options={model,photos};
+   const sizes=groupActive([...exact,...(broad??[])],model.sku,options);
+   const prior=data.products[model.sku];
+   // A final single-call slot has no broad sample; keep the prior timestamp if
+   // exact lookup returned nothing so it does not erase fresh alternate leads.
+   if(!broad&&prior?.titleSearch&&!populated({sizes}))continue;
+   mark(model,sizes,Boolean(broad),"Consulta por referencia");
+   scanned++;
+  }
+  if(broad&&!named){
+   for(const model of cat){
+    if(visited.has(model.sku))continue;
+    const prior=data.products[model.sku];
+    const sizes=groupActive(broad,model.sku,{model,photos});
+    if(!Object.keys(sizes).length)continue; // not searched individually
+    if(prior?.basis!=="Muestra general"&&now-checked(data,model.sku)<6*DAY&&populated(prior))continue;
+    mark(model,sizes,true,"Muestra general");scanned++;
+   }
+  }
+  if(boost&&scanned>0)data.coverageRevision=EXPANSION_REVISION;
+  console.log("Consultas de anuncios este mes: "+count+"/"+ACTIVE_LIMIT+". Referencias actualizadas: "+scanned+".");
+ }catch(e){console.log(/^Anuncios HTTP/.test(e?.message)?e.message:"La fuente no devolvió una respuesta verificable del mercado español.");failures++;}
  writeFileSync(dest,JSON.stringify(data,null,2)+"\n");
  if(failures)process.exitCode=1;
 }
