@@ -32,3 +32,37 @@ test("la rotación refresca primero un hallazgo antiguo y reserva espacio para o
  assert.deepEqual(planDirect(catalogue,data,now,3).map(x=>x.sku),["ZZ1111-001","ZZ1111-003","ZZ1111-004"]);
  assert.deepEqual(planDirect(catalogue,data,now,1).map(x=>x.sku),["ZZ1111-001"]);
 });
+import {currentStockSizes,plausibleOwners} from "../scripts/radar-vinted-activos.mjs";
+test("la muestra compartida permite un parecido distintivo solo con dueño único",()=>{
+ const model={sku:"IQ0136-600",title:"Rust Pink / Particle Rose",offers:[["shop","SN",80,"u","",["38.5","38,5","40"]]]};
+ const alt={...model,sku:"IQ0136-601",title:"Rust Pink"};
+ const broad=row(21,80,{}, {title:"Nike Air Force 1 Rust Pink EU38.5"});
+ const generic=row(22,70,{}, {title:"Nike Air Force 1 rosa"});
+ const other=row(23,60,{}, {title:"Nike Air Force 1 Rust Pink IQ0136601"});
+ assert.deepEqual(currentStockSizes(model),["38.5","40"]);
+ const unique=plausibleOwners([broad,generic,other],[model],new Map());
+ assert.equal(unique.get(broad.url),model.sku);
+ assert.equal(unique.has(generic.url),false);
+ assert.equal(unique.has(other.url),false);
+ const a=groupActive([broad,other,generic],model.sku,{model,possibleByUrl:unique});
+ assert.equal(a["38.5"].count,0);
+ assert.equal(a["38.5"].possible[0].price,80);
+ const ambiguous=plausibleOwners([broad],[model,alt],new Map());
+ assert.equal(ambiguous.has(broad.url),false);
+ assert.deepEqual(groupActive([broad],model.sku,{model,possibleByUrl:ambiguous}),{});
+});
+test("un parecido conserva el menor precio aunque otros tengan más favoritos",()=>{
+ const model={sku:"CW2288-111",title:"Blanco / Blanco"};
+ const rows=Array.from({length:5},(_,i)=>row(60+i,70-i,{}, {title:"Nike Air Force 1 Blancas"}));
+ // The cheapest listing isn't necessarily the most popular.
+ rows[4].raw.favourites=0;
+ const r=groupActive(rows,model.sku,{model})["38.5"];
+ assert.equal(r.possible.length,3); assert.equal(r.possible[0].price,66);
+});
+test("una aparición en muestra general no saca al SKU de la cola directa",()=>{
+ const now=Date.parse("2026-12-22T00:00:00Z");
+ const model=sku=>({sku,offers:[["shop","SN",80,"u","",["42"]]]});
+ const general=model("AA1000-001"), versioned=model("AA1000-002");
+ const data={products:{[general.sku]:{basis:"Muestra general",checkedAt:new Date(now-1).toISOString(),sizes:{}}}};
+ assert.deepEqual(planDirect([general,versioned],data,now,1).map(m=>m.sku),[general.sku]);
+});
