@@ -564,6 +564,7 @@ const privaliaOfferBySku={"CT2302-002":["Privalia","PR",49.99,"https://es.prival
 const shopSizes={"8041580":["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5"],"8041591":["38.5","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46"],"8046580":["40","40.5","41","42.5","43","44","44.5","45","45.5","46","47"]};
 const productSizes=s=>s[5]||Object.entries(shopSizes).find(([key])=>s[3].includes('color='+key))?.[1];
 function postalFor(name,price){
+ if(name==='Unoporciento')return price>=49.99?'0 € estándar a Península':'3,95 € estándar a Península';
  if(name==='Gorilla Outlet')return 'Por confirmar en cesta';
  if(name==='Zalando')return '0 € estándar consultado';
  if(name==='NOIRFONCE')return price>=80?'0 € GLS en Península':'3,90 € GLS en Península';
