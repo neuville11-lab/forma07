@@ -119,6 +119,25 @@ function currentActive(data,sku){
 function exactAsk(row){return Number.isInteger(row?.count)&&row.count>0&&Number.isFinite(row.min)&&row.min>0&&Number.isFinite(row.median)&&row.median>0;}
 function possibleAsks(row){return Array.isArray(row?.possible)?row.possible.filter(r=>Number.isFinite(r?.price)&&r.price>0):[];}
 const euLabel=size=>"EU "+size.replace(".",",");
+const landedOffer=rows=>rows.filter(r=>Number.isSafeInteger(r.cost)&&r.cost>0).sort((a,b)=>a.cost-b.cost||a.buy-b.buy)[0];
+const signedEuro=cents=>(cents>0?"+":"")+eur.format(cents/100);
+function marginCents(row,offer){
+ return exactAsk(row)&&Number.isSafeInteger(offer?.cost)&&offer.cost>0?toCents(row.min)-offer.cost:null;
+}
+function marginCard(row,offer,scale=null){
+ const diff=marginCents(row,offer);
+ if(diff===null)return null;
+ const n=scale??Math.max(1000,Math.ceil(Math.abs(diff)/1000)*1000);
+ const box=node("div",null,"margin-box "+(diff>0?"margin-positive":diff<0?"margin-negative":"margin-flat"));
+ const head=node("div",null,"margin-top");
+ head.append(node("strong",signedEuro(diff),"margin-net"),node("span",diff>0?"Margen bruto orientativo":diff<0?"Pérdida al igualar el anuncio":"Punto de equilibrio antes de gastos"));
+ const viz=node("div",null,"margin-track"), fill=node("span",null,"margin-fill");
+ viz.setAttribute("aria-hidden","true");fill.style.setProperty("--bar",Math.min(50,Math.abs(diff)/n*50)+"%");viz.append(fill);
+ const axis=node("div",null,"margin-axis");axis.setAttribute("aria-hidden","true");
+ axis.append(node("span",signedEuro(-n)),node("span","0 €"),node("span",signedEuro(n)));
+ box.append(head,viz,axis,node("p","Si vendes por "+eur.format(row.min)+", el precio anunciado más bajo. Antes de gastos de venta.","margin-note"));
+ return box;
+}
 function mountCoverage(items,photo,open){
  const status=q("#coverage-status"), verified=q("#coverage-verified"), similar=q("#coverage-similar"), report=q("#coverage-report");
  if(!status||!verified||!similar||!report)return;
@@ -142,6 +161,7 @@ function mountCoverage(items,photo,open){
   const available=r=>Number(r.options.length>0);
   const order=(a,b)=>available(b)-available(a)||a.model.title.localeCompare(b.model.title,"es")||Number(a.size)-Number(b.size);
   exact.sort(order);approx.sort(order);
+  const scale=Math.max(1000,Math.ceil(Math.max(0,...exact.map(r=>Math.abs(marginCents(r.row,landedOffer(r.options))??0)))/1000)*1000);
   const queried=detected.length+missing.length;
   const n=(amount,one,many)=>amount+" "+(amount===1?one:many);
   status.textContent=n(exact.length,"talla con anuncios comprobados","tallas con anuncios comprobados")+" · "+queried+" de "+items.length+" modelos consultados recientemente. Son precios anunciados, no ventas.";
@@ -152,9 +172,14 @@ function mountCoverage(items,photo,open){
    article.append(photo(r.model),head);
    const amounts=node("div");
    amounts.append(node("strong",eur.format(r.min),"coverage-price"),node("p",possible?n(r.n,"posible anuncio","posibles anuncios")+" · No confirmado":n(r.row.count,"anuncio comprobado","anuncios comprobados")+(r.row.count>1?" · Mediana "+eur.format(r.row.median):"")));
-   const costs=r.options.filter(o=>Number.isFinite(o.cost)).sort((a,b)=>a.cost-b.cost);
-   amounts.append(node("p",costs.length?"Tienda: "+eur.format(costs[0].cost/100)+" con envío":r.options.length?"Tienda: "+eur.format(Math.min(...r.options.map(x=>x.buy))/100)+" + envío por confirmar":"Sin oferta de tienda confirmada para esta talla","coverage-foot"));
+   const bought=landedOffer(r.options);
+   amounts.append(node("p",bought?"Tienda: "+eur.format(bought.cost/100)+" con envío":r.options.length?"Tienda: "+eur.format(Math.min(...r.options.map(x=>x.buy))/100)+" + envío por confirmar":"Sin oferta de tienda confirmada para esta talla","coverage-foot"));
    article.append(amounts);
+   if(!possible){
+    const graphic=marginCard(r.row,bought,scale);
+    if(graphic)article.append(graphic);
+    else article.append(node("p",bought?"Faltan comparables para estimar la diferencia.":"Sin coste total de compra, no calculamos el margen.","coverage-foot"));
+   }
    const action=node("button",r.options.length?"Comparar talla "+euLabel(r.size).slice(3)+" ↗":"Ver anuncios de la talla "+euLabel(r.size).slice(3)+" ↗");action.type="button";
    action.setAttribute("aria-label",action.textContent+" · "+r.model.title);
    action.addEventListener("click",()=>open(r.model,r.size));article.append(action);
@@ -180,7 +205,7 @@ function mountCoverage(items,photo,open){
   report.hidden=false;
  });
 }
-function renderAsks(panel,model,size,data){
+function renderAsks(panel,model,size,data,offer){
  const entry=data&&Object.hasOwn(data,model.sku)?data[model.sku]:null;
  const date=Date.parse(entry?.checkedAt),age=Date.now()-date;
  const row=age>=0&&age<8*86400000?entry.sizes?.[size]:null;
@@ -205,13 +230,16 @@ function renderAsks(panel,model,size,data){
  };
  if(!data)panel.append(node("p","No se han podido cargar los anuncios. Puedes abrir la búsqueda en Vinted."));
  else if(!Number.isFinite(date)||age<0||age>=8*86400000)panel.append(node("p","Aún no tenemos una consulta reciente de anuncios para esta referencia."));
- else if(!Number.isInteger(row?.count)||row.count<1||!Number.isFinite(row.min)||!Number.isFinite(row.median))panel.append(node("p","No pudimos verificar anuncios de este modelo y talla en la última consulta."));
+ else if(!exactAsk(row))panel.append(node("p","No pudimos verificar anuncios de este modelo y talla en la última consulta."));
  else {
   const values=node("div",null,"picker-metrics");
   for(const [label,value] of [["Desde",eur.format(row.min)],["Mediana",eur.format(row.median)],["Anuncios comparables",String(row.count)]]){
    const p=node("p");p.append(node("strong",value),node("small",label));values.append(p);
   }
   panel.append(values);
+  const graph=marginCard(row,offer);
+  if(graph)panel.append(node("h4","Si compras al precio del comparador","margin-heading"),graph);
+  else panel.append(node("p","Sin coste total de compra confirmado, no calculamos el margen."));
   const links=linksFor(row.examples,true);if(links.children.length)panel.append(links);
  }
  const possible=linksFor(row?.possible);
@@ -250,15 +278,15 @@ function mountPicker(){
   const request=++revision;
   for(const b of sizes.children)b.setAttribute("aria-pressed",String(b.dataset.size===size));
   const options=quotes.get(size)??[];
-  const known=options.filter(r=>r.cost!==null).sort((a,b)=>a.cost-b.cost);
-  const quote=known[0]??[...options].sort((a,b)=>a.buy-b.buy)[0];
+  const landed=landedOffer(options);
+  const quote=landed??[...options].sort((a,b)=>a.buy-b.buy)[0];
   const price=n=>eur.format(n/100);
   const quoteText=!quote?"No hay una oferta de tienda confirmada para esta talla. Puedes consultar los anuncios de Vinted.":quote.cost===null?"Precio en "+quote.shop+": "+price(quote.buy)+". Envío sin confirmar.":"Mejor total con envío conocido: "+price(quote.cost)+" en "+quote.shop+" ("+price(quote.buy)+" + "+price(quote.ship)+" de envío a Península).";
   const asks=node("section",null,"ask-market"), sold=node("section");
   asks.append(node("h4","Precios anunciados en Vinted"),node("p","Cargando anuncios de esta talla…"));
   sold.append(node("p","Cargando ventas verificadas…"));
   out.replaceChildren(node("p",quoteText),asks,sold);
-  void loadActive().then(data=>{if(request===revision)renderAsks(asks,m,size,data);});
+  void loadActive().then(data=>{if(request===revision)renderAsks(asks,m,size,data,landed);});
   const current=await market(m.sku);
   if(request!==revision)return;
   const sale=current?.sizes?.[size];
