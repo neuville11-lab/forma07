@@ -185,6 +185,7 @@ const archiveModels=[
       "#282e49"
     ],
     "shops": [
+      ["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-azul-105589","Envío estándar gratis en Península",["42.5"]],
       [
         "Nike",
         "NI",
@@ -347,6 +348,7 @@ const archiveModels=[
       "#626269"
     ],
     "shops": [
+      ["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-gris-105333","Envío estándar gratis en Península",["36.5","37.5","38","38.5","39","40","40.5","41"]],
       [
         "Nike",
         "NI",
@@ -684,6 +686,8 @@ const catalog=[
  {"sku":"IW1234-100","title":"LV8 · Blanco / Swoosh con tachuelas","group":"Mujer","colors":["#f2eee9","#d9d9d7"],"shops":[["SNIPES","SN",129.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-blanco-101090","Envío estándar gratis desde 85 €",["36.5","37.5","38","38.5","39","40","40.5","41"]]]},
  {"sku":"DM0211-001","title":"Fresh · Triple Black","group":"Hombre","colors":["#262626"],"shops":[["NOIRFONCE","NF",79.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-fresh-dm0211-001","Envío GLS a Península: 3,90 €",["36","36.5"]]]},
  {"sku":"IM5750-100","title":"Edge · Blanco","group":"Hombre","colors":["#f0eeea"],"shops":[["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-edge-im5750-100","Envío estándar gratis en Península",["40.5","45.5","46","47.5"]]]},
+ {"sku":"IV3415-100","title":"LV8 · Blanco","group":"Hombre","colors":["#f0ede7","#f8f6f1"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-blanco-105587","Envío estándar gratis en Península",["41","44"]]]},
+ {"sku":"IW7885-200","title":"LV8 · Verde","group":"Hombre","colors":["#5d6550","#9c9983","#c9c4a8"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-verde-109143","Envío estándar gratis en Península",["40.5","41","42","42.5","43","44","44.5","45","46","47.5"]]]},
  {"sku":"IQ9965-001","title":"SE · Valentine’s Day","group":"Mujer","colors":["#262526","#f1e4e6","#b13f63"],"shops":[["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-low-se-w-iq9965-001","Envío estándar a Península: 3,90 €",["38.5"]]]},
  {"sku":"IQ0275-030","title":"Phantom","group":"Mujer","colors":["#d7cfc0","#e7dfd3","#cbbfad"],"shops":[["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0275-030","Envío estándar a Península: 3,90 €",["36.5"]]]},
  {"sku":"IB6388-100","title":"LV8 · Dusty Cactus / Blanco","group":"Hombre","colors":["#f2eee8","#4a9695","#e2ddd5"],"shops":[["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ib6388-100","Envío estándar a Península: 3,90 €",["38.5"]]]},
