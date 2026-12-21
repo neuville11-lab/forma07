@@ -1,5 +1,6 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "HQ2037-101": {"photo":"https://asset.snipes.com/images/f_auto,q_100/02757536_1/Nike-Air-Force-1-'07-LV8-marr%C3%B3n","gallery":"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-marron-105575","source":"SNIPES","gallerySource":"SNIPES"},
   "IM5752-600": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Zapatillas_Air_Force_1_Rojo_1.jpg?v=1795084678","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-lv8-sport-im5752-600","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "FB3355-200": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/nike-air-force-1-07-cacao-wow-hemp-sail-summit-white-fb3355-200.jpg?v=1715174632","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-fb3355-200","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
   "IO1914-235": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_W_IO1914-235.jpg?v=1760610188","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-io1914-235","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
