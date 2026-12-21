@@ -1,7 +1,7 @@
 (() => {
  "use strict";
  const allowed = new Map([
- ["nike.com","Nike"],["adidas.es","Adidas"],["adidas.com","Adidas"],["zalando.es","Zalando"],["footlocker.es","Foot Locker"],["snipes.com","SNIPES"],["jdsports.es","JD Sports"],["noirfonce.eu","NOIRFONCE"],["footshop.es","Footshop"],["11teamsports.es","11teamsports"],["gorillaoutlet.es","Gorilla Outlet"],["aw-lab.com","AW LAB"],["privatesportshop.es","Private Sport Shop"],["privalia.com","Privalia"],["afew-store.com","AFEW STORE"],["sportsdirect.es","Sports Direct"],["sportsdirect.com","Sports Direct"]
+ ["nike.com","Nike"],["adidas.es","Adidas"],["adidas.com","Adidas"],["zalando.es","Zalando"],["footlocker.es","Foot Locker"],["snipes.com","SNIPES"],["jdsports.es","JD Sports"],["noirfonce.eu","NOIRFONCE"],["footshop.es","Footshop"],["11teamsports.es","11teamsports"],["gorillaoutlet.es","Gorilla Outlet"],["aw-lab.com","AW LAB"],["privatesportshop.es","Private Sport Shop"],["privalia.com","Privalia"],["afew-store.com","AFEW STORE"],["sportsdirect.es","Sports Direct"],["sportsdirect.com","Sports Direct"],["unoporciento.es","Unoporciento"]
  ]);
  const visual=new Map([["ni112o0h3-a11","Blanco / Negro"],["ni112n022-a11","Blanco / Blanco"]]);
  const hostKey=u=>u.hostname.toLowerCase().replace(/^www\./,"");
@@ -12,6 +12,7 @@
   if(h==="snipes.com"){const m=p.match(/^\/([a-z]{2}-[a-z]{2})\/p\/[^/]+-(\d{3,10})(?:\.html)?$/);return m?"snipes:"+m[1]+":"+m[2]:"";}
   if(h==="zalando.es"){const m=p.match(/^\/[^/]+-([a-z0-9]{9}-[a-z0-9]{3})\.html$/);return m?"zalando:"+m[1]:"";}
   if(h==="footlocker.es"){const m=p.match(/^\/(?:es\/)?product\/(?!model\/)(?:[^/]+\/)+(\d{8,16})\.html$/);return m?"footlocker:"+m[1]:"";}
+  if(h==="unoporciento.es"){const m=p.match(/^\/(\d{2,7})(?:-\d{2,8})?-([a-z0-9-]+)\.html$/);return m?"unoporciento:"+m[1]+":"+m[2]:"";}
   return "";
  };
  const same=(a,b)=>{
@@ -23,7 +24,7 @@
  function product(value){
   const u=new URL(String(value));if(u.protocol!=="https:"||u.username||u.password||u.port||u.href.length>1500||u.pathname==="/")throw Error("Pega un enlace HTTPS a una ficha de producto.");
   for(const k of [...u.searchParams.keys()])if(/^(?:utm_.+|gclid|gbraid|wbraid|gad_.+|fbclid|msclkid)$/i.test(k))u.searchParams.delete(k);
-  u.hash="";
+  const hash=u.hash; u.hash="";
   let path;try{path=decodeURIComponent(u.pathname)}catch{path=u.pathname}
   const host=hostKey(u),shop=[...allowed].find(([x])=>host===x||host.endsWith("."+x))?.[1]||host;
   const brand=shop==="Adidas"||/\badidas\b/i.test(path)?"Adidas":shop==="Nike"||/\bnike\b/i.test(path)?"Nike":"";
@@ -42,8 +43,9 @@
   const sizes=(offer?.[5]||[]).map(size=>({size:sizeOf(String(size)),price:offer[2],available:!/física|envío no confirmado/i.test(offer[4]||"")})).filter(x=>x.size);
   // Tarifas estándar peninsulares del comparador, solo para fichas verificadas.
   const shipping=offer&&!/env[ií]o (?:por confirmar|no confirmado)|solo (?:en )?tienda/i.test(offer[4]||"")?
-   (shop==="SNIPES"?(offer[2]>=85?0:6.99):shop==="NOIRFONCE"?(offer[2]>=80?0:3.90):null):null;
-  const urlSize=sizeOf(u.searchParams.get("size")||u.searchParams.get("talla"));
+   (shop==="SNIPES"?(offer[2]>=85?0:6.99):shop==="NOIRFONCE"?(offer[2]>=80?0:3.90):shop==="Unoporciento"?(offer[2]>=49.99?0:3.95):null):null;
+  const fragment=shop==="Unoporciento"?hash.match(/^#\/\d+-talla-(\d{2}(?:\.5|5)?)(?:_eu)?(?:\/|$)/i)?.[1]?.replace(/^(\d{2})5$/,"$1.5"):"";
+  const urlSize=sizeOf(u.searchParams.get("size")||u.searchParams.get("talla")||fragment);
   const selectedSize=urlSize||((sizes.length===1&&sizes[0].available)?sizes[0].size:"");
   const name=model?"Nike Air Force 1 ’07 · "+model.title:visualKey?"Nike Air Force 1 · "+visual.get(visualKey):path.split("/").filter(Boolean).findLast(x=>x.length>10&&/[a-z]{3}-[a-z]{3}/i.test(x))?.replace(/\.html$/i,"").replace(/[-_]+/g," ").slice(0,115)||"Ficha de tienda";
   return {name,sku,shop,brand:model?"Nike":brand,url:u.href,price:Number.isFinite(offer?.[2])?offer[2]:null,sizes,selectedSize,shipping,viaCatalog:!!offer,partial:!sku,visualMatch:!!visualKey};

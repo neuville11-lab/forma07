@@ -9,6 +9,7 @@ const models=[
 
 const shopAdditions={
   "CW2288-111": [
+    ["Unoporciento","1%",89.95,"https://unoporciento.es/980-942-zapatillas-nike-air-force-1-07-triple-blanco.html","Envío gratis a Península",["42","42.5","45"]],
     ["Ekinsport","EK",94.99,"https://www.ekinsport.com/es/air-force-1-07-white-white-ni-cw2288-111","Oferta de Navidad · no acumulable",["40","44","44.5","45","45.5","46","47","47.5","48.5","49.5","52.5"]],
     ["AFEW STORE","AF",94.99,"https://en.afew-store.com/products/nike-air-force-1-07-white-white","Envío estándar a España: 8,99 €",["42.5","44","44.5","45"]],
     ["Gorilla Outlet","GO",91,"https://www.gorillaoutlet.es/product/zapatillas-nike-air-force-1-07-cw2288-111-originales-caja-original-p-0194500874923","Último par al consultar · EU 42",["42"],null,"2026-12-17T20:00:00+01:00"],
@@ -64,6 +65,7 @@ const shopAdditions={
     ]
   ],
   "CT2302-100": [
+    ["Unoporciento","1%",96.3,"https://unoporciento.es/977-928-zapatillas-nike-air-force-1-07-blanco-negro.html","Envío gratis a Península",["44","44.5"]],
     ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["39","40.5","44","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
     ["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ct2302-100","Tallas vistas: 38,5 / 39 / 40 / 40,5 / 45,5 / 46 / 47,5",["38.5","39","40","40.5","45.5","46","47.5"]],
     [
@@ -84,6 +86,7 @@ const shopAdditions={
   ]
 };
 const archiveModels=[
+  {"sku":"DD8959-103","title":"Blanco / Negro · Mujer","group":"Mujer","colors":["#f5f4ee","#202021"],"shops":[["Unoporciento","1%",99.14,"https://unoporciento.es/8506-22696-nike-zapatillas-air-force-1-07-de-piel-blancas-y-negras-para-mujer.html","Envío gratis a Península",["36","37.5","38","38.5","39","40"]]]},
   {
     "sku": "CT2302-002",
     "title": "Negro / Blanco",
@@ -93,6 +96,7 @@ const archiveModels=[
       "#ebe9e2"
     ],
     "shops": [
+      ["Unoporciento","1%",94.39,"https://unoporciento.es/978-933-zapatillas-nike-air-force-1-07-negro-blanco.html","Envío gratis a Península",["44.5"]],
       ["Otrium","OT",67.99,"https://www.otrium.es/product/nike-air-force-1-07-mens-shoes-black-white","Tallas verificadas · envío separado",["38.5","47","47.5","48.5","50.5","51.5","52.5"]],
       [
         "Nike",
@@ -776,7 +780,7 @@ function originalSource(value){
   const ekinPhoto=u.hostname==='www.ekinsport.com'&&/^\/media\/catalog\/product\/N\/I\/NI_[A-Z0-9]{6}-\d{3}_[A-F0-9]+_\d+\.jpg$/i.test(u.pathname);
   const ekinFlax=["https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_0.webp","https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_1.webp","https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_2.webp"].includes(u.href);
   const noirfonceCatalogPhoto=["https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-lx-coconut-milk-light-bone-lemon-wash-do9456-100.jpg?v=1783370301","https://noirfonce.eu/cdn/shop/files/nike-air-force-1-07-lx-w-star-blue-sail-gum-light-brown-dz2708-400.jpg?v=1712865249","https://noirfonce.eu/cdn/shop/files/nike-air-force-1-07-lx-w-oil-green-pale-ivory-terra-blush-sesame-fz3782-386.jpg?v=1703847620","https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-lx-mica-green-coconut-milk-photon-dust-dv7186-300.jpg?v=1682024009","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LX_IM8062-368.jpg?v=1763376482","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_Lx_Vibram_IH1943-002.jpg?v=1784629370","https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-lv8-sail-malachitte-white-metallic-gold-dq7658-101.jpg?v=1720793819","https://noirfonce.eu/cdn/shop/files/b_1_fcb9a10f-5418-4df2-9fe6-c9e1e174b204.jpg?v=1780916656","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_Lv8_IR0951-002.jpg?v=1779102049","https://noirfonce.eu/cdn/shop/files/b_1_825833df-61d7-4c8f-9ef2-bc2e4f664ebb.jpg?v=1780916443","https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-fresh-black-black-black-dm0211-001.jpg?v=1666878502","https://noirfonce.eu/cdn/shop/files/e_fed6bb7f-b5ce-45b1-89fe-0a4091444d20.jpg?v=1783160405","https://noirfonce.eu/cdn/shop/files/e_1_a65b5655-6199-4568-8493-a375043a9bfd.jpg?v=1793177003","https://noirfonce.eu/cdn/shop/files/Nike_Zapatilla_Air_Force_1_Icon_Verde_1.jpg?v=1786626676","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LV8_Black_Summit_White_-_Gum_Light_Brown_FQ8714-004.jpg?v=1726485746","https://noirfonce.eu/cdn/shop/files/b_1_aa621e7f-4fd2-42b8-833a-d597ae7133b3.jpg?v=1783159901","https://noirfonce.eu/cdn/shop/files/IQ0136-100_1.jpg?v=1789826154","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_IR1981-100.jpg?v=1778497972","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LV8_IQ5228-100.jpg?v=1772019926"].includes(u.href);
-  return photoHosts.has(u.hostname)||retailerCdn||ekinPhoto||ekinFlax||noirfonceCatalogPhoto?u.href:'';
+  return u.href==="https://unoporciento.es/37911-product_main_2x/nike-zapatillas-air-force-1-07-de-piel-blancas-y-negras-para-mujer.jpg"||photoHosts.has(u.hostname)||retailerCdn||ekinPhoto||ekinFlax||noirfonceCatalogPhoto?u.href:'';
  }catch{return '';}
 }
 // Preserve the original shoe photograph; frame the photographed subject, not its surrounding whitespace.
@@ -961,7 +965,7 @@ function renderVisualMatch(m,wanted){
  const extra=q('#visual-savings');if(extra){extra.replaceChildren();if(url){const card=globalThis.FORMA07_SAVINGS?.offer('Zalando',null,null);if(card)extra.append(card);}}
 }
 function estimateDelivery(name,price){
- const known={ Zalando:[0,''], '11teamsports':[0,''], Ekinsport:[0,''], 'AW LAB':[0,''], 'SNIPES':[price>=85?0:6.99,''], 'AFEW STORE':[8.99,''], Otrium:[8.95,''], 'NOIRFONCE':[price>=80?0:3.90,''],
+ const known={ Unoporciento:[price>=49.99?0:3.95,''], Zalando:[0,''], '11teamsports':[0,''], Ekinsport:[0,''], 'AW LAB':[0,''], 'SNIPES':[price>=85?0:6.99,''], 'AFEW STORE':[8.99,''], Otrium:[8.95,''], 'NOIRFONCE':[price>=80?0:3.90,''],
   'Foot Locker':[5.49,' sin FLX'], Footshop:[5.49,' mínimo'], Privalia:[3.95,' mínimo'] };
  const info=name==='Nike'?[price>=99?0:5,price>=99?'':' sin cuenta']:known[name];
  if(!info)return ['Total con envío',name==='Gorilla Outlet'?'Por confirmar en cesta':'Por confirmar'];
