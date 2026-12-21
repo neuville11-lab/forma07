@@ -254,7 +254,7 @@ const archiveModels=[
     "colors": [
       "#212123"
     ],
-    "shops": [
+    "shops": [["AFEW STORE","AF",77.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-black-black-black-black","Envío estándar a España: 8,99 €",["37.5","38","38.5"]],
       [
         "Nike",
         "NI",
@@ -290,7 +290,7 @@ const archiveModels=[
       "#888a8c",
       "#b8b8c5"
     ],
-    "shops": [
+    "shops": [["AFEW STORE","AF",83.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-black-metallic-silver-wolf-grey","Envío estándar a España: 8,99 €",["37.5","38","38.5","39","40","40.5"]],
       [
         "Nike",
         "NI",
@@ -672,7 +672,7 @@ const catalog=[
  {"sku":"IM5750-101","title":"Edge · Stars","group":"Unisex","colors":["#edece5"],"shops":[["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-edge-im5750-101","Envío estándar gratis en Península",["37.5"]]]},
  {"sku":"IH4461-100","title":"Sail · Crema","group":"Unisex","colors":["#e8e2d4"],"shops":[["NOIRFONCE","NF",62.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ih4461-100","Envío GLS a Península: 3,90 €",["38.5"]]]},
  {"sku":"II7398-100","title":"Sail Pony Hair · Crema","group":"Mujer","colors":["#e5dfce"],"shops":[["NOIRFONCE","NF",69.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-ii7398-100","Envío GLS a Península: 3,90 €",["36.5","37.5"]]]},
- {"sku":"HV4406-200","title":"Mink Brown · Marrón","group":"Mujer","colors":["#725748"],"shops":[["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-hv4406-200","Envío GLS a Península: 3,90 €",["36.5"]]]},
+ {"sku":"HV4406-200","title":"Mink Brown · Marrón","group":"Mujer","colors":["#725748"],"shops":[["AFEW STORE","AF",96.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-mink-brown-mink-brown-black","Envío estándar a España: 8,99 €",["37.5","38","38.5","39","40"]],["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-hv4406-200","Envío GLS a Península: 3,90 €",["36.5"]]]},
  {"sku":"DO9456-100","title":"LX · Coconut Milk","group":"Mujer","colors":["#e6dfc9"],"shops":[["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lx-do9456-100","Envío GLS a Península: 3,90 €",["36","36.5"]]]},
  {"sku":"DZ2708-400","title":"LX · Star Blue","group":"Mujer","colors":["#5782aa"],"shops":[["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lx-dz2708-400","Envío estándar gratis en Península",["39"]]]},
  {"sku":"FZ3782-386","title":"LX · Oil Green","group":"Mujer","colors":["#75816c"],"shops":[["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lx-w-fz3782-386","Envío estándar gratis en Península",["35.5"]]]},
@@ -712,7 +712,7 @@ const catalog=[
  {"sku":"IQ0136-100","title":"Sail / Light Bone · Ante","group":"Mujer","colors":["#e8ddcb","#c5b7a4"],"shops":[["NOIRFONCE","NF",104.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-100","Envío estándar gratis en Península",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44"]]]},
  {"sku":"IR1981-100","title":"White Croc · Blanco","group":"Hombre","colors":["#f2eee7"],"shops":[["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-white-croc-ir1981-100","Envío estándar gratis en Península",["40"]]]},
  {"sku":"IQ5228-100","title":"LV8 · Blanco / Plata metalizado","group":"Hombre","colors":["#f3f0e9","#b8b8ba"],"shops":[["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-iq5228-100","Envío estándar gratis en Península",["46"]]]},
- {"sku":"CJ9179-200","title":"WB · Flax / Marrón trigo","group":"Hombre","colors":["#b79057","#a57a49"],"shops":[["Ekinsport","EK",107.99,"https://www.ekinsport.com/es/air-force-1-07-wb-flax-wheat-gum-light-brown-black-ni-cj9179-200","Envío estándar gratis",["39","40","41","42","42.5","43","44","45","45.5","46","47.5","48.5","49.5","50.5"]]]},
+ {"sku":"CJ9179-200","title":"WB · Flax / Marrón trigo","group":"Hombre","colors":["#b79057","#a57a49"],"shops":[["AFEW STORE","AF",113.99,"https://en.afew-store.com/products/nike-air-force-1-07-wb-flax-wheat-gumlight-brown-black","Envío estándar a España: 8,99 €",["41","42","42.5","43","44","44.5","45.5","46","47","47.5","48.5"]],["Ekinsport","EK",107.99,"https://www.ekinsport.com/es/air-force-1-07-wb-flax-wheat-gum-light-brown-black-ni-cj9179-200","Envío estándar gratis",["39","40","41","42","42.5","43","44","45","45.5","46","47.5","48.5","49.5","50.5"]]]},
  {"sku":"IO9803-200","title":"Realtree · Rattan / Seal Brown","group":"Hombre","colors":["#bda382","#594936"],"shops":[["NOIRFONCE","NF",119.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-io9803-200","Envío estándar gratis en Península",["41","42","42.5","43"]]]},
  {"sku":"IW2353-001","title":"LE · Family Reunion Air Soul","group":"Hombre","colors":["#2c2525","#883e3c"],"shops":[["NOIRFONCE","NF",115.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-le-iw2353-001","Envío estándar gratis en Península",["40","41","42","42.5","43","44","44.5","45","45.5","46","47.5"]],["AFEW STORE","AF",117.99,"https://en.afew-store.com/products/nike-air-force-1-07-le-black-black-black-cinnamon","Envío estándar a España: 8,99 €",["43","44","44.5","45","45.5","46","48.5"]]]},
  {"sku":"HQ2037-100","title":"LV8 · Blanco / Azul Royal","group":"Hombre","colors":["#f3f2ec","#234282"],"shops":[["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-lv8-white-deep-royal-blue-ni-hq2037-100","Envío estándar gratis en Península · No acumulable con códigos",["45","46","49.5"]]]},
