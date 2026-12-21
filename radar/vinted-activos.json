@@ -1,5 +1,48 @@
 {
   "version": 1,
   "market": "es",
-  "products": {}
+  "products": {
+    "II9807-700": {
+      "checkedAt": "2026-12-21T15:42:04.858Z",
+      "sizes": {}
+    },
+    "CW2288-001": {
+      "checkedAt": "2026-12-21T15:42:04.858Z",
+      "sizes": {
+        "44.5": {
+          "count": 1,
+          "min": 100,
+          "median": 100,
+          "examples": [
+            {
+              "price": 100,
+              "favourites": 3,
+              "url": "https://www.vinted.es/items/11127177477-nike-air-force-1-black-nero-noir-cw2288-001"
+            }
+          ]
+        }
+      }
+    },
+    "CW2288-111": {
+      "checkedAt": "2026-12-21T15:42:04.858Z",
+      "sizes": {
+        "40.5": {
+          "count": 1,
+          "min": 83.99,
+          "median": 83.99,
+          "examples": [
+            {
+              "price": 83.99,
+              "favourites": 12,
+              "url": "https://www.vinted.es/items/11245214062-nike-air-force-1-07-blancas-talla-405-cw2288-111"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "quota": {
+    "month": "2026-12",
+    "attempts": 3
+  }
 }
