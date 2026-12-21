@@ -564,6 +564,7 @@ const privaliaOfferBySku={"CT2302-002":["Privalia","PR",49.99,"https://es.prival
 const shopSizes={"8041580":["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5"],"8041591":["38.5","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46"],"8046580":["40","40.5","41","42.5","43","44","44.5","45","45.5","46","47"]};
 const productSizes=s=>s[5]||Object.entries(shopSizes).find(([key])=>s[3].includes('color='+key))?.[1];
 function postalFor(name,price){
+ if(name==='size?')return price===90?'Por confirmar en cesta':price>90?'0 € estándar a Península':'4 € estándar a Península';
  if(name==='Unoporciento')return price>=49.99?'0 € estándar a Península':'3,95 € estándar a Península';
  if(name==='Gorilla Outlet')return 'Por confirmar en cesta';
  if(name==='Zalando')return '0 € estándar consultado';
@@ -655,7 +656,17 @@ const snipesEditions=[
   {"sku":"CT1990-100","title":"LX · Blanco / Hyper Royal","group":"Mujer","colors":["#f6f5f0","#244aaa"],"shops":[]},
 ];
 const noirfonceVerifiedOffers={"IX7363-104":["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-ix7363-104","Envío estándar gratis en Península",["38.5"]],"IO4842-500":["NOIRFONCE","NF",85.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prem-w-io4842-500","Envío estándar gratis en Península",["36.5","37.5","38","39","40"]],"IQ0136-600":["NOIRFONCE","NF",95.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-600","Envío estándar gratis en Península",["36","36.5","38","38.5","40","41"]],"IO4842-100":["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prem-w-io4842-100","Envío estándar gratis en Península",["36","36.5","37.5","38","38.5","40","40.5"]],"IQ0136-200":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-200","Envío estándar gratis en Península",["36","36.5","37.5","38","38.5","39","40","40.5"]],"IR0951-001":["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ir0951-001","Envío GLS a Península: 3,90 €",["38.5"]],"II9807-100":["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ii9807-100","Envío GLS a Península: 3,90 €",["38.5"]],"CJ9179-200":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-wb-wheat-cj9179-200","Envío estándar gratis en Península",["36","37.5","40.5"]],"FJ4146-117":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-fj4146-117","Envío estándar gratis en Península",["40.5","41","45"]],"FJ4146-006":["NOIRFONCE","NF",107.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-fj4146-006","Envío estándar gratis en Península",["37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47.5"]]};
+const sizeOfficialOffers={
+  "CW2288-111":["size?","SZ",90,"https://www.sizeofficial.es/products/1267679","Envío por confirmar en pedidos de exactamente 90 €",["41","42","42.5","43","44","44.5","45","45.5","46","47","47.5"]],
+  "DD8959-100":["size?","SZ",85,"https://www.sizeofficial.es/products/1267779","Envío estándar a Península: 4 €",["36","36.5","37.5","38","38.5"]],
+  "CJ9179-200":["size?","SZ",95,"https://www.sizeofficial.es/products/15957172","Envío gratis a Península",["39","40.5","41","42","42.5","43","45"]],
+  "FJ4146-006":["size?","SZ",120,"https://www.sizeofficial.es/products/19788841","Envío gratis a Península",["39","40.5","41","42.5","43","44","44.5","45","45.5","46","47.5"]],
+  "CJ9179-002":["size?","SZ",120,"https://www.sizeofficial.es/products/19723905","Envío gratis a Península",["39"]],
+  "IW2353-001":["size?","SZ",130,"https://www.sizeofficial.es/products/19765937","Envío gratis a Península",["41","44"]],
+  "FJ4146-100":["size?","SZ",120,"https://www.sizeofficial.es/products/19609958","Envío gratis a Península",["41","42","42.5"]]
+};
 const catalog=[
+ {"sku":"FJ4146-100","title":"Blanco / Light Smoke Grey","group":"Hombre","colors":["#f8f6f1","#bfc1c4"],"shops":[]},
  {"sku":"FQ8714-001","title":"LV8 · Phantom / Malachite","group":"Hombre","colors":["#d9d8cd","#1f5436","#b68d50"],"shops":[["NOIRFONCE","NF",62.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-fq8714-001","Envío GLS a Península: 3,90 €",["38.5"]]]},
  {"sku":"II9807-200","title":"LV8 · Marrón","group":"Hombre","colors":["#85634a","#b48d61"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919373","Precio socio · Envío por confirmar",["38.5","40"]]]},
  {"sku":"IU5604-201","title":"LV8 · Beige · Ante y malla","group":"Hombre","colors":["#b5a28a","#d7cdbf"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-109132","Envío estándar gratis desde 85 €",["41","42","42.5","43","44","45","46"]]]},
@@ -743,7 +754,7 @@ const catalog=[
  ...privateSportEditions,
  ...privaliaEditions,
  {sku:'IV5732-100',title:'Blanco / Game Royal',group:'Hombre',colors:['#f6f5f0','#244aaa'],shops:[]}
-].map(m=>{const extra=[footLockerDec15[m.sku],noirfonceVerifiedOffers[m.sku]].filter(Boolean);return extra.length?({...m,shops:[...m.shops,...extra]}):m;});
+].map(m=>{const extra=[footLockerDec15[m.sku],noirfonceVerifiedOffers[m.sku],sizeOfficialOffers[m.sku]].filter(Boolean);return extra.length?({...m,shops:[...m.shops,...extra]}):m;});
 if(document.currentScript?.hasAttribute('data-radar-catalog')){
  globalThis.FORMA07_RADAR_CATALOG=catalog.map(m=>({sku:m.sku,title:m.title,offers:currentShops(m).map(o=>[...o.slice(0,5),productSizes(o)||[]])}));
 }else{
@@ -781,7 +792,7 @@ function originalSource(value){
   const ekinPhoto=u.hostname==='www.ekinsport.com'&&/^\/media\/catalog\/product\/N\/I\/NI_[A-Z0-9]{6}-\d{3}_[A-F0-9]+_\d+\.jpg$/i.test(u.pathname);
   const ekinFlax=["https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_0.webp","https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_1.webp","https://www.ekinsport.com/media/opti_image/webp/catalog/product/cache/2a6b0744b87cbe1990f7a65c1fd3659e/n/i/ni_cj9179-200_2.webp"].includes(u.href);
   const noirfonceCatalogPhoto=["https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-lx-coconut-milk-light-bone-lemon-wash-do9456-100.jpg?v=1783370301","https://noirfonce.eu/cdn/shop/files/nike-air-force-1-07-lx-w-star-blue-sail-gum-light-brown-dz2708-400.jpg?v=1712865249","https://noirfonce.eu/cdn/shop/files/nike-air-force-1-07-lx-w-oil-green-pale-ivory-terra-blush-sesame-fz3782-386.jpg?v=1703847620","https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-lx-mica-green-coconut-milk-photon-dust-dv7186-300.jpg?v=1682024009","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LX_IM8062-368.jpg?v=1763376482","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_Lx_Vibram_IH1943-002.jpg?v=1784629370","https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-lv8-sail-malachitte-white-metallic-gold-dq7658-101.jpg?v=1720793819","https://noirfonce.eu/cdn/shop/files/b_1_fcb9a10f-5418-4df2-9fe6-c9e1e174b204.jpg?v=1780916656","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_Lv8_IR0951-002.jpg?v=1779102049","https://noirfonce.eu/cdn/shop/files/b_1_825833df-61d7-4c8f-9ef2-bc2e4f664ebb.jpg?v=1780916443","https://noirfonce.eu/cdn/shop/products/nike-air-force-1-07-fresh-black-black-black-dm0211-001.jpg?v=1666878502","https://noirfonce.eu/cdn/shop/files/e_fed6bb7f-b5ce-45b1-89fe-0a4091444d20.jpg?v=1783160405","https://noirfonce.eu/cdn/shop/files/e_1_a65b5655-6199-4568-8493-a375043a9bfd.jpg?v=1793177003","https://noirfonce.eu/cdn/shop/files/Nike_Zapatilla_Air_Force_1_Icon_Verde_1.jpg?v=1786626676","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LV8_Black_Summit_White_-_Gum_Light_Brown_FQ8714-004.jpg?v=1726485746","https://noirfonce.eu/cdn/shop/files/b_1_aa621e7f-4fd2-42b8-833a-d597ae7133b3.jpg?v=1783159901","https://noirfonce.eu/cdn/shop/files/IQ0136-100_1.jpg?v=1789826154","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_IR1981-100.jpg?v=1778497972","https://noirfonce.eu/cdn/shop/files/Nike_Air_Force_1_07_LV8_IQ5228-100.jpg?v=1772019926"].includes(u.href);
-  return u.href==="https://unoporciento.es/37911-product_main_2x/nike-zapatillas-air-force-1-07-de-piel-blancas-y-negras-para-mujer.jpg"||photoHosts.has(u.hostname)||retailerCdn||ekinPhoto||ekinFlax||noirfonceCatalogPhoto?u.href:'';
+  return u.href==="https://cdn.shopify.com/s/files/1/0921/0911/1619/files/sz_689803_a.jpg?v=1792572717"||u.href==="https://unoporciento.es/37911-product_main_2x/nike-zapatillas-air-force-1-07-de-piel-blancas-y-negras-para-mujer.jpg"||photoHosts.has(u.hostname)||retailerCdn||ekinPhoto||ekinFlax||noirfonceCatalogPhoto?u.href:'';
  }catch{return '';}
 }
 // Preserve the original shoe photograph; frame the photographed subject, not its surrounding whitespace.
@@ -966,7 +977,8 @@ function renderVisualMatch(m,wanted){
  const extra=q('#visual-savings');if(extra){extra.replaceChildren();if(url){const card=globalThis.FORMA07_SAVINGS?.offer('Zalando',null,null);if(card)extra.append(card);}}
 }
 function estimateDelivery(name,price){
- const known={ Unoporciento:[price>=49.99?0:3.95,''], Zalando:[0,''], '11teamsports':[0,''], Ekinsport:[0,''], 'AW LAB':[0,''], 'SNIPES':[price>=85?0:6.99,''], 'AFEW STORE':[8.99,''], Otrium:[8.95,''], 'NOIRFONCE':[price>=80?0:3.90,''],
+ if(name==='size?'&&price===90)return ['Total con envío','Por confirmar en cesta'];
+ const known={ 'size?':[price>90?0:4,''], Unoporciento:[price>=49.99?0:3.95,''], Zalando:[0,''], '11teamsports':[0,''], Ekinsport:[0,''], 'AW LAB':[0,''], 'SNIPES':[price>=85?0:6.99,''], 'AFEW STORE':[8.99,''], Otrium:[8.95,''], 'NOIRFONCE':[price>=80?0:3.90,''],
   'Foot Locker':[5.49,' sin FLX'], Footshop:[5.49,' mínimo'], Privalia:[3.95,' mínimo'] };
  const info=name==='Nike'?[price>=99?0:5,price>=99?'':' sin cuenta']:known[name];
  if(!info)return ['Total con envío',name==='Gorilla Outlet'?'Por confirmar en cesta':'Por confirmar'];

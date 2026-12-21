@@ -1,7 +1,7 @@
 (() => {
  "use strict";
  const allowed = new Map([
- ["nike.com","Nike"],["adidas.es","Adidas"],["adidas.com","Adidas"],["zalando.es","Zalando"],["footlocker.es","Foot Locker"],["snipes.com","SNIPES"],["jdsports.es","JD Sports"],["noirfonce.eu","NOIRFONCE"],["footshop.es","Footshop"],["11teamsports.es","11teamsports"],["gorillaoutlet.es","Gorilla Outlet"],["aw-lab.com","AW LAB"],["privatesportshop.es","Private Sport Shop"],["privalia.com","Privalia"],["afew-store.com","AFEW STORE"],["sportsdirect.es","Sports Direct"],["sportsdirect.com","Sports Direct"],["unoporciento.es","Unoporciento"]
+ ["nike.com","Nike"],["adidas.es","Adidas"],["adidas.com","Adidas"],["zalando.es","Zalando"],["footlocker.es","Foot Locker"],["snipes.com","SNIPES"],["jdsports.es","JD Sports"],["noirfonce.eu","NOIRFONCE"],["footshop.es","Footshop"],["11teamsports.es","11teamsports"],["gorillaoutlet.es","Gorilla Outlet"],["aw-lab.com","AW LAB"],["privatesportshop.es","Private Sport Shop"],["privalia.com","Privalia"],["afew-store.com","AFEW STORE"],["sportsdirect.es","Sports Direct"],["sportsdirect.com","Sports Direct"],["unoporciento.es","Unoporciento"],["sizeofficial.es","size?"]
  ]);
  const visual=new Map([["ni112o0h3-a11","Blanco / Negro"],["ni112n022-a11","Blanco / Blanco"]]);
  const hostKey=u=>u.hostname.toLowerCase().replace(/^www\./,"");
@@ -12,6 +12,7 @@
   if(h==="snipes.com"){const m=p.match(/^\/([a-z]{2}-[a-z]{2})\/p\/[^/]+-(\d{3,10})(?:\.html)?$/);return m?"snipes:"+m[1]+":"+m[2]:"";}
   if(h==="zalando.es"){const m=p.match(/^\/[^/]+-([a-z0-9]{9}-[a-z0-9]{3})\.html$/);return m?"zalando:"+m[1]:"";}
   if(h==="footlocker.es"){const m=p.match(/^\/(?:es\/)?product\/(?!model\/)(?:[^/]+\/)+(\d{8,16})\.html$/);return m?"footlocker:"+m[1]:"";}
+  if(h==="sizeofficial.es"){const m=p.match(/^\/(?:collections\/[a-z0-9-]+\/)?products\/(\d{6,10})$/);return m?"sizeofficial:"+m[1]:"";}
   if(h==="unoporciento.es"){const m=p.match(/^\/(\d{2,7})(?:-\d{2,8})?-([a-z0-9-]+)\.html$/);return m?"unoporciento:"+m[1]+":"+m[2]:"";}
   return "";
  };
@@ -43,7 +44,7 @@
   const sizes=(offer?.[5]||[]).map(size=>({size:sizeOf(String(size)),price:offer[2],available:!/física|envío no confirmado/i.test(offer[4]||"")})).filter(x=>x.size);
   // Tarifas estándar peninsulares del comparador, solo para fichas verificadas.
   const shipping=offer&&!/env[ií]o (?:por confirmar|no confirmado)|solo (?:en )?tienda/i.test(offer[4]||"")?
-   (shop==="SNIPES"?(offer[2]>=85?0:6.99):shop==="NOIRFONCE"?(offer[2]>=80?0:3.90):shop==="Unoporciento"?(offer[2]>=49.99?0:3.95):null):null;
+   (shop==="SNIPES"?(offer[2]>=85?0:6.99):shop==="NOIRFONCE"?(offer[2]>=80?0:3.90):shop==="Unoporciento"?(offer[2]>=49.99?0:3.95):shop==="size?"?(offer[2]===90?null:offer[2]>90?0:4):null):null;
   const fragment=shop==="Unoporciento"?hash.match(/^#\/\d+-talla-(\d{2}(?:\.5|5)?)(?:_eu)?(?:\/|$)/i)?.[1]?.replace(/^(\d{2})5$/,"$1.5"):"";
   const urlSize=sizeOf(u.searchParams.get("size")||u.searchParams.get("talla")||fragment);
   const selectedSize=urlSize||((sizes.length===1&&sizes[0].available)?sizes[0].size:"");
