@@ -10,7 +10,7 @@ const models=[
 const shopAdditions={
   "CW2288-111": [
     ["Ekinsport","EK",94.99,"https://www.ekinsport.com/es/air-force-1-07-white-white-ni-cw2288-111","Oferta de Navidad · no acumulable",["40","44","44.5","45","45.5","46","47","47.5","48.5","49.5","52.5"]],
-    ["AFEW STORE","AF",94.99,"https://en.afew-store.com/products/nike-air-force-1-07-white-white","Tallas consultadas · Envío a España",["42.5","44","44.5","45","45.5"]],
+    ["AFEW STORE","AF",94.99,"https://en.afew-store.com/products/nike-air-force-1-07-white-white","Envío estándar a España: 8,99 €",["42.5","44","44.5","45","45.5"]],
     ["Gorilla Outlet","GO",91,"https://www.gorillaoutlet.es/product/zapatillas-nike-air-force-1-07-cw2288-111-originales-caja-original-p-0194500874923","Último par al consultar · EU 42",["42"],null,"2026-12-17T20:00:00+01:00"],
     ["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-111","Tallas vistas: 38,5 / 45,5 / 46",["38.5","45.5","46"]],
     [
@@ -243,6 +243,7 @@ const archiveModels=[
       "#f2eee7"
     ],
     "shops": [
+    ["AFEW STORE","AF",89.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-white-white-white-white","Envío estándar a España: 8,99 €",["37.5","38.5"]],
     ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["36","36.5","40.5","44.5"]],
       [
         "Nike",
