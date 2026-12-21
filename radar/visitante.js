@@ -111,6 +111,75 @@ function loadActive(){
  }
  return activeSnapshot;
 }
+function currentActive(data,sku){
+ const entry=data&&Object.hasOwn(data,sku)?data[sku]:null;
+ const date=Date.parse(entry?.checkedAt),age=Date.now()-date;
+ return age>=0&&age<8*86400000&&entry?.sizes&&typeof entry.sizes==="object"?entry:null;
+}
+function exactAsk(row){return Number.isInteger(row?.count)&&row.count>0&&Number.isFinite(row.min)&&row.min>0&&Number.isFinite(row.median)&&row.median>0;}
+function possibleAsks(row){return Array.isArray(row?.possible)?row.possible.filter(r=>Number.isFinite(r?.price)&&r.price>0):[];}
+const euLabel=size=>"EU "+size.replace(".",",");
+function mountCoverage(items,photo,open){
+ const status=q("#coverage-status"), verified=q("#coverage-verified"), similar=q("#coverage-similar"), report=q("#coverage-report");
+ if(!status||!verified||!similar||!report)return;
+ void loadActive().then(data=>{
+  if(!data){status.textContent="No se han podido cargar los anuncios de Vinted. El selector sigue disponible.";return;}
+  const exact=[],approx=[],missing=[],waiting=[],detected=[];
+  for(const model of items){
+   const entry=currentActive(data,model.sku);
+   if(!entry){waiting.push(model);continue;}
+   const quotes=offersFor(model);
+   let found=0;
+   for(const [size,row] of Object.entries(entry.sizes)){
+    if(!/^\d{2}(?:\.\d{1,2})?$/.test(size))continue;
+    const common={model,size,row,options:quotes.get(size)??[]};
+    if(exactAsk(row)){exact.push({...common,min:row.min});found++;}
+    const prices=possibleAsks(row);
+    if(!exactAsk(row)&&prices.length){approx.push({...common,min:Math.min(...prices.map(r=>r.price)),n:prices.length});found++;}
+   }
+   if(found)detected.push(model);else missing.push(model);
+  }
+  const available=r=>Number(r.options.length>0);
+  const order=(a,b)=>available(b)-available(a)||a.model.title.localeCompare(b.model.title,"es")||Number(a.size)-Number(b.size);
+  exact.sort(order);approx.sort(order);
+  const queried=detected.length+missing.length;
+  const n=(amount,one,many)=>amount+" "+(amount===1?one:many);
+  status.textContent=n(exact.length,"talla con anuncios comprobados","tallas con anuncios comprobados")+" · "+queried+" de "+items.length+" modelos consultados recientemente. Son precios anunciados, no ventas.";
+  if(!exact.length)verified.append(node("p","Aún no hay coincidencias exactas. Si hay parecidos, aparecen más abajo."));
+  const card=(r,possible=false)=>{
+   const article=node("article",null,"coverage-card"),head=node("div",null,"coverage-head");
+   head.append(node("strong",r.model.title),node("small",r.model.sku+" · "+euLabel(r.size)));
+   article.append(photo(r.model),head);
+   const amounts=node("div");
+   amounts.append(node("strong",eur.format(r.min),"coverage-price"),node("p",possible?n(r.n,"posible anuncio","posibles anuncios")+" · No confirmado":n(r.row.count,"anuncio comprobado","anuncios comprobados")+(r.row.count>1?" · Mediana "+eur.format(r.row.median):"")));
+   const costs=r.options.filter(o=>Number.isFinite(o.cost)).sort((a,b)=>a.cost-b.cost);
+   amounts.append(node("p",costs.length?"Tienda: "+eur.format(costs[0].cost/100)+" con envío":r.options.length?"Tienda: "+eur.format(Math.min(...r.options.map(x=>x.buy))/100)+" + envío por confirmar":"Sin oferta de tienda confirmada para esta talla","coverage-foot"));
+   article.append(amounts);
+   const action=node("button",r.options.length?"Comparar talla "+euLabel(r.size).slice(3)+" ↗":"Ver anuncios de la talla "+euLabel(r.size).slice(3)+" ↗");action.type="button";
+   action.setAttribute("aria-label",action.textContent+" · "+r.model.title);
+   action.addEventListener("click",()=>open(r.model,r.size));article.append(action);
+   return article;
+  };
+  for(const r of exact)verified.append(card(r));
+  if(approx.length){
+   q("#coverage-similar-title").textContent="Parecidos sin confirmar · "+n(approx.length,"talla","tallas");
+   const grid=node("div",null,"coverage-grid");for(const r of approx)grid.append(card(r,true));
+   q("#coverage-possible").append(grid);similar.hidden=false;
+  }
+  const modelList=(title,list,collapsed=false)=>{
+   const part=node(collapsed?"details":"section",null,"coverage-group");
+   part.append(node(collapsed?"summary":"h4",title+" · "+list.length));
+   if(list.length){
+    const ul=node("ul",null,"coverage-models");
+    for(const m of [...list].sort((a,b)=>a.title.localeCompare(b.title,"es")))ul.append(node("li",m.title+" · "+m.sku));
+    part.append(ul);
+   }
+   return part;
+  };
+  q("#coverage-report-body").append(modelList("Con algún anuncio o parecido",detected),modelList("Revisados, sin anuncios que encajen",missing),modelList("Pendientes de consulta reciente",waiting,true));
+  report.hidden=false;
+ });
+}
 function renderAsks(panel,model,size,data){
  const entry=data&&Object.hasOwn(data,model.sku)?data[model.sku]:null;
  const date=Date.parse(entry?.checkedAt),age=Date.now()-date;
@@ -180,11 +249,11 @@ function mountPicker(){
  async function compare(m,size,quotes){
   const request=++revision;
   for(const b of sizes.children)b.setAttribute("aria-pressed",String(b.dataset.size===size));
-  const options=quotes.get(size);
+  const options=quotes.get(size)??[];
   const known=options.filter(r=>r.cost!==null).sort((a,b)=>a.cost-b.cost);
   const quote=known[0]??[...options].sort((a,b)=>a.buy-b.buy)[0];
   const price=n=>eur.format(n/100);
-  const quoteText=quote.cost===null?"Precio en "+quote.shop+": "+price(quote.buy)+". Envío sin confirmar.":"Mejor total con envío conocido: "+price(quote.cost)+" en "+quote.shop+" ("+price(quote.buy)+" + "+price(quote.ship)+" de envío a Península).";
+  const quoteText=!quote?"No hay una oferta de tienda confirmada para esta talla. Puedes consultar los anuncios de Vinted.":quote.cost===null?"Precio en "+quote.shop+": "+price(quote.buy)+". Envío sin confirmar.":"Mejor total con envío conocido: "+price(quote.cost)+" en "+quote.shop+" ("+price(quote.buy)+" + "+price(quote.ship)+" de envío a Península).";
   const asks=node("section",null,"ask-market"), sold=node("section");
   asks.append(node("h4","Precios anunciados en Vinted"),node("p","Cargando anuncios de esta talla…"));
   sold.append(node("p","Cargando ventas verificadas…"));
@@ -196,7 +265,7 @@ function mountPicker(){
   sold.replaceChildren(node("h4","Ventas verificadas"));
   if(!sale||sale.count<5){sold.append(node("strong","Sin datos suficientes para estimar la rentabilidad"),node("p",current?(sale?.count??0)+" de 5 ventas verificadas necesarias de este modelo y talla, nuevas con etiquetas, en 90 días.":"Aún no hay una consulta reciente de ventas verificadas para esta referencia."));}
   else{
-   const avg=toCents(sale.mean),net=quote.cost===null?null:avg-quote.cost;
+   const avg=toCents(sale.mean),net=quote?.cost==null?null:avg-quote.cost;
    sold.append(node("strong",net===null?"Falta confirmar el envío":net>0?"Deja margen según la muestra":"No deja margen según la muestra"));
    const metrics=node("div",null,"picker-metrics");
    const metric=(label,value)=>{const p=node("p");p.append(node("strong",value),node("small",label));return p;};
@@ -206,21 +275,24 @@ function mountPicker(){
   }
   const link=node("a","Ver ficha y ofertas ↗");link.href="../?sku="+encodeURIComponent(m.sku)+"&size="+encodeURIComponent(size)+"#precios";out.append(link);
  }
- function choose(m){
+ function choose(m,requested=null){
   selected=m.sku;++revision;
   for(const b of grid.children)b.setAttribute("aria-pressed",String(b.dataset.sku===selected));
   const quotes=offersFor(m);
   title.textContent=m.title+" · "+m.sku;q("#picker-photo").replaceChildren(photo(m,true));detail.hidden=false;detail.style.scrollMarginTop="12px";
   sizes.replaceChildren();out.replaceChildren(node("p",quotes.size?"Toca tu talla EU para ver la comparación.":"No hay tallas disponibles confirmadas para este modelo."));
-  for(const size of [...quotes.keys()].sort((a,b)=>+a-+b)){
+  const choices=new Set(quotes.keys());if(requested)choices.add(requested);
+  for(const size of [...choices].sort((a,b)=>+a-+b)){
    const b=node("button",size.replace(".",","));b.type="button";b.dataset.size=size;b.setAttribute("aria-pressed","false");
    b.addEventListener("click",()=>void compare(m,size,quotes));sizes.append(b);
   }
-  detail.scrollIntoView({block:"start"});sizes.querySelector("button")?.focus({preventScroll:true});
+  detail.scrollIntoView({block:"start"});
+  if(requested){void compare(m,requested,quotes);const b=[...sizes.children].find(x=>x.dataset.size===requested);b?.focus({preventScroll:true});}
+  else sizes.querySelector("button")?.focus({preventScroll:true});
  }
  search.addEventListener("input",()=>{limit=8;render();});
  more.addEventListener("click",()=>{const offset=limit;limit+=8;render();grid.children[offset]?.focus();});
- render();
+ render();mountCoverage(items,photo,choose);
 }
 mountPicker();
 
