@@ -475,24 +475,24 @@ const privateSportEditions=[
   }
 ];
 const privaliaEditions=[
-  {"sku":"IU7592-001","title":"LV8 · Negro (IU7592-001)","group":"Hombre","colors":["#17181a","#353638"],"shops":[["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/104919026","Precio socio · Envío por confirmar",["36","36.5","37.5","38","38.5","39","40.5","44.5","45","45.5","49.5"]]]},
-  {"sku":"IW3476-001","title":"LV8 · Negro (IW3476-001)","group":"Hombre","colors":["#17181a","#353638"],"shops":[["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/104919040","Precio socio · Envío por confirmar",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","49.5"]]]},
-  {"sku":"IV6042-236","title":"Beige · Ante y cuero","group":"Mujer","colors":["#d7c8ad","#e9dfce"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919103","Precio socio · Envío por confirmar",["35.5","36","37.5","40.5","41","42","42.5","43"]]]},
-  {"sku":"IV5197-600","title":"Vino / Blanco","group":"Mujer","colors":["#621f35","#f8f6f1"],"shops":[["Privalia","PR",67.99,"https://es.privalia.com/gr/product/915078/105877307","Precio socio · Envío por confirmar",["42.5","43","44","44.5"]]]},
+  {"sku":"IU7592-001","title":"LV8 · Negro (IU7592-001)","group":"Hombre","colors":["#17181a","#353638"],"shops":[["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/104919026","Precio socio · Envío por confirmar",["36","36.5","37.5","38","38.5","39","49.5"]]]},
+  {"sku":"IW3476-001","title":"LV8 · Negro (IW3476-001)","group":"Hombre","colors":["#17181a","#353638"],"shops":[["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/104919040","Precio socio · Envío por confirmar",["38.5","39","49.5"]]]},
+  {"sku":"IV6042-236","title":"Beige · Ante y cuero","group":"Mujer","colors":["#d7c8ad","#e9dfce"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919103","Precio socio · Envío por confirmar",["35.5","36"]]]},
+  {"sku":"IV5197-600","title":"Vino / Blanco","group":"Mujer","colors":["#621f35","#f8f6f1"],"shops":[["Privalia","PR",67.99,"https://es.privalia.com/gr/product/915078/105877307","Precio socio · Envío por confirmar",["43","44","44.5"]]]},
   {"sku":"IV6027-100","title":"LV8 · Blanco","group":"Hombre","colors":["#f5f4ef","#e7e5df"],"shops":[]},
-  {"sku":"IM5751-100","title":"LV8 · Blanco de tejido","group":"Hombre","colors":["#f5f4ef","#e7e5df"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919321","Precio socio · Envío por confirmar",["38.5","39","40.5","47","47.5"]]]},
-  {"sku":"FJ4146-134","title":"Blanco","group":"Hombre","colors":["#f6f2e9","#d8d6cf"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105875748","Precio socio · Envío por confirmar",["38.5","40","41","42","42.5","43","44","44.5","48.5","49.5"]]]},
-  {"sku":"FJ4146-133","title":"Blanco","group":"Hombre","colors":["#eeeae1","#ddd7c8"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105875747","Precio socio · Envío por confirmar",["40","42.5","43"]]]},
-  {"sku":"IO4842-500","title":"Violeta","group":"Mujer","colors":["#68516f","#b59fbe"],"shops":[["Privalia","PR",84.99,"https://es.privalia.com/gr/product/915078/105876398","Precio socio · Envío por confirmar",["35.5","36","36.5","37.5","38","39","40","40.5","41","42","42.5","43"]],["SNIPES","SN",100,"https://www.snipes.com/es-es/p/nike-air-force-1-07-morado-101125","Precio sin código",["36.5","37.5","38","38.5","39","40","40.5","41"]]]},
+  {"sku":"IM5751-100","title":"LV8 · Blanco de tejido","group":"Hombre","colors":["#f5f4ef","#e7e5df"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919321","Precio socio · Envío por confirmar",["38.5"]]]},
+  {"sku":"FJ4146-134","title":"Blanco","group":"Hombre","colors":["#f6f2e9","#d8d6cf"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105875748","Precio socio · Envío por confirmar",["49.5"]]]},
+  {"sku":"FJ4146-133","title":"Blanco","group":"Hombre","colors":["#eeeae1","#ddd7c8"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105875747","Precio socio · Envío por confirmar",["40"]]]},
+  {"sku":"IO4842-500","title":"Violeta","group":"Mujer","colors":["#68516f","#b59fbe"],"shops":[["Privalia","PR",84.99,"https://es.privalia.com/gr/product/915078/105876398","Precio socio · Envío por confirmar",["35.5","36","38","39","40","40.5","41","42","42.5"]],["SNIPES","SN",100,"https://www.snipes.com/es-es/p/nike-air-force-1-07-morado-101125","Precio sin código",["36.5","37.5","38","38.5","39","40","40.5","41"]]]},
   {"sku":"II9807-002","title":"LV8 · Blanco / Beige","group":"Hombre","colors":["#eeeae1","#c8b698"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105877986","Precio socio · Envío por confirmar",["39","40"]]]},
   {"sku":"IR0951-201","title":"LV8 Denim · Beige / Gris","group":"Hombre","colors":["#cdbc9c","#a7a4a0"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919135","Precio socio · Envío por confirmar",["38.5","39","40","49.5"]]]},
-  {"sku":"IV4721-100","title":"SE · Blanco / Rosa pálido","group":"Mujer","colors":["#f4f0e9","#ead8da"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105876091","Precio socio · Envío por confirmar",["42.5","43","44","44.5"]],["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-se-blanco-101135","Precio sin código",["36.5","38","39","40","40.5"]]]},
-  {"sku":"IV5732-001","title":"Gris","group":"Hombre","colors":["#a6a6a2","#e9e9e8"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105876473","Precio socio · Envío por confirmar",["38.5","40.5","44.5","45.5","47.5","49.5"]]]},
-  {"sku":"IR5596-900","title":"Plaid · Cuadros multicolor","group":"Mujer","colors":["#bc9e7f","#565657","#a75b5d"],"shops":[["Privalia","PR",59.99,"https://es.privalia.com/gr/product/915078/104919194","Precio socio · Envío por confirmar",["35.5","36","37.5","38","38.5","39","40","40.5","41"]]]},
-  {"sku":"HV4406-001","title":"Beige claro · Ante","group":"Mujer","colors":["#d7c9b7","#efe4d9"],"shops":[["Privalia","PR",54.99,"https://es.privalia.com/gr/product/915078/105876948","Precio socio · Envío por confirmar",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43"]]]},
+  {"sku":"IV4721-100","title":"SE · Blanco / Rosa pálido","group":"Mujer","colors":["#f4f0e9","#ead8da"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105876091","Precio socio · Envío por confirmar",["44","44.5"]],["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-se-blanco-101135","Precio sin código",["36.5","38","39","40","40.5"]]]},
+  {"sku":"IV5732-001","title":"Gris","group":"Hombre","colors":["#a6a6a2","#e9e9e8"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105876473","Precio socio · Envío por confirmar",["38.5","49.5"]]]},
+  {"sku":"IR5596-900","title":"Plaid · Cuadros multicolor","group":"Mujer","colors":["#bc9e7f","#565657","#a75b5d"],"shops":[["Privalia","PR",59.99,"https://es.privalia.com/gr/product/915078/104919194","Precio socio · Envío por confirmar",["35.5"]]]},
+  {"sku":"HV4406-001","title":"Beige claro · Ante","group":"Mujer","colors":["#d7c9b7","#efe4d9"],"shops":[["Privalia","PR",54.99,"https://es.privalia.com/gr/product/915078/105876948","Precio socio · Envío por confirmar",["35.5"]]]},
   {"sku":"II9807-300","title":"LV8 · Dusty Olive / Celadon","group":"Hombre","colors":["#8b8563","#b7be9e","#827753"],"shops":[["Privalia","PR",49.99,"https://es.privalia.com/gr/product/915078/104919498","Precio socio · Envío por confirmar",["39","40","40.5","41","42","42.5","44","44.5","45","47","47.5","49.5"],"2026-12-21T09:00:00Z"]]},
-  {"sku":"IU7557-236","title":"Crema II / Plata metalizado / Blanco","group":"Mujer","colors":["#e5dac8","#c2c2bf","#faf9f2"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/105878176","Precio socio · Envío por confirmar",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43"]]]},
-  {"sku":"IH7332-001","title":"Soft Pearl / White / Ghost","group":"Hombre","colors":["#ddd8cc","#f6f5f0","#dce0e8"],"shops":[["Privalia","PR",54.99,"https://es.privalia.com/gr/product/915078/104918637","Precio socio · Envío por confirmar",["38.5","39","40","40.5","41","45","45.5","47","49.5"]]]},
+  {"sku":"IU7557-236","title":"Crema II / Plata metalizado / Blanco","group":"Mujer","colors":["#e5dac8","#c2c2bf","#faf9f2"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/105878176","Precio socio · Envío por confirmar",["36","36.5","37.5","38","39","40","40.5","41","42","42.5","43"]]]},
+  {"sku":"IH7332-001","title":"Soft Pearl / White / Ghost","group":"Hombre","colors":["#ddd8cc","#f6f5f0","#dce0e8"],"shops":[["Privalia","PR",54.99,"https://es.privalia.com/gr/product/915078/104918637","Precio socio · Envío por confirmar",["38.5","39","40","40.5","41","47"]]]},
   {
     "sku": "IO4842-100",
     "title": "Blanco · Piel premium",
@@ -508,19 +508,7 @@ const privaliaEditions=[
         59.99,
         "https://es.privalia.com/gr/product/915078/104919043",
         "Precio socio · Tallas vistas: 35,5 / 36 / 37,5 / 38,5 / 40,5 / 41 / 42 / 42,5 / 43 / 44 / 44,5",
-        [
-          "35.5",
-          "36",
-          "37.5",
-          "38.5",
-          "40.5",
-          "41",
-          "42",
-          "42.5",
-          "43",
-          "44",
-          "44.5"
-        ],
+        ["35.5","44","44.5"],
         "2026-12-23T06:00:00+01:00"
       ]
     ]
@@ -540,24 +528,7 @@ const privaliaEditions=[
         79.99,
         "https://es.privalia.com/gr/product/915078/105877255",
         "Precio socio · Tallas vistas: 35,5 / 36 / 36,5 / 37,5 / 38 / 38,5 / 39 / 40 / 40,5 / 41 / 42 / 42,5 / 43 / 44 / 44,5 / 45",
-        [
-          "35.5",
-          "36",
-          "36.5",
-          "37.5",
-          "38",
-          "38.5",
-          "39",
-          "40",
-          "40.5",
-          "41",
-          "42",
-          "42.5",
-          "43",
-          "44",
-          "44.5",
-          "45"
-        ],
+        ["35.5","36","36.5","37.5","38","39"],
         "2026-12-23T06:00:00+01:00"
       ]
     ]
@@ -577,21 +548,13 @@ const privaliaEditions=[
         54.99,
         "https://es.privalia.com/gr/product/915078/104919100",
         "Precio socio · Tallas vistas: 38,5 / 39 / 40 / 40,5 / 45 / 46 / 49,5",
-        [
-          "38.5",
-          "39",
-          "40",
-          "40.5",
-          "45",
-          "46",
-          "49.5"
-        ],
+        ["49.5"],
         "2026-12-23T06:00:00+01:00"
       ]
     ]
   }
 ];
-const privaliaOfferBySku={"CT2302-002":["Privalia","PR",49.99,"https://es.privalia.com/gr/product/915078/104918773","Precio socio · Tallas vistas: 38,5 / 39 / 47 / 47,5 / 48,5 / 49,5",["38.5","39","47","47.5","48.5","49.5"],"2026-12-23T06:00:00+01:00"],"IV5197-200":["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105878103","Precio socio · Tallas vistas: 35,5 / 36 / 40,5 / 44,5",["35.5","36","40.5","44.5"],"2026-12-23T06:00:00+01:00"]};
+const privaliaOfferBySku={"CT2302-002":["Privalia","PR",49.99,"https://es.privalia.com/gr/product/915078/104918773","Precio socio · Tallas vistas: 38,5 / 39 / 47 / 47,5 / 48,5 / 49,5",["38.5","39","47","47.5","48.5","49.5"],"2026-12-23T06:00:00+01:00"],"IV5197-200":["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105878103","Precio socio · Tallas vistas: 35,5 / 36 / 40,5 / 44,5",["35.5","36","44.5"],"2026-12-23T06:00:00+01:00"]};
 const shopSizes={"8041580":["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5"],"8041591":["38.5","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46"],"8046580":["40","40.5","41","42.5","43","44","44.5","45","45.5","46","47"]};
 const productSizes=s=>s[5]||Object.entries(shopSizes).find(([key])=>s[3].includes('color='+key))?.[1];
 function postalFor(name,price){
@@ -687,7 +650,7 @@ const snipesEditions=[
 const noirfonceVerifiedOffers={"IX7363-104":["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-ix7363-104","Envío estándar gratis en Península",["38.5"]],"IO4842-500":["NOIRFONCE","NF",85.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prem-w-io4842-500","Envío estándar gratis en Península",["36.5","37.5","38","39","40"]],"IQ0136-600":["NOIRFONCE","NF",95.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-600","Envío estándar gratis en Península",["36","36.5","38","38.5","40","41"]],"IO4842-100":["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prem-w-io4842-100","Envío estándar gratis en Península",["36","36.5","37.5","38","38.5","40","40.5"]],"IQ0136-200":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-200","Envío estándar gratis en Península",["36","36.5","37.5","38","38.5","39","40","40.5"]],"IR0951-001":["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ir0951-001","Envío GLS a Península: 3,90 €",["38.5"]],"II9807-100":["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ii9807-100","Envío GLS a Península: 3,90 €",["38.5"]],"CJ9179-200":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-wb-wheat-cj9179-200","Envío estándar gratis en Península",["36","37.5","40.5"]],"FJ4146-117":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-fj4146-117","Envío estándar gratis en Península",["40.5","41","45"]],"FJ4146-006":["NOIRFONCE","NF",107.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-fj4146-006","Envío estándar gratis en Península",["37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47.5"]]};
 const catalog=[
  {"sku":"FQ8714-001","title":"LV8 · Phantom / Malachite","group":"Hombre","colors":["#d9d8cd","#1f5436","#b68d50"],"shops":[["NOIRFONCE","NF",62.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-fq8714-001","Envío GLS a Península: 3,90 €",["38.5"]]]},
- {"sku":"II9807-200","title":"LV8 · Marrón","group":"Hombre","colors":["#85634a","#b48d61"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919373","Precio socio · Envío por confirmar",["38.5","40","40.5","41","42.5","44.5","45"]]]},
+ {"sku":"II9807-200","title":"LV8 · Marrón","group":"Hombre","colors":["#85634a","#b48d61"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919373","Precio socio · Envío por confirmar",["38.5","40"]]]},
  {"sku":"IU5604-201","title":"LV8 · Beige · Ante y malla","group":"Hombre","colors":["#b5a28a","#d7cdbf"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-109132","Envío estándar gratis desde 85 €",["41","42","42.5","43","44","45","46"]]]},
  {"sku":"IR3544-700","title":"LV8 · Beige","group":"Hombre","colors":["#c7af91","#e6dac6"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-109044","Envío estándar gratis desde 85 €",["41","42","42.5","43","44","44.5","45","46"]]]},
  {"sku":"HQ2037-101","title":"LV8 · Marrón / Sail","group":"Hombre","colors":["#755343","#efe9dc"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-marron-105575","Precio sin código",["40","41","42","42.5","43","44"]]]},
