@@ -1,5 +1,6 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "IV6028-100": {"photo":"https://static.nike.com/a/images/t_PDP_936_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/fc628233-55c2-468e-ab99-fb83faa04fb6/NIKE+AIR+FORCE+1+%2707+LV8.png","gallery":"https://www.nike.com/es/t/air-force-1-07-lv8-zapatillas-hombre-CcXoUHU9/IV6028-100","source":"Nike","gallerySource":"Nike"},
   "IQ0134-100": {"photo":"https://asset.snipes.com/images/f_auto,q_100/02757057_1/Nike-Air-Force-1-'07-blanco","gallery":"https://www.snipes.com/es-es/p/nike-air-force-1-07-blanco-105326","source":"SNIPES","gallerySource":"SNIPES"},
   "IX7798-276": {"photo":"https://asset.snipes.com/images/f_auto,q_100/02757856_1/Air-Force-1-'07-LV8","gallery":"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-verde-105511","source":"SNIPES","gallerySource":"SNIPES"},
   "IM5751-200": {"photo":"https://media.veepee.com/v1/media/b4ee9885-4461-4bb1-8272-1e3ffaa3db11","gallery":"https://es.privalia.com/gr/product/915078/104919439","source":"Privalia","gallerySource":"Privalia","member":true},
