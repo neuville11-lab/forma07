@@ -258,12 +258,32 @@
         "44",
         "44.5"
       ]
+    },
+    "DQ7582-101": {
+      "checkedAt": "2026-12-22T12:09:27.727Z",
+      "titleSearch": true,
+      "basis": "Consulta por referencia",
+      "sizes": {},
+      "directAt": "2026-12-22T12:09:27.727Z",
+      "queriedSizes": [
+        "35.5"
+      ]
+    },
+    "HF1939-100": {
+      "checkedAt": "2026-12-22T12:09:27.727Z",
+      "titleSearch": true,
+      "basis": "Consulta por referencia",
+      "sizes": {},
+      "directAt": "2026-12-22T12:09:27.727Z",
+      "queriedSizes": [
+        "38.5"
+      ]
     }
   },
   "quota": {
     "month": "2026-12",
-    "attempts": 19
+    "attempts": 22
   },
   "coverageRevision": 3,
-  "sharedCursor": 1
+  "sharedCursor": 2
 }
