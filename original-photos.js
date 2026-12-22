@@ -1,5 +1,6 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "IX7798-276": {"photo":"https://asset.snipes.com/images/f_auto,q_100/02757856_1/Air-Force-1-'07-LV8","gallery":"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-verde-105511","source":"SNIPES","gallerySource":"SNIPES"},
   "IM5751-200": {"photo":"https://media.veepee.com/v1/media/b4ee9885-4461-4bb1-8272-1e3ffaa3db11","gallery":"https://es.privalia.com/gr/product/915078/104919439","source":"Privalia","gallerySource":"Privalia","member":true},
   "IR2429-100": {"photo":"https://cdn.shopify.com/s/files/1/2718/4356/files/nike-wmns-air-force-1-07-se-premium-pale-ivory-pale-ivory-metallic-gold-ir2429-100-footwear_20_3E_20sneaker.jpg?v=1797865533","gallery":"https://en.afew-store.com/products/nike-wmns-air-force-1-07-se-premium-pale-ivory-pale-ivory-metallic-gold","source":"AFEW STORE","gallerySource":"AFEW STORE"},
   "HF1939-100": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/aa_2e04a69e-9f4a-4280-9ce8-6c5ff2da1f20.jpg?v=1717797514","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-hf1939-100","source":"NOIRFONCE","gallerySource":"NOIRFONCE"},
