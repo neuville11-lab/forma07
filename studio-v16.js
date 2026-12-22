@@ -29,7 +29,7 @@ const shopAdditions={
       "https://es.aw-lab.com/special-price/special-price-hombre/air-force-1-lv8-utility-AW_2212121A.html?cgid=rebajas_hombre&dwvar_AW__2212121A_color=8041580",
       "Envío gratis indicado"
     ],
-    ["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-%2707-blanco-1727","Envío gratis · Tallas consultadas",["40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47.5","48.5"]],
+    ["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-%2707-blanco-1727","Envío estándar gratis desde 85 €",["40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5"]],
     [
       "Footshop",
       "FS",
@@ -294,7 +294,7 @@ const archiveModels=[
       "#888a8c",
       "#b8b8c5"
     ],
-    "shops": [["AFEW STORE","AF",83.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-black-metallic-silver-wolf-grey","Envío estándar a España: 8,99 €",["37.5","38","38.5","39","40","40.5"]],
+    "shops": [["AFEW STORE","AF",83.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-black-metallic-silver-wolf-grey","Envío estándar a España: 8,99 €",["38.5","39"]],
       [
         "Nike",
         "NI",
@@ -635,7 +635,7 @@ const footLockerDec15={
 };
 const snipesEditions=[
  {"sku":"IQ0133-101","title":"SE · Blanco","group":"Mujer","colors":["#f3f0e9","#d9d4c9"],"shops":[["SNIPES","SN",129.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-se-blanco-109173","Precio sin código",["36.5","37.5","38","38.5","39","40","40.5","41"]]]},
- {"sku":"CZ0270-106","title":"ESS · Blanco","group":"Mujer","colors":["#f6f2e8","#efede8"],"shops":[["SNIPES","SN",80.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-ess-blanco-99841","Envío estándar a Península: 6,99 €",["37.5","38","38.5","39","40","40.5"]]]},
+ {"sku":"CZ0270-106","title":"ESS · Blanco","group":"Mujer","colors":["#f6f2e8","#efede8"],"shops":[["SNIPES","SN",80.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-ess-blanco-99841","Envío estándar a Península: 6,99 €",["38.5","39","40","40.5"]]]},
  {"sku":"FJ4146-201","title":"Beige","group":"Hombre","colors":["#c7b8a6","#a99987"],"shops":[]},
  {"sku":"IV5102-100","title":"SE · Blanco","group":"Mujer","colors":["#f0eee6","#efeee8"],"shops":[["SNIPES","SN",80,"https://www.snipes.com/es-es/p/nike-air-force-1-07-se-blanco-101134","Precio sin código",["36.5","37.5","38","38.5","39","40","40.5"]]]},
  {"sku":"IR0951-001","title":"LV8 Denim · Gris claro","group":"Hombre","colors":["#c7c3b9","#a97b54"],"shops":[["SNIPES","SN",80.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-denim-beige-97835","Precio sin código",["42"],"2026-12-21T09:00:00Z"]]},
