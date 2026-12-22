@@ -217,7 +217,7 @@ const archiveModels=[
     ],
     "shops": [
     ["AFEW STORE","AF",89.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-white-white-white-white","Envío estándar a España: 8,99 €",["37.5","38.5"]],
-    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["36","36.5","40.5","44.5"]],
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246806&color-id=507&size-id=10939","Envío estándar gratis · No acumulable con códigos ni bienvenida",["42.5"]],["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246796&color-id=507&size-id=10929","Envío estándar gratis",["36","36.5","44.5"]],
       ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-se-zapatillas-mujer-hbLYXYJ4/DD8959-100","Envío estándar gratis · Excluido de promociones",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]
     ]
   },
@@ -279,12 +279,7 @@ const archiveModels=[
       "#9c9ead"
     ],
     "shops": [
-      [
-        "Nike",
-        "NI",
-        77.99,
-        "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-lJn9klT8"
-      ],
+      ["Nike","NI",77.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-lJn9klT8","Oferta agotada",[],"2026-12-22T23:03:00Z"],
       ["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/105877251","Precio socio · Envío por confirmar",["36","36.5"],"2026-12-23T06:00:00+01:00"]
     ]
   },
