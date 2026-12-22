@@ -319,7 +319,8 @@ const archiveModels=[
         "NI",
         77.99,
         "https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-lJn9klT8"
-      ]
+      ],
+      ["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/105877251","Precio socio · Envío por confirmar",["36","36.5"],"2026-12-23T06:00:00+01:00"]
     ]
   },
   {
@@ -648,7 +649,7 @@ const footLockerDec15={
 const snipesEditions=[
  {"sku":"IQ0133-101","title":"SE · Blanco","group":"Mujer","colors":["#f3f0e9","#d9d4c9"],"shops":[["SNIPES","SN",129.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-se-blanco-109173","Precio sin código",["36.5","37.5","38","38.5","39","40","40.5","41"]]]},
  {"sku":"CZ0270-106","title":"ESS · Blanco","group":"Mujer","colors":["#f6f2e8","#efede8"],"shops":[["SNIPES","SN",80.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-ess-blanco-99841","Precio sin código",["36.5","40","40.5"]]]},
- {"sku":"FJ4146-201","title":"Beige","group":"Hombre","colors":["#c7b8a6","#a99987"],"shops":[["SNIPES","SN",80.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-beige-97831","Precio sin código",["42"]]]},
+ {"sku":"FJ4146-201","title":"Beige","group":"Hombre","colors":["#c7b8a6","#a99987"],"shops":[]},
  {"sku":"IV5102-100","title":"SE · Blanco","group":"Mujer","colors":["#f0eee6","#efeee8"],"shops":[["SNIPES","SN",80,"https://www.snipes.com/es-es/p/nike-air-force-1-07-se-blanco-101134","Precio sin código",["36.5","37.5","38","38.5","39","40","40.5"]]]},
  {"sku":"IR0951-001","title":"LV8 Denim · Gris claro","group":"Hombre","colors":["#c7c3b9","#a97b54"],"shops":[["SNIPES","SN",80.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-denim-beige-97835","Precio sin código",["42"],"2026-12-21T09:00:00Z"]]},
   {"sku":"II9807-700","title":"LV8 · Twine / Linen","group":"Hombre","colors":["#c2a983","#dfd1bd"],"shops":[["SNIPES","SN",70.0,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-107036","Precio sin código",["40","40.5","41","42"]]]},
@@ -666,6 +667,8 @@ const sizeOfficialOffers={
   "FJ4146-100":["size?","SZ",120,"https://www.sizeofficial.es/products/19609958","Envío gratis a Península",["41","42","42.5"]]
 };
 const catalog=[
+ {"sku":"IM5751-200","title":"LV8 · Beige","group":"Hombre","colors":["#d0bea6","#b19a82"],"shops":[["Privalia","PR",59.99,"https://es.privalia.com/gr/product/915078/104919439","Precio socio · Envío por confirmar",["39","48.5","49.5"],"2026-12-23T06:00:00+01:00"]]},
+ {"sku":"IR2429-100","title":"SE Premium+ · Pale Ivory / Metallic Gold","group":"Mujer","colors":["#e9dfcc","#ac8c51"],"shops":[["AFEW STORE","AF",139.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-se-premium-pale-ivory-pale-ivory-metallic-gold","Envío estándar a España: 8,99 €",["36.5","37.5","38","38.5","39","40","40.5"]]]},
  ...[{"sku":"HF1939-100","title":"LV8 · Blanco / Sea Glass","group":"Hombre","colors":["#f0f2e7","#5f755e"],"shops":[["NOIRFONCE","NF",53.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-hf1939-100","Envío GLS a Península: 3,90 €",["38.5"]]]},{"sku":"FJ4211-001","title":"Negro / Photon Dust / Blanco","group":"Hombre","colors":["#202022","#b8b8b8"],"shops":[["NOIRFONCE","NF",82.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-fj4211-001","Envío estándar gratis en Península",["45.5"]]]},{"sku":"FD9748-001","title":"Light Smoke Grey / Midnight Navy","group":"Mujer","colors":["#bbbdc1","#242b43"],"shops":[["NOIRFONCE","NF",79.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-fd9748-001","Envío GLS a Península: 3,90 €",["36"]]]},{"sku":"DQ7582-101","title":"SE · Sail / Malachite / Metallic Gold","group":"Mujer","colors":["#f6efe3","#156e50","#c4a058"],"shops":[["NOIRFONCE","NF",53.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-se-dq7582-101","Envío GLS a Península: 3,90 €",["35.5"]]]}],
  {"sku":"FJ4146-100","title":"Blanco / Light Smoke Grey","group":"Hombre","colors":["#f8f6f1","#bfc1c4"],"shops":[]},
  {"sku":"FQ8714-001","title":"LV8 · Phantom / Malachite","group":"Hombre","colors":["#d9d8cd","#1f5436","#b68d50"],"shops":[["NOIRFONCE","NF",62.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-fq8714-001","Envío GLS a Península: 3,90 €",["38.5"]]]},
