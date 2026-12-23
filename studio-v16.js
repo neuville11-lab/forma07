@@ -2,8 +2,8 @@
 const q=s=>document.querySelector(s);
 const nike='https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/';
 const models=[
- {title:'Blanco / Blanco',edition:'white',swatch:'linear-gradient(135deg,#fcfbf2,#d5dbca)',sku:'CW2288-111',shops:[["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/CW2288-111","Envío estándar gratis · Excluido de promociones",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5","51.5","52.5"]],['Foot Locker','FL',119.99,'https://www.footlocker.es/es/product/~/314101996404.html','Tallas consultadas en Foot Locker España',["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5"]]]},
- {title:'Negro / Negro',edition:'black',swatch:'linear-gradient(135deg,#544940,#0a0909)',sku:'CW2288-001',shops:[["11teamsports","11",101.9,"https://11teamsports.es/p/nike-air-force-1-07-cw2288-001","Envío gratis desde 75 €",["39","40","40.5","41","42.5","43","44","44.5","45","45.5","46","47.5"]],["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/CW2288-001","Envío estándar gratis · Excluido de promociones",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]],['Foot Locker','FL',119.99,'https://www.footlocker.es/product/model/nike-air-force-1-low-hombre-zapatillas/174087.html','Tallas consultadas en Foot Locker España',["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]]]},
+ {title:'Blanco / Blanco',edition:'white',swatch:'linear-gradient(135deg,#fcfbf2,#d5dbca)',sku:'CW2288-111',shops:[["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/CW2288-111","Envío estándar gratis · Excluido de promociones",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","46","47","47.5","48.5","49.5","50.5","51.5","52.5"]],['Foot Locker','FL',119.99,'https://www.footlocker.es/es/product/~/314101996404.html','Tallas consultadas en Foot Locker España',["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5"]]]},
+ {title:'Negro / Negro',edition:'black',swatch:'linear-gradient(135deg,#544940,#0a0909)',sku:'CW2288-001',shops:[["11teamsports","11",101.9,"https://11teamsports.es/p/nike-air-force-1-07-cw2288-001","Envío gratis desde 75 €",["39"]],["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/CW2288-001","Envío estándar gratis · Excluido de promociones",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]],['Foot Locker','FL',119.99,'https://www.footlocker.es/product/model/nike-air-force-1-low-hombre-zapatillas/174087.html','Tallas consultadas en Foot Locker España',["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]]]},
  {title:'Blanco / Negro',edition:'contrast',swatch:'linear-gradient(135deg,#f7f5eb 0 52%,#28233c 53%)',sku:'CT2302-100',shops:[["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/CT2302-100","Envío estándar gratis · Excluido de promociones",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","49.5","50.5","51.5","52.5"]]]}
 ];
 
@@ -14,14 +14,7 @@ const shopAdditions={
     ["AFEW STORE","AF",94.99,"https://en.afew-store.com/products/nike-air-force-1-07-white-white","Envío estándar a España: 8,99 €",["42","42.5","43","44.5","45","45.5"]],
     ["Gorilla Outlet","GO",91,"https://www.gorillaoutlet.es/product/zapatillas-nike-air-force-1-07-cw2288-111-originales-caja-original-p-0194500874923","Último par al consultar · EU 42",["42"],null,"2026-12-17T20:00:00+01:00"],
     ["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-111","Tallas vistas: 38,5 / 45,5 / 46",["38.5","45.5","46"]],
-    [
-      "11teamsports",
-      "11",
-      98.4,
-      "https://11teamsports.es/p/nike-air-force-1-07-cw2288-111",
-      "Envío gratis indicado · Tallas consultadas",
-      ["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47.5","48.5","49.5","51.5","52.5"]
-    ],
+    ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-cw2288-111","Envío gratis indicado · Tallas consultadas",["42.5","43","44","45.5","52.5"]],
     [
       "AW LAB",
       "AW",
@@ -87,7 +80,7 @@ const shopAdditions={
   ]
 };
 const archiveModels=[
-  {"sku":"DD8959-103","title":"Blanco / Negro · Mujer","group":"Mujer","colors":["#f5f4ee","#202021"],"shops":[["11teamsports","11",83.9,"https://11teamsports.es/p/nike-air-force-1-07-dd8959-103","Envío gratis desde 75 €",["42"]],["Unoporciento","1%",99.14,"https://unoporciento.es/8506-22696-nike-zapatillas-air-force-1-07-de-piel-blancas-y-negras-para-mujer.html","Envío gratis a Península",["36","37.5","38","38.5","39","40"]]]},
+  {"sku":"DD8959-103","title":"Blanco / Negro · Mujer","group":"Mujer","colors":["#f5f4ee","#202021"],"shops":[["11teamsports","11",83.9,"https://11teamsports.es/p/nike-air-force-1-07-dd8959-103","Envío gratis desde 75 €",["42"],"2026-12-23T19:00:00Z"],["Unoporciento","1%",99.14,"https://unoporciento.es/8506-22696-nike-zapatillas-air-force-1-07-de-piel-blancas-y-negras-para-mujer.html","Envío gratis a Península",["36","37.5","38","38.5","39","40"]]]},
   {
     "sku": "CT2302-002",
     "title": "Negro / Blanco",
@@ -158,7 +151,7 @@ const archiveModels=[
       "#8c9298"
     ],
     "shops": [
-      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","42.5","44.5","45","45.5","46","47.5","48.5"]]
+      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","42.5","45","45.5","46","47.5","48.5"]]
     ]
   },
   {
@@ -218,7 +211,7 @@ const archiveModels=[
       "#f2eee7"
     ],
     "shops": [
-    ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-dd8959-100","Envío gratis desde 75 €",["35.5","36.5","37.5","38","40","40.5","41","44.5"]],
+    ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-dd8959-100","Envío gratis desde 75 €",["40","40.5"]],
     ["AFEW STORE","AF",89.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-white-white-white-white","Envío estándar a España: 8,99 €",["36.5","37.5","38.5"]],
     ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246804&color-id=507&size-id=10937","Envío estándar gratis en Península",["41"]],["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246796&color-id=507&size-id=10929","Envío estándar gratis",["36","36.5","42.5","44.5"]],
       ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-se-zapatillas-mujer-hbLYXYJ4/DD8959-100","Envío estándar gratis · Excluido de promociones",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]
@@ -312,7 +305,7 @@ const archiveModels=[
     ],
     "shops": [
       ["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-gris-105333","Envío estándar gratis en Península",["36.5","37.5","38","38.5","39","40","40.5","41"]],
-      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-hjtc0QR2/IX7362-078","Envío estándar gratis · Excluido de promociones",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]
+      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-hjtc0QR2/IX7362-078","Envío estándar gratis · Excluido de promociones",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5"]]
     ]
   },
   {
@@ -435,10 +428,10 @@ const privaliaEditions=[
   {"sku":"IV6042-236","title":"Beige · Ante y cuero","group":"Mujer","colors":["#d7c8ad","#e9dfce"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919103","Precio socio · Envío por confirmar",["35.5","36"],"2026-12-23T06:00:00+01:00"]]},
   {"sku":"IV5197-600","title":"Vino / Blanco","group":"Mujer","colors":["#621f35","#f8f6f1"],"shops":[["Privalia","PR",67.99,"https://es.privalia.com/gr/product/915078/105877307","Precio socio · Envío por confirmar",["43","44","44.5"],"2026-12-23T06:00:00+01:00"]]},
   {"sku":"IV6027-100","title":"LV8 · Blanco","group":"Hombre","colors":["#f5f4ef","#e7e5df"],"shops":[]},
- {"sku":"IM5751-100","title":"LV8 · Blanco de tejido","group":"Hombre","colors":["#f5f4ef","#e7e5df"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919321","Precio socio · Envío por confirmar",["38.5"],"2026-12-22T08:00:00Z"],["11teamsports","11",83.9,"https://11teamsports.es/p/nike-air-force-1-07-lv8-sneaker-im5751-100","Envío gratis desde 75 €",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","47"]]]},
+ {"sku":"IM5751-100","title":"LV8 · Blanco de tejido","group":"Hombre","colors":["#f5f4ef","#e7e5df"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919321","Precio socio · Envío por confirmar",["38.5"],"2026-12-22T08:00:00Z"],["11teamsports","11",83.9,"https://11teamsports.es/p/nike-air-force-1-07-lv8-sneaker-im5751-100","Envío gratis desde 75 €",["40","44.5","45","45.5","47"]]]},
   {"sku":"FJ4146-134","title":"Blanco","group":"Hombre","colors":["#f6f2e9","#d8d6cf"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105875748","Precio socio · Envío por confirmar",["49.5"],"2026-12-22T17:01:00Z"]]},
   {"sku":"FJ4146-133","title":"Blanco","group":"Hombre","colors":["#eeeae1","#ddd7c8"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105875747","Precio socio · Envío por confirmar",["40"],"2026-12-23T06:00:00+01:00"]]},
- {"sku":"IO4842-500","title":"Violeta","group":"Mujer","colors":["#68516f","#b59fbe"],"shops":[["Privalia","PR",84.99,"https://es.privalia.com/gr/product/915078/105876398","Precio socio · Envío por confirmar",["35.5","36","38","39","40","40.5","41","42","42.5"],"2026-12-23T06:00:00+01:00"],["SNIPES","SN",100,"https://www.snipes.com/es-es/p/nike-air-force-1-07-morado-101125","Precio sin código",["36.5","37.5","38","38.5","39","40","40.5","41"]],["Privalia","PR",57.99,"https://es.privalia.com/gr/product/899549/105996370","Precio socio · Envío por confirmar",["42.5"],"2027-01-05T06:00:00+01:00"]]},
+ {"sku":"IO4842-500","title":"Violeta","group":"Mujer","colors":["#68516f","#b59fbe"],"shops":[["Privalia","PR",84.99,"https://es.privalia.com/gr/product/915078/105876398","Precio socio · Envío por confirmar",["35.5","36","38","39","40","40.5","41","42","42.5"],"2026-12-23T06:00:00+01:00"],["SNIPES","SN",100,"https://www.snipes.com/es-es/p/nike-air-force-1-07-morado-101125","Precio sin código",["36.5","37.5","38","38.5","39","40","40.5","41"]],["Privalia","PR",57.99,"https://es.privalia.com/gr/product/899549/105996370","Precio socio · Envío por confirmar",["42.5"],"2026-12-23T19:00:00Z"]]},
   {"sku":"II9807-002","title":"LV8 · Blanco / Beige","group":"Hombre","colors":["#eeeae1","#c8b698"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105877986","Precio socio · Envío por confirmar",["39","40"],"2026-12-23T06:00:00+01:00"]]},
   {"sku":"IR0951-201","title":"LV8 Denim · Beige / Gris","group":"Hombre","colors":["#cdbc9c","#a7a4a0"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919135","Precio socio · Envío por confirmar",["38.5","39","40","49.5"],"2026-12-23T06:00:00+01:00"]]},
   {"sku":"IV4721-100","title":"SE · Blanco / Rosa pálido","group":"Mujer","colors":["#f4f0e9","#ead8da"],"shops":[["Privalia","PR",69.99,"https://es.privalia.com/gr/product/915078/105876091","Precio socio · Envío por confirmar",["44","44.5"],"2026-12-23T06:00:00+01:00"],["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-se-blanco-101135","Envío estándar gratis desde 85 €",["36.5","38","39","40","40.5"]]]},
@@ -535,22 +528,7 @@ function postalFor(name,price){
 // SNIPES excluded by owner 23 Dec 2026 until explicitly reinstated.
 const currentShops=m=>m.shops.filter(s=>s[0]!=='SNIPES'&&s[0]!=='Dooers Sneakers'&&!(m.sku==='IV5197-200'&&s[0]==='Nike')&&(!s[6]||Date.now()<Date.parse(s[6]))&&(!s[7]||Date.now()<Date.parse(s[7])));
 const footLockerDec15={
- "FJ4146-117": [
-  "Foot Locker",
-  "FL",
-  95,
-  "https://www.footlocker.es/es/product/~/314109249004.html",
-  "Stock en tienda física · Envío no confirmado",
-  [
-   "40",
-   "40.5",
-   "44",
-   "44.5",
-   "45",
-   "46",
-   "47.5"
-  ]
- ],
+ "FJ4146-117": ["Foot Locker","FL",95,"https://www.footlocker.es/es/product/~/314109249004.html","Stock en tienda física · Envío no confirmado",["40","40.5","44","44.5","45","46","47.5"],"2026-12-23T19:00:00Z"],
  "IR8637-100": [
   "Foot Locker",
   "FL",
@@ -572,16 +550,7 @@ const footLockerDec15={
   ],"2026-12-23T07:05:00Z"
  ],
  "IR8637-001": ["Foot Locker","FL",100.0,"https://www.footlocker.es/es/product/~/315350173902.html","Tallas online consultadas",["35.5","36","36.5","38.5"]],
- "IV5732-100": [
-  "Foot Locker",
-  "FL",
-  80,
-  "https://www.footlocker.es/es/product/~/314109774704.html",
-  "Stock en tienda física · Envío no confirmado",
-  [
-   "45.5"
-  ]
- ]
+ "IV5732-100": ["Foot Locker","FL",80,"https://www.footlocker.es/es/product/~/314109774704.html","Stock en tienda física · Envío no confirmado",["45.5"],"2026-12-23T19:00:00Z"]
 };
 const snipesEditions=[
  {"sku":"IQ0133-101","title":"SE · Blanco","group":"Mujer","colors":["#f3f0e9","#d9d4c9"],"shops":[["SNIPES","SN",129.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-se-blanco-109173","Precio sin código",["36.5","37.5","38","38.5","39","40","40.5","41"]]]},
@@ -608,15 +577,15 @@ const catalog=[
  {"sku":"DC9486-118","title":"Next Nature Blanco / Linen","group":"Mujer","colors":["#f7f6f1","#dbd1bd","#ffffff"],"shops":[["Basketball Emotion","BE",77.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-next-nature-mujer-white-linen-white","Envío gratis a Península desde 60 €",["40","41"]]]},
  {"sku":"IM6533-602","title":"Silt Red / Malt · Pana","group":"Mujer","colors":["#bc777b","#d1b598","#f6f5f0"],"shops":[["Basketball Emotion","BE",64.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-mujer-silt-red-malt-white-metallic-silver","Envío gratis a Península desde 60 €",["42.5","43","44"]]]},
  {"sku":"DV3808-111","title":"Next Nature · Blanco / Washed Coral","group":"Mujer","colors":["#f7f6f1","#efc4ad"],"shops":[["Basketball Emotion","BE",47.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-next-nature-white-washed-coral-white","Envío estándar a Península: 4,99 € · Gratis desde 60 €",["36"]]]},
- {"sku":"IR0952-100","title":"LV8 · Blanco / Swoosh negro","group":"Hombre","colors":["#f7f6f1","#202020"],"shops":[["11teamsports","11",83.9,"https://11teamsports.es/p/nike-air-force-1-07-lv8-sneaker-ir0952-100","Envío gratis desde 75 €",["41","42","42.5","43","44","45.5"]]]},
+ {"sku":"IR0952-100","title":"LV8 · Blanco / Swoosh negro","group":"Hombre","colors":["#f7f6f1","#202020"],"shops":[["11teamsports","11",83.9,"https://11teamsports.es/p/nike-air-force-1-07-lv8-sneaker-ir0952-100","Envío gratis desde 75 €",["41","42","42.5","43","44","45.5"],"2026-12-23T19:00:00Z"]]},
   {"sku":"IB7695-200","title":"Leopard · Baroque Brown / Sesame / Sail","group":"Mujer","colors":["#b28b5b","#26221f","#e8e1d3"],"shops":[["Privalia","PR",59.99,"https://es.privalia.com/gr/product/899549/105939585","Precio socio · Envío por confirmar",["35.5","44","44.5","48.5","50"],"2027-01-05T06:00:00+01:00"]]},
   {"sku":"IQ9964-600","title":"SE · Silt Red / Pink Foam / Oro","group":"Mujer","colors":["#d9b8b1","#f5ede6","#c5a363"],"shops":[["Privalia","PR",44.99,"https://es.privalia.com/gr/product/899549/105998856","Precio socio · Envío por confirmar",["44","44.5"],"2027-01-05T06:00:00+01:00"]]},
-  {"sku":"CZ0270-105","title":"ESS · Blanco / Dorado","group":"Mujer","colors":["#f5f4ed","#d6bf8c"],"shops":[["11teamsports","11",119.99,"https://11teamsports.es/p/nike-wmns-air-force-1-07-ess-cz0270-105","Envío gratis desde 75 €",["38","38.5","39","40","40.5","42.5"]]]},
+  {"sku":"CZ0270-105","title":"ESS · Blanco / Dorado","group":"Mujer","colors":["#f5f4ed","#d6bf8c"],"shops":[["11teamsports","11",119.99,"https://11teamsports.es/p/nike-wmns-air-force-1-07-ess-cz0270-105","Envío gratis desde 75 €",["38","38.5"]]]},
  {"sku":"JA5714-900","title":"SE Leopard · Multicolor / Bucktan / Desert Ochre / Negro","group":"Mujer","colors":["#b58a54","#98642e","#171717"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-se-leopard-zapatillas-mujer-XOevZdXR/JA5714-900","Envío estándar gratis",["36","38","38.5","39","40","42","43","44","44.5"]]]},
  {"sku":"IX5100-500","title":"SE Velvet · Barely Grape / Plata metalizado","group":"Mujer","colors":["#d7c6db","#d4d4d7"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-se-velvet-zapatillas-mujer-v0ot8Z6a/IX5100-500","Envío estándar gratis",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46"]]]},
  {"sku":"IQ0135-100","title":"SE Shagreen · Sail / Sail","group":"Mujer","colors":["#f0ebe1","#dbd5c9"],"shops":[["Nike","NI",139.99,"https://www.nike.com/es/t/air-force-1-07-se-zapatillas-mujer-v0ot8Z6a/IQ0135-100","Envío estándar gratis",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5"]]]},
  {"sku":"IV6028-100","title":"LV8 · Blanco / Negro / Reflect Silver","group":"Hombre","colors":["#f0efea","#222222","#b9bec3"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-lv8-zapatillas-hombre-CcXoUHU9/IV6028-100","Envío estándar gratis · Excluido de promociones",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","45.5","46","47","47.5","48.5","49.5"]]]},
- {"sku":"IM5751-200","title":"LV8 · Beige","group":"Hombre","colors":["#d0bea6","#b19a82"],"shops":[["Privalia","PR",59.99,"https://es.privalia.com/gr/product/915078/104919439","Precio socio · Envío por confirmar",["39","48.5","49.5"],"2026-12-23T06:00:00+01:00"],["11teamsports","11",83.9,"https://11teamsports.es/p/nike-air-force-1-07-lv8-sneaker-im5751-200","Envío gratis desde 75 €",["39","40","43","44","44.5"]]]},
+ {"sku":"IM5751-200","title":"LV8 · Beige","group":"Hombre","colors":["#d0bea6","#b19a82"],"shops":[["Privalia","PR",59.99,"https://es.privalia.com/gr/product/915078/104919439","Precio socio · Envío por confirmar",["39","48.5","49.5"],"2026-12-23T06:00:00+01:00"],["11teamsports","11",83.9,"https://11teamsports.es/p/nike-air-force-1-07-lv8-sneaker-im5751-200","Envío gratis desde 75 €",["39","40","43","44","44.5"],"2026-12-23T19:00:00Z"]]},
  {"sku":"IR2429-100","title":"SE Premium+ · Pale Ivory / Metallic Gold","group":"Mujer","colors":["#e9dfcc","#ac8c51"],"shops":[["AFEW STORE","AF",139.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-se-premium-pale-ivory-pale-ivory-metallic-gold","Envío estándar a España: 8,99 €",["36.5","37.5","38","38.5","39","40","40.5"]]]},
  ...[{"sku":"HF1939-100","title":"LV8 · Blanco / Sea Glass","group":"Hombre","colors":["#f0f2e7","#5f755e"],"shops":[["NOIRFONCE","NF",53.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-hf1939-100","Envío GLS a Península: 3,90 €",["38.5"]]]},{"sku":"FJ4211-001","title":"Negro / Photon Dust / Blanco","group":"Hombre","colors":["#202022","#b8b8b8"],"shops":[["NOIRFONCE","NF",82.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-fj4211-001","Envío estándar gratis en Península",["45.5"]]]},{"sku":"FD9748-001","title":"Light Smoke Grey / Midnight Navy","group":"Mujer","colors":["#bbbdc1","#242b43"],"shops":[["NOIRFONCE","NF",79.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-fd9748-001","Envío GLS a Península: 3,90 €",["36"]]]},{"sku":"DQ7582-101","title":"SE · Sail / Malachite / Metallic Gold","group":"Mujer","colors":["#f6efe3","#156e50","#c4a058"],"shops":[["NOIRFONCE","NF",53.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-se-dq7582-101","Envío GLS a Península: 3,90 €",["35.5"]]]}],
  {"sku":"FJ4146-100","title":"Blanco / Light Smoke Grey","group":"Hombre","colors":["#f8f6f1","#bfc1c4"],"shops":[]},
@@ -624,7 +593,7 @@ const catalog=[
  {"sku":"II9807-200","title":"LV8 · Marrón","group":"Hombre","colors":["#85634a","#b48d61"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919373","Precio socio · Envío por confirmar",["38.5","40"],"2026-12-23T06:00:00+01:00"]]},
  {"sku":"IU5604-201","title":"LV8 · Beige · Ante y malla","group":"Hombre","colors":["#b5a28a","#d7cdbf"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-109132","Envío estándar gratis desde 85 €",["41","42","42.5","43","44","44.5","45","46"]]]},
  {"sku":"IR3544-700","title":"LV8 · Beige","group":"Hombre","colors":["#c7af91","#e6dac6"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-109044","Envío estándar gratis desde 85 €",["41","42","42.5","43","44","44.5","45","46"]]]},
- {"sku":"HQ2037-101","title":"LV8 · Marrón / Sail","group":"Hombre","colors":["#755343","#efe9dc"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-marron-105575","Precio sin código",["40","41","42","42.5","43","44"]],["11teamsports","11",89.99,"https://11teamsports.es/p/nike-air-force-1-07-lv8-sneaker-hq2037-101","Envío gratis desde 75 €",["47.5"]]]},
+ {"sku":"HQ2037-101","title":"LV8 · Marrón / Sail","group":"Hombre","colors":["#755343","#efe9dc"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-marron-105575","Precio sin código",["40","41","42","42.5","43","44"]],["11teamsports","11",89.99,"https://11teamsports.es/p/nike-air-force-1-07-lv8-sneaker-hq2037-101","Envío gratis desde 75 €",["47.5"],"2026-12-23T19:00:00Z"]]},
  {"sku":"IM5752-600","title":"LV8 Sport · University Red","group":"Hombre","colors":["#b81e31"],"shops":[["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-lv8-sport-im5752-600","Envío estándar gratis en Península",["40"]]]},
  {"sku":"IO1914-235","title":"Mosswood Brown","group":"Mujer","colors":["#675445"],"shops":[["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-io1914-235","Envío GLS a Península: 3,90 €",["36.5","37.5","38"]],["Privalia","PR",52.99,"https://es.privalia.com/gr/product/899549/105937946","Precio socio · Envío por confirmar",["35.5"],"2026-12-23T13:06:00Z"]]},
  {"sku":"FB3355-200","title":"Cacao Wow / Hemp / Sail","group":"Hombre","colors":["#584234","#c0a789","#eee4ce"],"shops":[["NOIRFONCE","NF",62.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-fb3355-200","Envío GLS a Península: 3,90 €",["38.5"]]]},
@@ -678,7 +647,7 @@ const catalog=[
  {"sku":"IX5099-001","title":"SE SFF · Ghost / Football Grey","group":"Mujer","colors":["#d2d7e3","#bfc6d7","#ecedf2"],"shops":[["NOIRFONCE","NF",95.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-se-sff-w-ix5099-001","Envío estándar gratis en Península",["36","36.5","39"]]]},
  {"sku":"IV3416-006","title":"Tech Essential · Grey Fog / Platinum","group":"Hombre","colors":["#a6a8ac","#dfdcda","#d74144"],"shops":[["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-tech-ess-iv3416-006","Envío estándar gratis en Península",["38.5","40","45.5"]]]},
  {"sku":"IV3416-301","title":"Tech Essential · Tarp Green","group":"Hombre","colors":["#57654d"],"shops":[["NOIRFONCE","NF",105.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-tech-ess-iv3416-301","Envío estándar gratis en Península",["38.5","40","47.5"]]]},
- {"sku":"IV6822-399","title":"LX Icon · Green Apple","group":"Unisex","colors":["#659544"],"shops":[["AFEW STORE","AF",123.99,"https://en.afew-store.com/products/nike-air-force-1-07-lx-green-apple-green-apple-chlorophyll","Envío estándar a España: 8,99 €",["42","42.5","44.5"]],["NOIRFONCE","NF",116.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-lx-iv6822-399","Envío estándar gratis en Península",["36","45"]]]},
+ {"sku":"IV6822-399","title":"LX Icon · Green Apple","group":"Unisex","colors":["#659544"],"shops":[["AFEW STORE","AF",123.99,"https://en.afew-store.com/products/nike-air-force-1-07-lx-green-apple-green-apple-chlorophyll","Envío estándar a España: 8,99 €",["42","42.5"]],["NOIRFONCE","NF",116.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-lx-iv6822-399","Envío estándar gratis en Península",["36","45"]]]},
  {"sku":"FQ8714-004","title":"LV8 · Black Gum","group":"Hombre","colors":["#262524","#b88358"],"shops":[["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-107-lv8-fq8714-004","Envío GLS a Península: 3,90 €",["38.5"]]]},
  {"sku":"FJ4146-114","title":"Blanco / Smokey Blue","group":"Hombre","colors":["#f3f2ec","#78909e"],"shops":[["Ekinsport","EK",107.99,"https://www.ekinsport.com/es/air-force-1-07-white-smokey-blue-ni-fj4146-114","Envío estándar gratis para pedidos superiores a 60 €",["46","47"]]]},
  {"sku":"IU5604-300","title":"LV8 · Verde · Ante y malla","group":"Hombre","colors":["#687361","#d5d5c8"],"shops":[["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-verde-109133","Envío estándar gratis desde 85 €",["41","42","42.5","43","44","44.5","45","46"]]]},
@@ -687,7 +656,7 @@ const catalog=[
  {"sku":"IR1981-100","title":"White Croc · Blanco","group":"Hombre","colors":["#f2eee7"],"shops":[["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-white-croc-ir1981-100","Envío estándar gratis en Península",["40"]]]},
  {"sku":"IQ5228-100","title":"LV8 · Blanco / Plata metalizado","group":"Hombre","colors":["#f3f0e9","#b8b8ba"],"shops":[["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-iq5228-100","Envío estándar gratis en Península",["46"]]]},
  {"sku":"CJ9179-200","title":"WB · Flax / Marrón trigo","group":"Hombre","colors":["#b79057","#a57a49"],"shops":[["AFEW STORE","AF",107.99,"https://en.afew-store.com/products/nike-air-force-1-07-wb-flax-wheat-gumlight-brown-black","Envío estándar a España: 8,99 €",["41","42","42.5","43","44","44.5","45.5","46","47","47.5","48.5"]],["Ekinsport","EK",107.99,"https://www.ekinsport.com/es/air-force-1-07-wb-flax-wheat-gum-light-brown-black-ni-cj9179-200","Envío estándar gratis",["40","41","42","42.5","43","44","45","45.5","46","47.5","48.5","49.5","50.5"]]]},
- {"sku":"IO9803-200","title":"Realtree · Rattan / Seal Brown","group":"Hombre","colors":["#bda382","#594936"],"shops":[["NOIRFONCE","NF",119.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-io9803-200","Envío estándar gratis en Península",["41","42","42.5","43"]]]},
+ {"sku":"IO9803-200","title":"Realtree · Rattan / Seal Brown","group":"Hombre","colors":["#bda382","#594936"],"shops":[["NOIRFONCE","NF",119.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-io9803-200","Envío estándar gratis en Península",["41","42","43"]]]},
  {"sku":"IW2353-001","title":"LE · Family Reunion Air Soul","group":"Hombre","colors":["#2c2525","#883e3c"],"shops":[["NOIRFONCE","NF",115.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-le-iw2353-001","Envío estándar gratis en Península",["40","41","42","42.5","43","44","44.5","45","45.5","46","47.5"]],["AFEW STORE","AF",117.99,"https://en.afew-store.com/products/nike-air-force-1-07-le-black-black-black-cinnamon","Envío estándar a España: 8,99 €",["43","44","44.5","45","45.5","46","48.5"]]]},
  {"sku":"HQ2037-100","title":"LV8 · Blanco / Azul Royal","group":"Hombre","colors":["#f3f2ec","#234282"],"shops":[["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-lv8-white-deep-royal-blue-ni-hq2037-100","Envío estándar gratis en Península · No acumulable con códigos",["45","49.5"]],["Basketball Emotion","BE",83.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-lv8-white-deep-royal-blue","Envío gratis a Península desde 60 €",["45","47.5","48.5","49.5"]]]},
  {"sku":"II7630-001","title":"LV8 · Antracita / Blanco / Naranja","group":"Mujer","colors":["#2c2d31","#eae7df","#c96b32"],"shops":[["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ii7630-001","Envío estándar gratis en Península",["36","36.5","38","40"]]]},
