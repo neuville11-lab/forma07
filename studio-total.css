@@ -50,9 +50,9 @@
 
 /* Normalize the visible subject in a stable frame without stretching the image. */
 @supports (width:1cqw) and (height:1cqh){
- .shoe-frame{position:relative;container-type:size;overflow:hidden;--shoe-fit-width:79cqw;--shoe-fit-height:78cqh}
- .shoe-frame.studio-thumb,.shoe-frame.angle-link{--shoe-fit-height:74cqh}
- .shoe-frame.catalog-real-cover{--shoe-fit-height:77cqh}
+ .shoe-frame{position:relative;container-type:size;overflow:hidden;--shoe-fit-width:95cqw;--shoe-fit-height:93cqh}
+ .shoe-frame.studio-thumb,.shoe-frame.angle-link{--shoe-fit-height:91cqh}
+ .shoe-frame.catalog-real-cover{--shoe-fit-height:93cqh}
  .studio-front .shoe-frame>img,.shoe-frame.catalog-real-cover>img,.shoe-frame.choice-picture>img{
   position:absolute;inset:auto;left:50%;top:50%;
   width:min(calc(var(--subject-width) * var(--shoe-fit-width)),calc(var(--subject-height) * var(--shoe-fit-height)));
