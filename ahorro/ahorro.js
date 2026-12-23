@@ -77,11 +77,13 @@ function couponRow(item,price,ctx,quoted){
  if(item.min)left.append(node("small","Pedido desde "+euro(item.min)));
  if(item.sku&&!validPrice(price))left.append(node("small","Ref. "+item.sku));
  if(item.method&&!item.code)left.append(node("small",item.method));
+ if(item.until&&Number.isFinite(Date.parse(item.until)))left.append(node("small","Hasta "+new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"}).format(new Date(item.until))));
  const right=node("div",null,"promo-amount");
  if(q){
   if(q.shippingFree)right.append(node("strong","Envío 0 €"));
   else right.append(node("strong","−"+euro(q.discount)));
-  right.append(node("small",q.shippingFree?"Total estimado con socio":"Pagarías si se aplica"),node("b",totalLabel(q.merch,q.shipping)));
+  right.append(node("small",q.shippingFree?"Total estimado con promoción":"Pagarías si se aplica"),node("b",totalLabel(q.merch,q.shipping)));
+  if(!q.shippingFree)right.append(node("small","Producto "+euro(q.merch)+" · "+(q.shipping.kind==="unknown"?"envío por confirmar":(q.shipping.kind==="minimum"?"envío desde ":"envío ")+euro(q.shipping.amount))));
  }else right.append(node("strong",item.min&&validPrice(price)&&price<item.min?"No alcanza el mínimo":item.flag||"Por confirmar"));
  top.append(left,right);box.append(top,more(item,price));return box;
 }
