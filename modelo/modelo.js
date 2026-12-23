@@ -97,7 +97,13 @@
   img.src=photo;show('model-photo',true);
  }else show('photo-unavailable',true);
  const count=new Set(m.offers.map(o=>o[0])).size;
- text('model-stock',count?'Consulta '+count+(count===1?' tienda':' tiendas')+' en el comparador, con precios y tallas disponibles según la última revisión.':'Ahora mismo no hay ofertas vigentes publicadas para esta referencia. Puedes volver a consultar su disponibilidad en el comparador.');
- $('model-compare').href='../?'+new URLSearchParams({sku}).toString()+'#precios';
+ const prices=m.offers.map(o=>o[2]).filter(p=>Number.isFinite(p)&&p>0);
+ const min=prices.length?Math.min(...prices):null;
+ const priceLabel=min===null?'Consultar disponibilidad':'Desde '+new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(min);
+ text('model-stock',min!==null?'Precio del producto, sin envío. Consulta '+count+(count===1?' tienda':' tiendas')+' en el comparador y confirma tu talla.':'Ahora mismo no hay precios vigentes publicados para esta referencia. Puedes volver a consultar su disponibilidad en el comparador.');
+ const compare=$('model-compare');
+ compare.href='../?'+new URLSearchParams({sku}).toString()+'#precios';
+ compare.textContent=priceLabel+' →';
+ compare.setAttribute('aria-label',priceLabel+'. Ver precios y tallas de '+title+' ('+sku+').');
  show('model-article',true);
 })();

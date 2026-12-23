@@ -16,6 +16,9 @@ for(const m of models){
  assert.equal(elements.get('model-title').textContent,m.title);
  assert.equal(elements.get('model-article').hidden,false);
  assert.equal(elements.get('model-compare').href,'../?sku='+m.sku+'#precios');
+ const prices=m.offers.map(o=>o[2]).filter(p=>Number.isFinite(p)&&p>0);
+ const expected=prices.length?'Desde '+new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(Math.min(...prices)):'Consultar disponibilidad';
+ assert.equal(elements.get('model-compare').textContent,expected+' →');
  assert(d.title.includes(m.sku));if(!m.offers.some(o=>o[0]==='SNIPES'))assert(!/snipes\.com/i.test(elements.get('photo-source')?.href||''));
  assert(elements.get('model-lead').textContent.length>40);
  assert(elements.get('model-style').textContent.length>45);
