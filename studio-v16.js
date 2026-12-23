@@ -66,7 +66,7 @@ const shopAdditions={
   ],
   "CT2302-100": [
     ["Unoporciento","1%",96.3,"https://unoporciento.es/977-928-zapatillas-nike-air-force-1-07-blanco-negro.html","Envío gratis a Península",["44","44.5"]],
-    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100?productId=246728&color-id=507&size-id=10828","Envío estándar gratis en Península · Oferta no acumulable",["42"]],
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100?productId=246728&color-id=507&size-id=10828","Envío estándar gratis en Península · Oferta no acumulable",["42","43"]],
     ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["39","40.5","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
     ["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ct2302-100","Tallas vistas: 38,5 / 39 / 40 / 40,5 / 45,5 / 46 / 47,5",["38.5","39","40","40.5","45.5","46","47.5"]],
     [
@@ -220,7 +220,7 @@ const archiveModels=[
     "shops": [
     ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-dd8959-100","Envío gratis desde 75 €",["35.5","36.5","37.5","38","40","40.5","41","44.5"]],
     ["AFEW STORE","AF",89.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-white-white-white-white","Envío estándar a España: 8,99 €",["36.5","37.5","38.5"]],
-    ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246796&color-id=507&size-id=10929","Envío estándar gratis",["36","36.5","42.5","44.5"]],
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246804&color-id=507&size-id=10937","Envío estándar gratis en Península",["41"]],["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246796&color-id=507&size-id=10929","Envío estándar gratis",["36","36.5","42.5","44.5"]],
       ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-se-zapatillas-mujer-hbLYXYJ4/DD8959-100","Envío estándar gratis · Excluido de promociones",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]
     ]
   },
