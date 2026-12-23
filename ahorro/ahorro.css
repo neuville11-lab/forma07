@@ -82,3 +82,33 @@
 .saving-fold .saving-entry{border:0;border-top:1px solid #ebefea;border-radius:0 0 8px 8px}
 .saving-provider-heading{display:flex;align-items:center;gap:.5rem}
 @media(max-width:385px){.cashback-line>summary{grid-template-columns:32px minmax(0,1fr) max-content 8px;gap:.36rem;padding-inline:.37rem}.cashback-logo{width:32px;height:32px}.cashback-name strong,.cashback-value strong{font-size:.87rem}}
+
+/* The actual comparison must be visible without expanding a drawer. */
+.offer-saving-visible{padding:.75rem .8rem;background:#fbfdf8;border:1px solid #d5e4d8;border-radius:12px;min-width:0}
+.saving-main-heading,.promo-section-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.22rem .6rem;color:#1b4134}
+.saving-main-heading>strong{font-size:.92rem;letter-spacing:-.01em}
+.saving-main-heading>small,.promo-section-heading>small{font-size:.72rem;color:#61766d;font-weight:650}
+.promo-section-heading>strong{font-size:.87rem;font-weight:800}
+.promo-line{background:#fff;border:1px solid #dfe8df;border-radius:10px;overflow:hidden;padding:.6rem .65rem;min-width:0}
+.promo-line-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.5rem;align-items:start}
+.promo-identity,.promo-amount{display:grid;gap:.17rem;line-height:1.25;min-width:0}
+.promo-identity>.saving-chip{justify-self:start;white-space:normal;max-width:100%}
+.promo-identity>strong{font-size:.88rem;color:#143a2f;overflow-wrap:anywhere}
+.promo-identity small,.promo-amount small{font-size:.72rem;color:#536b60}
+.promo-code{width:max-content;max-width:100%;overflow-wrap:anywhere;border:1px dashed #7ea58e;padding:.12rem .4rem;border-radius:4px;background:#eff8ed;font-size:.81rem;font-weight:800;color:#124330}
+.promo-amount{text-align:right;font-variant-numeric:tabular-nums;color:#28533b}
+.promo-amount>strong{font-size:clamp(.85rem,3vw,1.1rem);overflow-wrap:anywhere}
+.promo-amount>b{font-size:clamp(1.02rem,3.8vw,1.36rem);letter-spacing:-.03em;color:#1b653e;overflow-wrap:anywhere}
+.promo-line .saving-fold,.cashback-expanded .saving-fold{background:transparent;border:0;border-top:1px solid #ebefea;border-radius:0;margin-top:.35rem}
+.promo-line .saving-fold>summary,.cashback-expanded .saving-fold>summary{padding:.24rem 0 0;font-size:.73rem;font-weight:650}
+.promo-line .saving-fold .saving-entry,.cashback-expanded .saving-fold .saving-entry{padding:.3rem 0;background:transparent;border:0}
+.cashback-expanded{padding:.55rem .65rem;min-width:0}
+.cashback-line-head{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,max-content);gap:.42rem;align-items:center}
+.cashback-name strong,.cashback-value strong{overflow-wrap:anywhere}
+.cashback-prices{display:grid;gap:.32rem;margin-top:.45rem}
+.cashback-price-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.2rem .55rem;padding:.45rem .5rem;background:#edf5ee;border-radius:7px;color:#24513a}
+.cashback-price-row>span{font-size:.76rem;flex:1 1 7rem}
+.cashback-price-row>strong{font-size:1.14rem;color:#145333;letter-spacing:-.02em;overflow-wrap:anywhere}
+.cashback-expanded .saving-note{font-size:.72rem;line-height:1.32;margin:.35rem 0 .1rem}
+.no-promo{margin:.05rem 0;font-size:.76rem}
+@media(max-width:375px){.offer-saving-visible{padding:.55rem}.promo-line-main{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}.cashback-line-head{grid-template-columns:30px minmax(0,1fr) minmax(0,5rem)}.cashback-logo{width:30px;height:30px}.cashback-expanded{padding:.42rem}.promo-line{padding:.5rem}}
