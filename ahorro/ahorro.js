@@ -155,6 +155,20 @@ function offer(merchant,sku,price,ctx){
 }
 globalThis.FORMA07_SAVINGS={offer};
 const byId=id=>document.getElementById(id);
+function guideRows(name){
+ const grouped=new Map();
+ for(const entry of rows(name)){
+  const key=[entry.tag,entry.title,entry.code||"",entry.brand||""].join("|"),old=grouped.get(key);
+  if(!old)grouped.set(key,{...entry,_refs:entry.sku?[entry.sku]:[]});
+  else if(entry.sku)old._refs.push(entry.sku);
+ }
+ return [...grouped.values()].map(item=>{
+  if(item._refs.length>1){item.detail+=(item.detail?" ":"")+"Referencias comprobadas ("+item._refs.length+"): "+item._refs.join(", ")+".";
+   delete item.sku;
+  }
+  delete item._refs;return item;
+ });
+}
 function guide(){
  const target=byId("saving-merchants");if(!target)return;
  const provider=byId("saving-providers");
@@ -172,7 +186,7 @@ function guide(){
  function draw(){
   target.replaceChildren();
   const names=selector.value?[selector.value]:shops;
-  for(const name of names){const b=node("section",null,"saving-merchant");b.append(node("h3",name));const entries=rows(name);if(entries.length)b.append(grouped(entries));else b.append(node("p","Sin descuento adicional comprobado para los pares del catálogo.","saving-note"));target.append(b);}
+  for(const name of names){const b=node("section",null,"saving-merchant");b.append(node("h3",name));const entries=guideRows(name);if(entries.length)b.append(grouped(entries));else b.append(node("p","Sin descuento adicional comprobado para los pares del catálogo.","saving-note"));target.append(b);}
  }
  selector.addEventListener("change",draw);draw();
 }
