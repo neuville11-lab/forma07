@@ -1,128 +1,156 @@
-
-(()=>{"use strict";
+(()=>{
+"use strict";
 const d=globalThis.FORMA07_SAVING_DATA;
 if(!d)return;
-const kinds={caja:"En caja",posible:"Descuento posible",cashback:"Cashback posterior",saldo:"Vale futuro",limite:"Sin aplicar"};
+const kinds={caja:"Descuento en caja",posible:"Oferta condicionada",cashback:"Cashback posterior",saldo:"Vale futuro",limite:"Sin aplicar"};
 const node=(tag,text,cls)=>{const a=document.createElement(tag);if(text!=null)a.textContent=text;if(cls)a.className=cls;return a;};
-const link=(text,url)=>{const a=node("a",text);a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;};
+const link=(text,url)=>{const a=node("a",text);try{const u=new URL(url);if(u.protocol==="https:"&&!u.username&&!u.password)a.href=u.href;}catch{}a.target="_blank";a.rel="noopener noreferrer";return a;};
 const euro=n=>new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"}).format(n);
-function current(e){return (!e.until||Date.now()<Date.parse(e.until))&&(!e.reviewAfter||Date.now()<Date.parse(e.reviewAfter));}
-function rows(merchant,sku){return (d.shops[merchant]||[]).filter(e=>current(e)&&(!e.sku||sku===undefined||e.sku===sku));}
-const cents=n=>Math.round(n*100)/100;
+const cents=n=>Math.round((n+Number.EPSILON)*100)/100;
 const percent=n=>new Intl.NumberFormat("es-ES",{style:"percent",maximumFractionDigits:2}).format(n/100);
+const validPrice=p=>Number.isFinite(p)&&p>0;
+const current=(e,now=Date.now())=>[e.until,e.reviewAfter].every(t=>!t||(Number.isFinite(Date.parse(t))&&now<Date.parse(t)));
+const calcAllowed=e=>e.eligibility==="confirmed"||e.eligibility==="conditional";
+function rows(merchant,sku){return (d.shops[merchant]||[]).filter(e=>current(e)&&(!e.sku||!sku||e.sku===sku)&&(!Array.isArray(e.skus)||!sku||e.skus.includes(sku))&&(!e.excludedSkus||!sku||!e.excludedSkus.includes(sku)));}
 const logoFiles={"ShopBuddies":"shopbuddies",CashbackXL:"cashbackxl",Rakuten:"rakuten",TopCashback:"topcashback",Beruby:"beruby",BestPrice:"bestprice",Widilo:"widilo",iGraal:"igraal"};
 const logoRoot=new URL("logos/",document.currentScript.src);
 function logo(brand){
  const base=node("span",null,"cashback-logo");base.setAttribute("aria-hidden","true");
- if(!logoFiles[brand])return base;
- const img=node("img");img.alt="";img.width=36;img.height=36;img.decoding="async";
- img.addEventListener("error",()=>{img.remove();base.textContent=brand.slice(0,1);},{once:true});
- img.src=new URL(logoFiles[brand]+".png",logoRoot).href;base.append(img);return base;
+ if(!logoFiles[brand]){base.textContent=(brand||"C").slice(0,1);return base;}
+ const img=node("img");img.alt="";img.width=36;img.height=36;img.decoding="async";img.addEventListener("error",()=>{img.remove();base.textContent=brand.slice(0,1);},{once:true});img.src=new URL(logoFiles[brand]+".png",logoRoot).href;base.append(img);return base;
 }
 const brandOf=e=>e.brand||Object.keys(logoFiles).find(name=>e.title.startsWith(name+" · "));
-function estimate(item,price){
- if(!Number.isFinite(price)||price<=0||(item.min&&price<item.min))return null;
- const box=node("div",null,"saving-estimate");
- const metric=(label,value)=>{const a=node("div");a.append(node("span",label),node("strong",euro(value)));box.append(a);};
- if(item.shippingFree){metric("Total estimado con FLX y envío estándar",price);return box;}
- const c=item.calc;if(!c)return null;
- if(c.rates){
-  for(const {rate,label} of c.rates){
-   const cashback=cents(price/1.21*rate/100);
-   metric(label+" · podrías recuperar",cashback);
-   metric(label+" · coste tras cashback",cents(price-cashback));
+const unknown={kind:"unknown",amount:null};
+function shipAt(ctx,p){
+ const q=ctx?.delivery?.(p);
+ return q&&["exact","minimum"].includes(q.kind)&&Number.isFinite(q.amount)&&q.amount>=0?q:unknown;
+}
+function totalLabel(merch,shipping){
+ if(!validPrice(merch)&&merch!==0)return "Sin calcular";
+ if(shipping.kind==="exact")return euro(cents(merch+shipping.amount));
+ if(shipping.kind==="minimum")return "Desde "+euro(cents(merch+shipping.amount));
+ return euro(merch)+" + envío por confirmar";
+}
+function couponQuote(item,price,ctx,now=Date.now()){
+ if(!current(item,now)||!calcAllowed(item)||!validPrice(price)||ctx?.online===false||item.min&&price<item.min)return null;
+ if(item.requiresFullPrice&&!ctx?.fullPrice||Number.isFinite(item.exactPrice)&&Math.abs(price-item.exactPrice)>.001)return null;
+ if(item.shippingFree)return {merch:price,discount:0,shipping:{kind:"exact",amount:0},shippingFree:true};
+ const c=item.calc;if(!c||(!Number.isFinite(c.fixed)&&!Number.isFinite(c.percent)))return null;
+ const discount=cents(Math.min(Number.isFinite(c.fixed)?c.fixed:price*c.percent/100,Number.isFinite(c.cap)?c.cap:Infinity));
+ if(discount<=0||discount>=price)return null;
+ const merch=cents(price-discount);
+ return {merch,discount,shipping:item.memberShippingFree?{kind:"exact",amount:0}:shipAt(ctx,merch),shippingFree:false};
+}
+function cashQuote(item,rate,price,ctx,coupon=null,now=Date.now()){
+ if(!current(item,now)||!calcAllowed(item)||!validPrice(price)||ctx?.online===false||!Number.isFinite(rate)||rate<=0||rate>=100||item.requiresFullPrice&&!ctx?.fullPrice||Number.isFinite(item.exactPrice)&&Math.abs(price-item.exactPrice)>.001)return null;
+ if(item.calc?.base!=="netVat"&&item.calc?.base!=="gross")return null;
+ if(coupon&&(!coupon.item.id||!(item.combineCoupons||[]).includes(coupon.item.id)))return null;
+ const merch=coupon?.quote.merch??price;
+ if(item.min&&merch<item.min)return null;
+ const base=item.calc.base==="netVat"?merch/1.21:merch;
+ const back=cents(Math.min(base*rate/100,Number.isFinite(item.calc.cap)?item.calc.cap:Infinity));
+ const shipping=coupon?.quote.shipping??shipAt(ctx,merch);
+ return {merch,back,shipping,net:cents(merch-back),label:totalLabel(cents(merch-back),shipping)};
+}
+// Pure calculation surface for regression and future maintenance.
+globalThis.FORMA07_SAVING_MATH={couponQuote,cashQuote,totalLabel,current};
+function info(item,price){
+ const detail=node("div",null,"saving-entry");
+ detail.append(node("p",item.detail||"Consulta las condiciones antes de comprar."));
+ if(item.min&&validPrice(price)&&price<item.min)detail.append(node("p","El precio publicado de este par no alcanza el mínimo de "+euro(item.min)+".","saving-note"));
+ if(item.until)detail.append(node("p","Hasta "+new Intl.DateTimeFormat("es-ES",{dateStyle:"medium",timeZone:"Europe/Madrid"}).format(new Date(item.until))+".","saving-note"));
+ if(item.checkedAt)detail.append(node("p","Comprobado: "+item.checkedAt.slice(0,10).split("-").reverse().join("/"),"saving-note"));
+ if(item.href)detail.append(link("Ver condiciones ↗",item.href));
+ return detail;
+}
+function more(item,price){
+ const details=node("details",null,"saving-fold");
+ details.append(node("summary","Condiciones y fuente"),info(item,price));return details;
+}
+function shortChip(text,kind){return node("span",text,"saving-chip saving-"+kind);}
+function couponRow(item,price,ctx,quoted){
+ const q=quoted,box=node("article",null,"promo-line");
+ const top=node("div",null,"promo-line-main");
+ const left=node("div",null,"promo-identity");
+ left.append(shortChip(item.eligibility==="confirmed"?"Condiciones verificadas":item.eligibility==="conditional"?"Sujeto a condiciones":kinds[item.tag],item.tag),node("strong",item.short||item.title));
+ if(item.code)left.append(node("code",item.code,"promo-code"));
+ if(item.min)left.append(node("small","Pedido desde "+euro(item.min)));
+ if(item.sku&&!validPrice(price))left.append(node("small","Ref. "+item.sku));
+ if(item.method&&!item.code)left.append(node("small",item.method));
+ const right=node("div",null,"promo-amount");
+ if(q){
+  if(q.shippingFree)right.append(node("strong","Envío 0 €"));
+  else right.append(node("strong","−"+euro(q.discount)));
+  right.append(node("small",q.shippingFree?"Total estimado con socio":"Pagarías si se aplica"),node("b",totalLabel(q.merch,q.shipping)));
+ }else right.append(node("strong",item.min&&validPrice(price)&&price<item.min?"No alcanza el mínimo":item.flag||"Por confirmar"));
+ top.append(left,right);box.append(top,more(item,price));return box;
+}
+function cashRow(item,price,ctx,couponQuotes){
+ const brand=brandOf(item)||"Cashback",rates=item.calc?.rates||[];
+ const alternatives=[];
+ for(const entry of rates){
+  if(entry.requiresFullPrice&&!ctx?.fullPrice)continue;
+  const standalone=cashQuote(item,entry.rate,price,ctx);
+  if(standalone)alternatives.push({entry,q:standalone,coupon:null});
+  for(const coupon of couponQuotes){
+   const q=cashQuote(item,entry.rate,price,ctx,coupon);
+   if(q)alternatives.push({entry,q,coupon});
   }
-  box.append(node("small","Estimación sin IVA ni portes en la base. El portal debe validar la compra."));
-  return box;
  }
- const discount=c.fixed??cents(price*c.percent/100);
- if(discount>=price)return null;
- metric("Producto si la cesta aplica el descuento",cents(price-discount));
- box.append(node("small","Estimación sin portes. No se aplica al precio anunciado ni se suma a otros cupones o cashback."));
- return box;
+ alternatives.sort((a,b)=>a.q.net+(a.q.shipping.amount??Infinity)-b.q.net-(b.q.shipping.amount??Infinity)||b.q.back-a.q.back);
+ const card=node("article",null,"cashback-line cashback-expanded");
+ const top=node("div",null,"cashback-line-head"),identity=node("div",null,"cashback-name"),amount=node("div",null,"cashback-value");
+ const best=alternatives[0];
+ identity.append(node("strong",brand),node("small",item.flag||item.title));
+ if(best){amount.append(node("strong",percent(best.entry.rate)),node("small","−"+euro(best.q.back)+" después"));}
+ else amount.append(node("strong",item.rateLabel||item.flag||"Consultar"),node("small","No descontado"));
+ top.append(logo(brand),identity,amount);card.append(top);
+ if(best){
+  const list=node("div",null,"cashback-prices");
+  for(const {entry,q,coupon} of alternatives){
+   const row=node("div",null,"cashback-price-row");
+   const label=coupon?"Cupón "+(coupon.item.code||coupon.item.short||coupon.item.title)+" + cashback":"Sin sumar cupón";
+   row.append(node("span",entry.label?entry.label+" · "+label:label),node("strong",q.label));
+   list.append(row);
+  }
+  card.append(list,node("p",item.calc.base==="netVat"?"Base: producto sin IVA ni envío. Estimación si el portal valida la compra.":"Base: producto con IVA, sin envío. Estimación si el portal valida la compra.","saving-note"));
+ }else if(rates.length)card.append(node("p","No calculamos el coste: falta confirmar base, elegibilidad o condición.","saving-note"));
+ card.append(more(item,price));return card;
 }
-function row(item,price){
- const card=node("article",null,"saving-entry");
- const a=node("div",null,"saving-entry-header");
- a.append(node("span",item.flag||kinds[item.tag],"saving-chip saving-"+(item.flag?"limite":item.tag)),node("strong",item.brand?item.brand+" · "+item.title:item.title));
- card.append(a,node("p",item.detail));
- if(item.min&&Number.isFinite(price)&&price<item.min)card.append(node("p","El precio publicado de este par no alcanza el mínimo de "+euro(item.min)+".","saving-note"));
- if(item.until)card.append(node("p","Hasta "+new Intl.DateTimeFormat("es-ES",{dateStyle:"medium",timeZone:"Europe/Madrid"}).format(new Date(item.until))+".","saving-note"));
- const scenario=estimate(item,price);if(scenario)card.append(scenario);
- card.append(link("Ver condiciones ↗",item.href));
- return card;
-}
-function cashRow(item,price){
- const brand=brandOf(item);
- const card=node("details",null,"cashback-line");
- const summary=node("summary"),identity=node("span",null,"cashback-name"),amount=node("span",null,"cashback-value");
- const rates=item.calc?.rates?.map(x=>x.rate)??[];
- const rateLabel=rates.length>1 ? percent(Math.min(...rates))+"–"+percent(Math.max(...rates)) :
-   rates.length===1 ? percent(rates[0]) : item.title.match(/(?:Hasta |hasta )?[0-9]+(?:,[0-9]+)?\s?%/)?.[0]??"";
- const short=brand==="BestPrice" ? "Nivel Negro · por verificar" :
-    item.flag || (brand==="CashbackXL"&&item.title.includes("para Nike") ? "Para Nike" :
-    rates.length>1 ? "Nuevo o habitual" : brand==="ShopBuddies" ? "Compra online" : "Cashback online");
- identity.append(node("strong",brand),node("small",short));
- const estimated=Number.isFinite(price)&&rates.length===1 ? cents(price/1.21*rates[0]/100) : null;
- if(estimated!==null){amount.append(node("strong",euro(estimated)),node("small",rateLabel+" cashback"));}
- else{amount.append(node("strong",rateLabel||"Consultar"));if(rateLabel)amount.append(node("small",item.flag?"No aplicado":"cashback"));}
- const toggle=node("span","", "cashback-chevron");toggle.setAttribute("aria-hidden","true");
- summary.append(logo(brand),identity,amount,toggle);
- const detail=node("div",null,"cashback-line-detail");
- detail.append(node("strong",item.title.replace(new RegExp("^"+brand+" · "), "")),node("p",item.detail));
- const scenario=estimate(item,price);
- if(scenario){
-  if(estimated!==null)detail.append(node("p","El producto quedaría en "+euro(cents(price-estimated))+" tras el reembolso, sin contar el envío.","saving-note"));
-  else detail.append(scenario);
- }
- detail.append(link("Ver condiciones ↗",item.href));
- card.append(summary,detail);return card;
-}
-function compactOfferRow(item,price){
- const fold=node("details",null,"saving-fold");
- const head=node("summary");
- head.append(node("span",kinds[item.tag],"saving-chip saving-"+item.tag),node("strong",item.short||item.title));
- const content=row(item,price);content.querySelector(".saving-entry-header")?.remove();fold.append(head,content);return fold;
-}
-function grouped(entries,price){
- const cashback=entries.filter(e=>e.tag==="cashback"&&brandOf(e));
- const known=cashback.filter(e=>e.rate).sort((a,b)=>b.rate-a.rate);
- const extra=cashback.filter(e=>!e.rate);
- const plain=entries.filter(e=>!cashback.includes(e));
+function grouped(entries,price,ctx){
  const list=node("div",null,"saving-entry-list");
- plain.forEach(e=>list.append(compactOfferRow(e,price)));
- if(known.length||extra.length){
+ const coupons=entries.filter(e=>e.tag==="caja"||e.tag==="posible");
+ const cashback=entries.filter(e=>e.tag==="cashback");
+ const notes=entries.filter(e=>!coupons.includes(e)&&!cashback.includes(e));
+ const couponQuotes=coupons.map(item=>({item,quote:couponQuote(item,price,ctx)})).filter(x=>x.quote);
+ if(coupons.length){
+  const heading=node("div",null,"promo-section-heading");heading.append(node("strong","Cupones y promociones"),node("small","Antes de pagar"));list.append(heading);
+  coupons.forEach(item=>list.append(couponRow(item,price,ctx,couponQuotes.find(x=>x.item===item)?.quote)));
+ }else if(validPrice(price))list.append(node("p","Sin cupón adicional comprobado para esta oferta.","saving-note no-promo"));
+ if(cashback.length){
   const block=node("section",null,"cashback-comparison");
-  block.append(node("strong","Cashback"),node("p","Elige un portal. Recuperas el dinero solo si valida la compra.","saving-note"));
-  if(known.length){
-   const ranked=node("ul",null,"cashback-ranked");
-   known.slice(0,3).forEach(e=>{const li=node("li");li.append(cashRow(e,price));ranked.append(li);});
-   block.append(ranked);
-  }
-  if(extra.length||known.length>3){
-   const other=node("details",null,"cashback-alternatives");
-   const hasBlack=extra.some(e=>e.brand==="BestPrice");
-   other.append(node("summary",hasBlack?"Más opciones, incluido BestPrice Negro":"Más opciones y condiciones"));
-   const rest=node("div",null,"saving-entry-list");
-   [...known.slice(3),...extra].forEach(e=>rest.append(cashRow(e,price)));other.append(rest);block.append(other);
-  }
+  const heading=node("div",null,"promo-section-heading");heading.append(node("strong","Cashback"),node("small","Precio efectivo estimado"));block.append(heading);
+  block.append(node("p","Elige un portal. El precio efectivo solo se consigue si valida la compra; los cupones se suman únicamente cuando está permitida su combinación.","saving-note"));
+  const ranking=cashback.slice().sort((a,b)=>{
+   const best=e=>Math.max(0,...(e.calc?.rates||[]).map(r=>cashQuote(e,r.rate,price,ctx)?.back||0));
+   return best(b)-best(a);
+  });
+  const primary=node("div",null,"cashback-ranked");
+  ranking.slice(0,3).forEach(item=>primary.append(cashRow(item,price,ctx,couponQuotes)));block.append(primary);
+  if(ranking.length>3){const rest=node("details",null,"cashback-alternatives");rest.append(node("summary","Más plataformas y condiciones"));const inner=node("div",null,"saving-entry-list");ranking.slice(3).forEach(item=>inner.append(cashRow(item,price,ctx,couponQuotes)));rest.append(inner);block.append(rest);}
   list.append(block);
+ }else if(validPrice(price))list.append(node("p","Sin cashback verificable para esta oferta.","saving-note no-promo"));
+ if(notes.length){
+  const other=node("details",null,"saving-fold");
+  other.append(node("summary","Exclusiones, vales y otras condiciones"),...notes.map(e=>{const box=node("div",null,"saving-entry");box.append(shortChip(kinds[e.tag],e.tag),node("strong",e.title),info(e,price));return box;}));
+  list.append(other);
  }
  return list;
 }
-function offer(merchant,sku,price){
- const entries=rows(merchant,sku);if(!entries.length)return null;
- const block=node("details",null,"offer-saving"),summary=node("summary"),main=node("span","Ahorro extra"),types=node("span",null,"saving-summary-types");
- const highlights=entries.filter(e=>e.short);
- if(entries.some(e=>e.tag==="cashback"&&brandOf(e))){
-  if(highlights[0])types.append(node("span",highlights[0].short,"saving-chip saving-"+highlights[0].tag));
-  types.append(node("span","Comparar cashback","saving-chip saving-cashback"));
- }
- else if(highlights.length)highlights.slice(0,2).forEach(e=>types.append(node("span",e.short,"saving-chip saving-"+e.tag)));
- else [...new Set(entries.map(e=>e.tag))].forEach(t=>types.append(node("span",kinds[t],"saving-chip saving-"+t)));
- summary.append(main,types);
- const list=grouped(entries,price);
- block.append(summary,list);
+function offer(merchant,sku,price,ctx){
+ const entries=rows(merchant,sku), block=node("section",null,"offer-saving offer-saving-visible");
+ const header=node("div",null,"saving-main-heading");header.append(node("strong","Ahorro adicional"),node("small",d.date?"Revisión "+d.date.split("-").reverse().join("/"):"Consulta condiciones"));block.append(header);
+ block.append(grouped(entries,price,ctx));
  return block;
 }
 globalThis.FORMA07_SAVINGS={offer};
@@ -130,27 +158,21 @@ const byId=id=>document.getElementById(id);
 function guide(){
  const target=byId("saving-merchants");if(!target)return;
  const provider=byId("saving-providers");
- for(const p of d.providers){
+ for(const p of d.providers||[]){
   const card=node("article",null,"saving-provider");
   const heading=node("h3",null,"saving-provider-heading");heading.append(logo(p.brand),node("span",p.brand));
-  card.append(heading,node("p",p.amount||"Sin cifra verificada","saving-bonus"),node("span",p.state,"saving-chip saving-saldo"),node("p",p.rule),link("Ver condiciones ↗",p.href));
+  card.append(heading,node("p",p.amount||"Sin cifra verificada","saving-bonus"),shortChip(p.state,"saldo"),node("p",p.rule),link("Ver condiciones ↗",p.href));
   if(p.provision)card.append(document.createTextNode(" · "),link("Cómo retirar ↗",p.provision));
   provider.append(card);
  }
  byId("saving-checked").textContent=new Intl.DateTimeFormat("es-ES",{dateStyle:"long",timeZone:"UTC"}).format(new Date(d.date+"T12:00:00Z"));
- const selector=byId("saving-store-filter"),shops=Object.keys(d.shops);
+ const selector=byId("saving-store-filter"),shops=Object.keys(d.shops).filter(n=>n!=="SNIPES");
  shops.forEach(name=>selector.add(new Option(name,name)));
  const requested=new URLSearchParams(location.search).get("tienda");if(shops.includes(requested))selector.value=requested;
  function draw(){
   target.replaceChildren();
   const names=selector.value?[selector.value]:shops;
-  for(const name of names){
-   const b=node("section",null,"saving-merchant"), heading=node("h3",name);
-   b.append(heading);const entries=rows(name);
-   if(entries.length)b.append(grouped(entries));
-   else b.append(node("p","Sin descuento adicional comprobado para los pares del catálogo.","saving-note"));
-   target.append(b);
-  }
+  for(const name of names){const b=node("section",null,"saving-merchant");b.append(node("h3",name));const entries=rows(name);if(entries.length)b.append(grouped(entries));else b.append(node("p","Sin descuento adicional comprobado para los pares del catálogo.","saving-note"));target.append(b);}
  }
  selector.addEventListener("change",draw);draw();
 }
