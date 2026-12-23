@@ -278,12 +278,23 @@
       "queriedSizes": [
         "38.5"
       ]
+    },
+    "IQ9964-600": {
+      "checkedAt": "2026-12-23T19:31:29.366Z",
+      "titleSearch": true,
+      "basis": "Consulta por referencia",
+      "sizes": {},
+      "directAt": "2026-12-23T19:31:29.366Z",
+      "queriedSizes": [
+        "44",
+        "44.5"
+      ]
     }
   },
   "quota": {
     "month": "2026-12",
-    "attempts": 22
+    "attempts": 24
   },
   "coverageRevision": 3,
-  "sharedCursor": 2
+  "sharedCursor": 3
 }
