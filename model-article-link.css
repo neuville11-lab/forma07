@@ -1,0 +1,7 @@
+/* Slim editorial entry point; leaves photo and comparison controls intact. */
+#catalogo .catalog-card.model-article-card{grid-template-rows:auto auto 1fr}
+#catalogo .catalog-card .model-article-link{display:flex;align-items:center;justify-content:center;min-height:34px;padding:.38rem .25rem;color:var(--brand,#064f4e);font-size:clamp(.65rem,1.6vw,.76rem);line-height:1.2;font-weight:700;text-decoration:none;border-bottom:1px solid var(--line,#cbd9d4);background:var(--paper,#fffdf8);text-align:center;min-width:0}
+#catalogo .catalog-card .model-article-link::after{content:'↗';margin-left:.33rem;flex:none}
+#catalogo .catalog-card .model-article-link:hover{text-decoration:underline;background:var(--mint,#e7f2e9)}
+#catalogo .catalog-card .model-article-link:focus-visible{outline-offset:-3px}
+@media (max-width:670px){#catalogo .catalog-card .model-article-link{min-height:36px}}
