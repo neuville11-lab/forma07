@@ -1,5 +1,6 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "DV3808-111": {"photo":"https://www.basketballemotion.com/imagesarticulos/270146/750/zapatilla-nike-air-force-1-07-next-nature-blanco-0.webp","gallery":"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-next-nature-white-washed-coral-white","source":"Basketball Emotion","gallerySource":"Basketball Emotion"},
   "IR0952-100": {"photo":"https://i1.t4s.cz/products/ir0952-100/1237665.png","gallery":"https://11teamsports.es/p/nike-air-force-1-07-lv8-sneaker-ir0952-100","source":"11teamsports","gallerySource":"11teamsports"},
   "IQ9964-600": {"photo":"https://media.veepee.com/v1/media/356bc762-1d27-4c15-b8c0-8942dfb5a907?width=700&height=700","gallery":"https://es.privalia.com/gr/product/899549/105998856","source":"Privalia","gallerySource":"Privalia"},
   "IB7695-200": {"photo":"https://media.veepee.com/v1/media/40eb61a8-161c-4ac3-968d-5818dffff0a1?width=700&height=700","gallery":"https://es.privalia.com/gr/product/899549/105939585","source":"Privalia","gallerySource":"Privalia"},
