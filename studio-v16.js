@@ -532,7 +532,8 @@ function postalFor(name,price){
  if(name==='Private Sport Shop')return 'Importe a confirmar en la tienda';
  return 'Importe a confirmar en la tienda';
 }
-const currentShops=m=>m.shops.filter(s=>s[0]!=='Dooers Sneakers'&&!(m.sku==='IV5197-200'&&s[0]==='Nike')&&(!s[6]||Date.now()<Date.parse(s[6]))&&(!s[7]||Date.now()<Date.parse(s[7])));
+// SNIPES excluded by owner 23 Dec 2026 until explicitly reinstated.
+const currentShops=m=>m.shops.filter(s=>s[0]!=='SNIPES'&&s[0]!=='Dooers Sneakers'&&!(m.sku==='IV5197-200'&&s[0]==='Nike')&&(!s[6]||Date.now()<Date.parse(s[6]))&&(!s[7]||Date.now()<Date.parse(s[7])));
 const footLockerDec15={
  "FJ4146-117": [
   "Foot Locker",
@@ -708,7 +709,7 @@ const catalog=[
  ...privateSportEditions,
  ...privaliaEditions,
  {sku:'IV5732-100',title:'Blanco / Game Royal',group:'Hombre',colors:['#f6f5f0','#244aaa'],shops:[]}
-].map(m=>{const extra=[snipesDec22Offers[m.sku],footLockerDec15[m.sku],noirfonceVerifiedOffers[m.sku],sizeOfficialOffers[m.sku],m.sku==="HV4406-001"?["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-hv4406-001","Envío estándar gratis en Península",["38"]]:null].filter(Boolean);return extra.length?({...m,shops:[...m.shops,...extra]}):m;});
+].map(m=>{const extra=[snipesDec22Offers[m.sku],footLockerDec15[m.sku],noirfonceVerifiedOffers[m.sku],sizeOfficialOffers[m.sku],m.sku==="HV4406-001"?["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-hv4406-001","Envío estándar gratis en Península",["38"]]:null].filter(Boolean);return extra.length?({...m,shops:[...m.shops,...extra]}):m;}).filter(m=>!m.shops.some(o=>o[0]==='SNIPES')||currentShops(m).length>0).map(m=>({...m,shops:m.shops.filter(o=>o[0]!=='SNIPES')}));
 if(document.currentScript?.hasAttribute('data-radar-catalog')){
  globalThis.FORMA07_RADAR_CATALOG=catalog.map(m=>({sku:m.sku,title:m.title,offers:currentShops(m).map(o=>[...o.slice(0,5),productSizes(o)||[]])}));
 }else{
@@ -783,7 +784,7 @@ function openHeroPhotos(m,i){
  const album=photoAlbum(m),label=q('#detail-text');
  const primary=album.length?externalPhoto('Abrir foto original ↗',album[0],'photo-primary'):null;
  if(primary)views.append(primary);
- if(links?.gallery)views.append(externalPhoto('Galería en '+(links.gallerySource||links.source)+' ↗',links.gallery,'photo-secondary'));
+ if(links?.gallery&&!/(^|\.)snipes\.com$/i.test(new URL(links.gallery).hostname))views.append(externalPhoto('Galería en '+(links.gallerySource||links.source)+' ↗',links.gallery,'photo-secondary'));
  stagePicture.alt='Nike Air Force 1 ’07 · '+m.title+' · '+m.sku;
  function showAngle(n){
   setOriginalImage(stagePicture,album[n]);
