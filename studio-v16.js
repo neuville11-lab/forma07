@@ -907,6 +907,16 @@ function estimateDelivery(name,price){
  const amount=euro.format((Math.round(price*100)+Math.round(info[0]*100))/100);
  return ['Total estimado'+info[1],info[1]===' mínimo'?'Desde '+amount:amount];
 }
+// Same delivery thresholds as the displayed comparison; calculate again after a coupon.
+function savingsDelivery(name,price,ship){
+ if(!Number.isFinite(price)||price<0||/(?:env[ií]o|portes)[^·]{0,40}(?:por confirmar|no confirmado|pendiente|sin confirmar)|stock en tienda f[ií]sica/i.test(ship||''))return {kind:'unknown',amount:null};
+ if(name==='11teamsports'&&price<75)return {kind:'unknown',amount:null};
+ if(name==='size?'&&price===90)return {kind:'unknown',amount:null};
+ const exact={'Basketball Emotion':price>=60?0:4.99,'size?':price>90?0:4,'Unoporciento':price>=49.99?0:3.95,'Zalando':0,'11teamsports':0,'Ekinsport':0,'AW LAB':0,'AFEW STORE':8.99,'Otrium':price>=150?0:10,'NOIRFONCE':price>=80?0:3.90,'Nike':price>=99?0:5,'Foot Locker':5.49};
+ if(Object.prototype.hasOwnProperty.call(exact,name))return {kind:'exact',amount:exact[name]};
+ const mins={'Footshop':5.49,'Privalia':3.95};
+ return Object.prototype.hasOwnProperty.call(mins,name)?{kind:'minimum',amount:mins[name]}:{kind:'unknown',amount:null};
+}
 function offerMetric(label,value,cls){
  const node=el('div',null,'offer-metric '+cls);
  node.append(el('small',label),el('strong',value));return node;
@@ -955,7 +965,7 @@ function renderOffers(){
   const metrics=el('div',null,'offer-metrics');
   metrics.append(offerMetric('Producto',euro.format(price),'offer-product'),offerMetric('Envío',shippingUnconfirmed?'Por confirmar en cesta':postalFor(name,price),'offer-delivery'),offerMetric(totalLabel,total,'offer-total'));
   li.append(store,metrics,link,offerSizes(availability,wanted));
-  const savings=globalThis.FORMA07_SAVINGS?.offer(name,m.sku,price);if(savings)li.append(savings);
+  const savings=globalThis.FORMA07_SAVINGS?.offer(name,m.sku,price,{delivery:subtotal=>savingsDelivery(name,subtotal,ship),fullPrice:false,online:!/stock en tienda f[ií]sica/i.test(ship||'')});if(savings)li.append(savings);
   list.append(li);
  });
 }
