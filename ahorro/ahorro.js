@@ -149,13 +149,91 @@ function grouped(entries,price,ctx){
  }
  return list;
 }
+function promotionSummary(merchant,sku,price,ctx){
+ if(!validPrice(price))return null;
+ const entries=rows(merchant,sku),shipping=shipAt(ctx,price);
+ const normal=shipping.kind==="exact"?cents(price+shipping.amount):null;
+ const coupons=entries.filter(e=>e.tag==="caja"||e.tag==="posible").map(item=>({item,quote:couponQuote(item,price,ctx)})).filter(x=>x.quote&&x.quote.shipping.kind==="exact").map(x=>({...x,total:cents(x.quote.merch+x.quote.shipping.amount)})).filter(x=>normal===null||x.total<normal).sort((a,b)=>a.total-b.total);
+ const cash=[];
+ for(const item of entries.filter(e=>e.tag==="cashback")){
+  for(const entry of item.calc?.rates||[]){
+   if(entry.requiresFullPrice&&!ctx?.fullPrice)continue;
+   for(const coupon of [null,...coupons]){
+    const q=cashQuote(item,entry.rate,price,ctx,coupon);
+    if(q&&q.shipping.kind==="exact")cash.push({item,entry,q,coupon,total:cents(q.net+q.shipping.amount)});
+   }
+  }
+ }
+ cash.sort((a,b)=>a.total-b.total);
+ return {normal,coupons,cash};
+}
+function deadline(item){
+ if(!item.until||!Number.isFinite(Date.parse(item.until)))return "";
+ return new Intl.DateTimeFormat("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"}).format(new Date(item.until));
+}
+function highlight(merchant,sku,price,ctx){
+ const info=promotionSummary(merchant,sku,price,ctx);
+ if(!info||!info.coupons.length&&!info.cash.length)return null;
+ const area=node("section",null,"offer-highlight");
+ const coupon=info.coupons[0],cash=info.cash[0],normal=info.normal;
+ if(coupon){
+  const {item,quote,total}=coupon;
+  const panel=node("div",null,"highlight-primary");
+  const head=node("div",null,"highlight-topline");
+  head.append(node("span",item.code?"OFERTA CON CÓDIGO":quote.shippingFree?"OFERTA DE ENVÍO":"OFERTA ESPECIAL"));
+  if(normal!==null)head.append(node("span","AHORRAS "+euro(cents(normal-total)),"highlight-saved"));
+  const body=node("div",null,"highlight-body"),prices=node("div",null,"highlight-price-stack");
+  if(normal!==null)prices.append(node("del",euro(normal),"highlight-original"));
+  prices.append(node("strong",euro(total),"highlight-effective"),node("span","Total estimado con envío a Península","highlight-label"));
+  const code=node("div",null,"highlight-code-stack");
+  if(item.code)code.append(node("span","CÓDIGO", "highlight-code-label"),node("code",item.code,"highlight-code"));
+  else code.append(node("span","CONDICIÓN","highlight-code-label"),node("strong",item.method||item.short||item.title,"highlight-method"));
+  const expires=deadline(item);if(expires)code.append(node("small","Hasta "+expires,"highlight-expiry"));
+  body.append(prices,code);
+  const foot=node("div",null,"highlight-breakdown");
+  foot.append(node("span","Producto "+euro(quote.merch)+" · Envío "+euro(quote.shipping.amount)),node("span","Si la tienda aplica la promoción"));
+  panel.append(head,body,foot);area.append(panel);
+ }
+ if(cash){
+  const panel=node("div",null,coupon?"highlight-cash-secondary":"highlight-primary highlight-cash-only");
+  const {item,entry,q,total}=cash;
+  const head=node("div",null,"highlight-topline");
+  head.append(node("span",cash.coupon?"CUPÓN + CASHBACK":"CASHBACK POSTERIOR"));
+  if(normal!==null&&normal>total)head.append(node("span","AHORRAS "+euro(cents(normal-total)),"highlight-saved"));
+  const body=node("div",null,"highlight-body"),prices=node("div",null,"highlight-price-stack");
+  if(normal!==null)prices.append(node("del",euro(normal),"highlight-original"));
+  prices.append(node("strong",euro(total),"highlight-effective"),node("span",coupon&&!cash.coupon?"Precio efectivo sin sumar el cupón":"Precio efectivo estimado con envío","highlight-label"));
+  const code=node("div",null,"highlight-code-stack");
+  code.append(node("span",brandOf(item)||"Portal cashback","highlight-code-label"),node("strong",percent(entry.rate),"highlight-code"),node("small","Recuperarías "+euro(q.back),"highlight-expiry"));
+  body.append(prices,code);
+  const foot=node("div",null,"highlight-breakdown");
+  foot.append(node("span","Pagas "+euro(cents(q.merch+q.shipping.amount))+" · recuperas "+euro(q.back)),node("span","Solo tras validación del portal"));
+  panel.append(head,body,foot);area.append(panel);
+ }
+ return area;
+}
+function catalogCoupon(offerContexts,sku){
+ const candidates=[];
+ for(const entry of offerContexts||[]){
+  const p=promotionSummary(entry.merchant,sku,entry.price,entry.ctx);
+  if(!p)continue;
+  for(const c of p.coupons.filter(c=>c.item.code&&!c.quote.shippingFree&&p.normal!==null))candidates.push({...c,merchant:entry.merchant});
+ }
+ candidates.sort((a,b)=>a.total-b.total);
+ if(!candidates.length)return null;
+ const chosen=candidates[0],out=node("div",null,"catalog-promo-badge");
+ out.append(node("span","Con "+chosen.item.code+" · "+chosen.merchant),node("strong",euro(chosen.total)+" con envío"));
+ return out;
+}
 function offer(merchant,sku,price,ctx){
- const entries=rows(merchant,sku), block=node("section",null,"offer-saving offer-saving-visible");
- const header=node("div",null,"saving-main-heading");header.append(node("strong","Ahorro adicional"),node("small",d.date?"Revisión "+d.date.split("-").reverse().join("/"):"Consulta condiciones"));block.append(header);
+ const entries=rows(merchant,sku);
+ const hasHighlight=Boolean(ctx?.compact);
+ const block=node(hasHighlight?"details":"section",null,"offer-saving offer-saving-visible"+(hasHighlight?" savings-compact":""));
+ const header=node(hasHighlight?"summary":"div",null,"saving-main-heading");header.append(node("strong",hasHighlight?"Más descuentos, cashback y condiciones":"Ahorro adicional"),node("small",d.date?"Revisión "+d.date.split("-").reverse().join("/"):"Consulta condiciones"));block.append(header);
  block.append(grouped(entries,price,ctx));
  return block;
 }
-globalThis.FORMA07_SAVINGS={offer};
+globalThis.FORMA07_SAVINGS={offer,highlight,catalogCoupon,promotionSummary};
 const byId=id=>document.getElementById(id);
 function guideRows(name){
  const grouped=new Map();
