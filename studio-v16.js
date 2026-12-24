@@ -58,6 +58,7 @@ const shopAdditions={
     ]
   ],
   "CT2302-100": [
+    ["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-white-black","Envío gratis a Península desde 60 € · Excluido de promociones",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5","51.5","52.5"]],
     ["Unoporciento","1%",96.3,"https://unoporciento.es/977-928-zapatillas-nike-air-force-1-07-blanco-negro.html","Envío gratis a Península",["44","44.5"]],
     
     ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["39","40.5","42","43","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
@@ -206,6 +207,7 @@ const archiveModels=[
       "#f2eee7"
     ],
     "shops": [
+    ["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-mujer-white","Envío gratis a Península desde 60 € · Excluido de promociones",["35.5","36","36.5","38","38.5","39","40.5","41","42","42.5","43","44","44.5"]],
     ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-dd8959-100","Envío gratis desde 75 €",["40","40.5"]],
     ["AFEW STORE","AF",89.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-white-white-white-white","Envío estándar a España: 8,99 €",["36.5","38.5"]],
     ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246796&color-id=507&size-id=10929","Envío estándar gratis",["36","36.5","41","42.5"]],
