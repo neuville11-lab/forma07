@@ -1749,6 +1749,23 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
           "fixed": 10
         },
         "until": "2026-12-24T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas figuran en la colección Sale al precio indicado. Código SNOW10; sin mínimo publicado. Vence esta mañana a las 09:59 (hora de España peninsular). Portes: 3,90 € si después de la rebaja no supera el umbral de 80 €; confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-snow10-CJ9179-002",
+        "sku": "CJ9179-002",
+        "exactPrice": 71.99,
+        "code": "SNOW10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-24T09:59:59+01:00"
       }
     ],
     "AFEW STORE": [
