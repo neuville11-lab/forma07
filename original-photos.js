@@ -1,5 +1,7 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "IR8637-600": {"photo":"https://assets.footlocker.com/is/image/FLDM/315350174702_01?fmt=webp-alpha&bfc=on&wid=500&hei=500","source":"Foot Locker","gallery":"https://www.footlocker.es/product/nike-air-force-1-07-florette-mujer-zapatillas/315350174702.html","angles":[]},
+
   "IR5596-001": {"photo":"https://assets.footlocker.com/is/image/FLDM/315350259602_01?fmt=webp-alpha&bfc=on&wid=500&hei=500","source":"Foot Locker","gallery":"https://www.footlocker.es/product/nike-air-force-1-07-essential-mujer-zapatillas/315350259602.html","angles":[]},
   "DM0211-100": {"photo":"https://lookbook.otrium.com/product-visuals/uploads/2026/11/437412e5-53d4-4b13-99e6-1ec97c6b8bd0.jpeg","source":"Otrium","gallery":"https://www.otrium.es/product/nike-air-force-1-07-fresh-mens-shoes-white","member":true,"angles":[]},
   "FJ4146-005": {"photo":"https://www.basketballemotion.com/imagesarticulos/338022/750/sneakers-nike-air-force1-07-gris-0.jpg","source":"Basketball Emotion","gallery":"https://www.basketballemotion.com/es/comprar/sneakers/nike/air-force1-07-light-bone-black","member":false,"angles":[]},
