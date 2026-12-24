@@ -871,6 +871,8 @@ function showCatalog(){
   if(shops.length)cost.append(el('span','Desde','catalog-price-prefix'),el('strong',euro.format(min),'catalog-price-value'));
   else cost.append(el('span','Sin oferta vigente','catalog-price-empty'));
   content.append(cost);
+  const promoBadge=globalThis.FORMA07_SAVINGS?.catalogCoupon(shops.map(offer=>({merchant:offer[0],price:offer[2],ctx:savingContext(offer[0],offer[4])})),m.sku);
+  if(promoBadge)content.append(promoBadge);
   const anchor=el('a',shops.length>1?'Comparar precios':shops.length?'Ver precio consultado':'Ver referencia','catalog-link');anchor.href=comparisonUrl(i,wanted);
   anchor.setAttribute('aria-label',anchor.textContent+' de '+m.sku);
   anchor.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();chooseComparison(i,true,event.currentTarget,wanted||undefined);history.replaceState(null,'',comparisonUrl(i,size.value));});
@@ -916,6 +918,9 @@ function savingsDelivery(name,price,ship){
  if(Object.prototype.hasOwnProperty.call(exact,name))return {kind:'exact',amount:exact[name]};
  const mins={'Footshop':5.49,'Privalia':3.95};
  return Object.prototype.hasOwnProperty.call(mins,name)?{kind:'minimum',amount:mins[name]}:{kind:'unknown',amount:null};
+}
+function savingContext(name,ship){
+ return {delivery:subtotal=>savingsDelivery(name,subtotal,ship),fullPrice:false,online:!/stock en tienda f[ií]sica/i.test(ship||'')};
 }
 function offerMetric(label,value,cls){
  const node=el('div',null,'offer-metric '+cls);
@@ -964,8 +969,12 @@ function renderOffers(){
   const [totalLabel,total]=shippingUnconfirmed?['Total con envío','Por confirmar en cesta']:estimateDelivery(name,price);
   const metrics=el('div',null,'offer-metrics');
   metrics.append(offerMetric('Producto',euro.format(price),'offer-product'),offerMetric('Envío',shippingUnconfirmed?'Por confirmar en cesta':postalFor(name,price),'offer-delivery'),offerMetric(totalLabel,total,'offer-total'));
-  li.append(store,metrics,link,offerSizes(availability,wanted));
-  const savings=globalThis.FORMA07_SAVINGS?.offer(name,m.sku,price,{delivery:subtotal=>savingsDelivery(name,subtotal,ship),fullPrice:false,online:!/stock en tienda f[ií]sica/i.test(ship||'')});if(savings)li.append(savings);
+  const ctx=savingContext(name,ship);
+  const highlight=globalThis.FORMA07_SAVINGS?.highlight(name,m.sku,price,ctx);
+  li.append(store,metrics,link);
+  if(highlight){li.classList.add('has-savings-hero');li.append(highlight);}
+  li.append(offerSizes(availability,wanted));
+  const savings=globalThis.FORMA07_SAVINGS?.offer(name,m.sku,price,{...ctx,compact:Boolean(highlight)});if(savings)li.append(savings);
   list.append(li);
  });
 }
