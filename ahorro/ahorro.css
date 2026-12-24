@@ -112,3 +112,53 @@
 .cashback-expanded .saving-note{font-size:.72rem;line-height:1.32;margin:.35rem 0 .1rem}
 .no-promo{margin:.05rem 0;font-size:.76rem}
 @media(max-width:375px){.offer-saving-visible{padding:.55rem}.promo-line-main{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}.cashback-line-head{grid-template-columns:30px minmax(0,1fr) minmax(0,5rem)}.cashback-logo{width:30px;height:30px}.cashback-expanded{padding:.42rem}.promo-line{padding:.5rem}}
+
+/* Price-first promotion, immediately after the merchant on mobile. */
+.offer-highlight{grid-column:1/-1;display:grid;gap:.45rem;min-width:0}
+.highlight-primary,.highlight-cash-secondary{padding:.86rem .95rem;border-radius:12px;min-width:0;display:grid;gap:.65rem;overflow:hidden}
+.highlight-primary{background:#064f4e;color:#fff;border:1px solid #064f4e;box-shadow:0 3px 8px #063d3c22}
+.highlight-cash-secondary{background:#e8f4ec;color:#184d35;border:1px solid #b9daca}
+.highlight-topline{display:flex;justify-content:space-between;align-items:center;gap:.35rem .65rem;flex-wrap:wrap;font-size:.73rem;font-weight:840;letter-spacing:.065em;line-height:1.28}
+.highlight-saved{color:#1b3c2c;background:#f4e4ae;border-radius:5px;padding:.26rem .46rem;white-space:nowrap;letter-spacing:0;font-size:.77rem}
+.highlight-cash-secondary .highlight-saved{background:#c2e8cc;color:#175331}
+.highlight-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:.66rem .8rem}
+.highlight-price-stack,.highlight-code-stack{display:grid;gap:.26rem;min-width:0}
+.highlight-original{color:#d2e7e2;font-size:1.06rem;font-weight:650;font-variant-numeric:tabular-nums}
+.highlight-effective{font-size:clamp(2rem,7.2vw,3rem);line-height:1.04;font-weight:880;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.highlight-label{font-size:.77rem;line-height:1.28;font-weight:680;opacity:.94}
+.highlight-code-stack{align-items:center;justify-items:end;text-align:right}
+.highlight-code-label{font-size:.72rem;letter-spacing:.045em;font-weight:800;opacity:.92}
+.highlight-code{border:2px solid #f4e4ae;border-radius:7px;padding:.27rem .5rem;background:#f4e4ae;color:#083e39;font-weight:850;font-size:clamp(.95rem,3.8vw,1.17rem);line-height:1.2;overflow-wrap:anywhere;max-width:100%;user-select:text}
+.highlight-method{font-size:.87rem;font-weight:780;line-height:1.23;overflow-wrap:anywhere}
+.highlight-expiry{font-size:.72rem;font-weight:650;line-height:1.24;opacity:.94}
+.highlight-breakdown{display:flex;justify-content:space-between;align-items:baseline;gap:.25rem .65rem;flex-wrap:wrap;border-top:1px solid #ffffff36;padding-top:.45rem;font-size:.72rem;line-height:1.35;color:#e3efeb}
+.highlight-cash-secondary .highlight-breakdown{color:#37614c;border-color:#badac7}
+.highlight-cash-secondary .highlight-effective{font-size:clamp(1.45rem,5vw,2rem);color:#205939;letter-spacing:-.025em}
+.highlight-cash-secondary .highlight-original{color:#61776d;font-size:.91rem}
+.highlight-cash-secondary .highlight-code{background:#c5e8cf;border-color:#c5e8cf;color:#174e30}
+.offer-saving-visible.savings-compact{background:#fff;margin-top:0;padding:.48rem .7rem}
+.savings-compact>summary{display:flex;justify-content:space-between;align-items:center;gap:.3rem;flex-wrap:wrap;list-style:none;font-size:.8rem}
+.savings-compact>summary::-webkit-details-marker{display:none}
+.savings-compact>summary>strong::before{content:'▸ ';font-weight:850}
+.savings-compact[open]>summary>strong::before{content:'▾ '}
+.catalog-promo-badge{display:grid;gap:.09rem;border:1px solid #a4d3bc;background:#e4f3e7;color:#125b35;border-radius:7px;padding:.32rem .42rem;margin:.28rem 0 .45rem;font-size:.69rem;line-height:1.21;min-width:0;overflow-wrap:anywhere}
+.catalog-promo-badge span{font-weight:700}
+.catalog-promo-badge strong{font-size:.87rem;font-weight:850;letter-spacing:-.015em}
+@media(max-width:670px){
+ .offer.has-savings-hero .offer-highlight{grid-row:2}
+ .offer.has-savings-hero .offer-metrics{grid-row:3;border-top:0;padding-top:.25rem}
+ .offer.has-savings-hero .offer-sizes{grid-row:4}
+ .offer.has-savings-hero .savings-compact{grid-row:5}
+ .highlight-primary,.highlight-cash-secondary{padding:.68rem .72rem;gap:.53rem}
+ .highlight-body{gap:.35rem .45rem}
+ .highlight-effective{font-size:clamp(1.83rem,7.8vw,2.4rem)}
+ .highlight-original{font-size:.94rem}
+ .highlight-label,.highlight-expiry,.highlight-breakdown{font-size:.70rem}
+}
+@media(max-width:355px){
+ .highlight-primary,.highlight-cash-secondary{padding:.58rem}
+ .highlight-effective{font-size:1.72rem}
+ .highlight-code{font-size:.91rem;padding:.24rem .35rem}
+ .highlight-topline{font-size:.65rem}
+ .highlight-saved{font-size:.67rem}
+}
