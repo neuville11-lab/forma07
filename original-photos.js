@@ -1,5 +1,6 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "FJ4146-005": {"photo":"https://www.basketballemotion.com/imagesarticulos/338022/750/sneakers-nike-air-force1-07-gris-0.jpg","source":"Basketball Emotion","gallery":"https://www.basketballemotion.com/es/comprar/sneakers/nike/air-force1-07-light-bone-black","member":false,"angles":[]},
   "AQ3692-004": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_Paranoise_Black_New_Emerald_-_Pinkfire_II_-_Tour_Yellow_-_Blue_Gale_AQ3692-004.jpg?v=1725893113","source":"NOIRFONCE","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-107-paranoise-aq3692-004","member":false,"angles":[]},
   "DR9503-001": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/nike-air-force-1-07-prm-wolf-grey-1-summit-white-dr95903-001_1800x1800_324319b7-8d16-4dde-a411-42dd737661dd.jpg?v=1683409434","source":"NOIRFONCE","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prm-dr9503-001","member":false,"angles":[]},
   "FJ4146-137": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Zapatilla_AirForce1Low07_WhiteBlackGum_02.jpg?v=1789635699","source":"NOIRFONCE","gallery":"https://noirfonce.eu/es-es/products/nike-force-1-07-fj4146-137","member":false,"angles":[]},
