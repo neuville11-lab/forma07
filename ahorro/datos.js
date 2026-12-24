@@ -2146,9 +2146,9 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
     ],
     "Basketball Emotion": [
       {
-        "tag": "posible",
-        "title": "−5 € de bienvenida",
-        "detail": "Primera compra con registro y newsletter; mínimo y aplicación a este par no confirmados. No descontamos de forma automática.",
+        "tag": "limite",
+        "title": "Cupón de bienvenida: no aplicable a estas referencias",
+        "detail": "El programa Member ofrece 5 € de bienvenida, pero las 9 referencias Nike Air Force 1 del catálogo fueron comprobadas con aviso explícito de exclusión de promociones, descuentos adicionales y Member Points. No descontamos este cupón.",
         "href": "https://www.basketballemotion.com/es/member",
         "checkedAt": "2026-12-24",
         "reviewAfter": "2026-12-26T00:00:00+01:00",
