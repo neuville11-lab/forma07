@@ -1,7 +1,7 @@
 (() => {
  "use strict";
  const allowed = new Map([
- ["nike.com","Nike"],["adidas.es","Adidas"],["adidas.com","Adidas"],["zalando.es","Zalando"],["footlocker.es","Foot Locker"],["snipes.com","SNIPES"],["jdsports.es","JD Sports"],["noirfonce.eu","NOIRFONCE"],["footshop.es","Footshop"],["11teamsports.es","11teamsports"],["gorillaoutlet.es","Gorilla Outlet"],["aw-lab.com","AW LAB"],["privatesportshop.es","Private Sport Shop"],["privalia.com","Privalia"],["afew-store.com","AFEW STORE"],["sportsdirect.es","Sports Direct"],["sportsdirect.com","Sports Direct"],["unoporciento.es","Unoporciento"],["sizeofficial.es","size?"]
+ ["nike.com","Nike"],["adidas.es","Adidas"],["adidas.com","Adidas"],["zalando.es","Zalando"],["footlocker.es","Foot Locker"],["snipes.com","SNIPES"],["jdsports.es","JD Sports"],["noirfonce.eu","NOIRFONCE"],["footshop.es","Footshop"],["11teamsports.es","11teamsports"],["gorillaoutlet.es","Gorilla Outlet"],["aw-lab.com","AW LAB"],["privatesportshop.es","Private Sport Shop"],["privalia.com","Privalia"],["afew-store.com","AFEW STORE"],["sportsdirect.es","Sports Direct"],["sportsdirect.com","Sports Direct"],["unoporciento.es","Unoporciento"],["sizeofficial.es","size?"],["basketballemotion.com","Basketball Emotion"],["ekinsport.com","Ekinsport"],["otrium.com","Otrium"],["otrium.es","Otrium"]
  ]);
  const visual=new Map([["ni112o0h3-a11","Blanco / Negro"],["ni112n022-a11","Blanco / Blanco"]]);
  const hostKey=u=>u.hostname.toLowerCase().replace(/^www\./,"");
@@ -42,9 +42,22 @@
   const visualKey=shop==="Zalando"?[...visual.keys()].find(k=>path.toLowerCase().endsWith(k+".html")):"";
   const offer=match?.o;
   const sizes=(offer?.[5]||[]).map(size=>({size:sizeOf(String(size)),price:offer[2],available:!/física|envío no confirmado/i.test(offer[4]||"")})).filter(x=>x.size);
-  // Tarifas estándar peninsulares del comparador, solo para fichas verificadas.
-  const shipping=offer&&!/env[ií]o (?:por confirmar|no confirmado)|solo (?:en )?tienda/i.test(offer[4]||"")?
-   (shop==="SNIPES"?(offer[2]>=85?0:6.99):shop==="NOIRFONCE"?(offer[2]>=80?0:3.90):shop==="Unoporciento"?(offer[2]>=49.99?0:3.95):shop==="size?"?(offer[2]===90?null:offer[2]>90?0:4):null):null;
+  // Portes estándar de la ficha exacta del catálogo, sin descuentos, cuenta ni mínimos de cesta no comprobados.
+  // Los importes de coste estimado no son ventas ni cotizaciones de Vinted.
+  const note=offer?.[4]||"",price=offer?.[2];
+  const deliveryKnown=offer&&Number.isFinite(price)&&price>0&&!/(?:env[ií]o|portes)[^·]{0,40}(?:por confirmar|no confirmado|pendiente|sin confirmar)|solo (?:en )?tienda|stock en tienda f[ií]sica/i.test(note);
+  let shipping=null;
+  if(deliveryKnown){
+   const store=offer[0];
+   if(store==="NOIRFONCE")shipping=price>=80?0:3.90;
+   else if(store==="Unoporciento")shipping=price>=49.99?0:3.95;
+   else if(store==="size?")shipping=price===90?null:price>90?0:4;
+   else if(store==="Nike"&&price>=99&&/env[ií]o(?: est[aá]ndar)? gratis/i.test(note))shipping=0;
+   else if(store==="Ekinsport"&&/env[ií]o(?: est[aá]ndar)? gratis/i.test(note))shipping=0;
+   else if(store==="Basketball Emotion"&&price>=60&&/env[ií]o gratis/i.test(note))shipping=0;
+   else if(store==="11teamsports"&&price>=75&&/env[ií]o gratis/i.test(note))shipping=0;
+   else if(store==="AFEW STORE"&&price<140&&/env[ií]o[^·]*8[,.]99\s*€/i.test(note))shipping=8.99;
+  }
   const fragment=shop==="Unoporciento"?hash.match(/^#\/\d+-talla-(\d{2}(?:\.5|5)?)(?:_eu)?(?:\/|$)/i)?.[1]?.replace(/^(\d{2})5$/,"$1.5"):"";
   const urlSize=sizeOf(u.searchParams.get("size")||u.searchParams.get("talla")||fragment);
   const selectedSize=urlSize||((sizes.length===1&&sizes[0].available)?sizes[0].size:"");
