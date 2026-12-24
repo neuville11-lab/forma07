@@ -401,11 +401,1371 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
     "NOIRFONCE": [
       {
         "tag": "limite",
-        "title": "Sin cupón público vigente verificado",
-        "detail": "SNOW10 finalizó el 24 de diciembre de 2026 a las 09:59 (hora peninsular española). La portada de la tienda ya no anuncia el cupón. El precio base de las rebajas permanece independiente; no se ha verificado otro descuento adicional ni uno de newsletter.",
+        "title": "SALE10 solo en productos rebajados",
+        "detail": "La portada oficial anuncia 10 € de descuento en productos rebajados con el código SALE10 hasta el 28 de diciembre a las 09:59:59 (hora peninsular). IO9803-200 y FJ4146-007 no tienen rebaja en las fichas comprobadas; tampoco hay cupón fijo de newsletter verificado. Comprueba el código antes de pagar.",
         "href": "https://noirfonce.eu/es-es",
         "checkedAt": "2026-12-24",
-        "reviewAfter": "2026-12-25T00:00:00+01:00"
+        "reviewAfter": "2026-12-26T00:00:00+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-AQ3692-004",
+        "sku": "AQ3692-004",
+        "exactPrice": 134.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-DR9503-001",
+        "sku": "DR9503-001",
+        "exactPrice": 53.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FJ4146-137",
+        "sku": "FJ4146-137",
+        "exactPrice": 107.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-HF1939-100",
+        "sku": "HF1939-100",
+        "exactPrice": 53.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FJ4211-001",
+        "sku": "FJ4211-001",
+        "exactPrice": 82.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FD9748-001",
+        "sku": "FD9748-001",
+        "exactPrice": 79.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-DQ7582-101",
+        "sku": "DQ7582-101",
+        "exactPrice": 53.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FQ8714-001",
+        "sku": "FQ8714-001",
+        "exactPrice": 62.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IM5752-600",
+        "sku": "IM5752-600",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IO1914-235",
+        "sku": "IO1914-235",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FB3355-200",
+        "sku": "FB3355-200",
+        "exactPrice": 62.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-HM9605-001",
+        "sku": "HM9605-001",
+        "exactPrice": 89.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FB8251-700",
+        "sku": "FB8251-700",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IX5099-600",
+        "sku": "IX5099-600",
+        "exactPrice": 116.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FV6519-200",
+        "sku": "FV6519-200",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-CJ9179-001",
+        "sku": "CJ9179-001",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IM5750-001",
+        "sku": "IM5750-001",
+        "exactPrice": 109.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IM6485-121",
+        "sku": "IM6485-121",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IH4461-100",
+        "sku": "IH4461-100",
+        "exactPrice": 62.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-II7398-100",
+        "sku": "II7398-100",
+        "exactPrice": 69.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-HV4406-200",
+        "sku": "HV4406-200",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-DO9456-100",
+        "sku": "DO9456-100",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-DZ2708-400",
+        "sku": "DZ2708-400",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FZ3782-386",
+        "sku": "FZ3782-386",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-DV7186-300",
+        "sku": "DV7186-300",
+        "exactPrice": 53.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IM8062-368",
+        "sku": "IM8062-368",
+        "exactPrice": 53.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IH1943-002",
+        "sku": "IH1943-002",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-DQ7658-101",
+        "sku": "DQ7658-101",
+        "exactPrice": 59.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IM5752-300",
+        "sku": "IM5752-300",
+        "exactPrice": 89.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IR0951-002",
+        "sku": "IR0951-002",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IM5752-400",
+        "sku": "IM5752-400",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-DM0211-001",
+        "sku": "DM0211-001",
+        "exactPrice": 79.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IM5750-100",
+        "sku": "IM5750-100",
+        "exactPrice": 109.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FZ6684-001",
+        "sku": "FZ6684-001",
+        "exactPrice": 69.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FZ4617-001",
+        "sku": "FZ4617-001",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-DV3808-102",
+        "sku": "DV3808-102",
+        "exactPrice": 74.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FV6519-001",
+        "sku": "FV6519-001",
+        "exactPrice": 53.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FQ8714-002",
+        "sku": "FQ8714-002",
+        "exactPrice": 53.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-HQ1966-200",
+        "sku": "HQ1966-200",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-HV9405-001",
+        "sku": "HV9405-001",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FJ4170-003",
+        "sku": "FJ4170-003",
+        "exactPrice": 89.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-HM9659-001",
+        "sku": "HM9659-001",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IQ9965-001",
+        "sku": "IQ9965-001",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IQ0275-030",
+        "sku": "IQ0275-030",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IB6388-100",
+        "sku": "IB6388-100",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IO0442-001",
+        "sku": "IO0442-001",
+        "exactPrice": 134.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-II7398-001",
+        "sku": "II7398-001",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FJ4146-200",
+        "sku": "FJ4146-200",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-DO6701-236",
+        "sku": "DO6701-236",
+        "exactPrice": 109.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IX5099-001",
+        "sku": "IX5099-001",
+        "exactPrice": 95.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IV3416-006",
+        "sku": "IV3416-006",
+        "exactPrice": 99.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IV3416-301",
+        "sku": "IV3416-301",
+        "exactPrice": 105.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IV6822-399",
+        "sku": "IV6822-399",
+        "exactPrice": 116.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FQ8714-004",
+        "sku": "FQ8714-004",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IU7592-078",
+        "sku": "IU7592-078",
+        "exactPrice": 99.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IQ0136-100",
+        "sku": "IQ0136-100",
+        "exactPrice": 104.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IR1981-100",
+        "sku": "IR1981-100",
+        "exactPrice": 89.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IQ5228-100",
+        "sku": "IQ5228-100",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-CJ9179-200",
+        "sku": "CJ9179-200",
+        "exactPrice": 99.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IW2353-001",
+        "sku": "IW2353-001",
+        "exactPrice": 115.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-II7630-001",
+        "sku": "II7630-001",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IX7786-001",
+        "sku": "IX7786-001",
+        "exactPrice": 105.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IQ0136-600",
+        "sku": "IQ0136-600",
+        "exactPrice": 95.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IQ0136-200",
+        "sku": "IQ0136-200",
+        "exactPrice": 99.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FJ4146-006",
+        "sku": "FJ4146-006",
+        "exactPrice": 107.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-CJ9179-002",
+        "sku": "CJ9179-002",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IX7786-289",
+        "sku": "IX7786-289",
+        "exactPrice": 114.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IR0951-001",
+        "sku": "IR0951-001",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-II9807-100",
+        "sku": "II9807-100",
+        "exactPrice": 71.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-CW2288-111",
+        "sku": "CW2288-111",
+        "exactPrice": 99.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-CW2288-001",
+        "sku": "CW2288-001",
+        "exactPrice": 89.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-CT2302-100",
+        "sku": "CT2302-100",
+        "exactPrice": 109.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-FJ4146-117",
+        "sku": "FJ4146-117",
+        "exactPrice": 99.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IV6039-001",
+        "sku": "IV6039-001",
+        "exactPrice": 89.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IX7363-104",
+        "sku": "IX7363-104",
+        "exactPrice": 89.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IZ8908-100",
+        "sku": "IZ8908-100",
+        "exactPrice": 104.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IO4842-500",
+        "sku": "IO4842-500",
+        "exactPrice": 85.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-HV4406-001",
+        "sku": "HV4406-001",
+        "exactPrice": 80.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IU7557-236",
+        "sku": "IU7557-236",
+        "exactPrice": 99.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
+      },
+      {
+        "tag": "caja",
+        "title": "−10 € extra sobre rebajas",
+        "detail": "La referencia y todas las tallas activas están rebajadas al precio indicado. Código SALE10; sin mínimo publicado. Vence el 28 de diciembre a las 09:59:59 (hora peninsular). Portes GLS 3,90 € si después del código el pedido queda por debajo de 80 €; gratis desde 80 €. Confirma en la cesta. No sumamos cashback no autorizado.",
+        "href": "https://noirfonce.eu/es-es/collections/sale",
+        "checkedAt": "2026-12-24",
+        "reviewAfter": "2026-12-26T00:00:00+01:00",
+        "id": "noirfonce-sale10-IO4842-100",
+        "sku": "IO4842-100",
+        "exactPrice": 109.99,
+        "code": "SALE10",
+        "eligibility": "conditional",
+        "calc": {
+          "fixed": 10
+        },
+        "until": "2026-12-28T09:59:59+01:00"
       }
     ],
     "AFEW STORE": [
