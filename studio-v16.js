@@ -147,7 +147,7 @@ const archiveModels=[
       "#8c9298"
     ],
     "shops": [
-      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","45.5","46"]]
+      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","42.5","45.5","46"]]
     ]
   },
   {
@@ -206,7 +206,7 @@ const archiveModels=[
     "colors": [
       "#f2eee7"
     ],
-    "shops": [
+    "shops": [["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246803&color-id=507&size-id=10936","Envío estándar gratis",["40.5"]],
     ["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-mujer-white","Envío gratis a Península desde 60 € · Excluido de promociones",["35.5","36","36.5","38","38.5","39","40.5","41","42","42.5","43","44","44.5"]],
     ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-dd8959-100","Envío gratis desde 75 €",["40","40.5"]],
     ["AFEW STORE","AF",89.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-white-white-white-white","Envío estándar a España: 8,99 €",["36.5","38.5"]],
@@ -562,8 +562,8 @@ const snipesEditions=[
 const noirfonceVerifiedOffers={"IX7363-104":["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-ix7363-104","Envío estándar gratis en Península",["38.5"]],"IO4842-500":["NOIRFONCE","NF",85.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prem-w-io4842-500","Envío estándar gratis en Península",["36.5","37.5","38","39","40"]],"IQ0136-600":["NOIRFONCE","NF",95.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-600","Envío estándar gratis en Península",["36","36.5","38","38.5","41"]],"IO4842-100":["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prem-w-io4842-100","Envío estándar gratis en Península",["36","36.5","37.5","38","40","40.5"]],"IQ0136-200":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-iq0136-200","Envío estándar gratis en Península",["36","36.5","37.5","38","38.5","39","40","40.5"]],"IR0951-001":["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ir0951-001","Envío GLS a Península: 3,90 €",["38.5"]],"II9807-100":["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-lv8-ii9807-100","Envío GLS a Península: 3,90 €",["38.5"]],"CJ9179-200":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-wb-wheat-cj9179-200","Envío estándar gratis en Península",["36","37.5","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46"]],"FJ4146-117":["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-fj4146-117","Envío estándar gratis en Península",["40.5","41","42.5","44.5"]],"FJ4146-006":["NOIRFONCE","NF",107.99,"https://noirfonce.eu/es-es/products/nike-force-1-07-fj4146-006","Envío estándar gratis en Península",["37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47.5"]]};
 const sizeOfficialOffers={
   "CW2288-111":["size?","SZ",90,"https://www.sizeofficial.es/products/1267679","Envío por confirmar en pedidos de exactamente 90 €",["41","42","42.5","43","44","44.5","45","45.5","46","47","47.5"]],
-  "DD8959-100":["size?","SZ",85,"https://www.sizeofficial.es/products/1267779","Envío estándar a Península: 4 €",["36","36.5","37.5","38","38.5"]],
-  "CJ9179-200":["size?","SZ",95.0,"https://www.sizeofficial.es/products/15957172","Envío gratis a Península",["39","40.5","41","42","42.5","43"]],
+  "DD8959-100":["size?","SZ",85.0,"https://www.sizeofficial.es/products/1267779","Envío estándar a Península: 4 €",["36","36.5","37.5","38","38.5","40.5"]],
+  "CJ9179-200":["size?","SZ",95.0,"https://www.sizeofficial.es/products/15957172","Envío gratis a Península",["39","40.5","41","42","42.5","43","45"]],
   "FJ4146-006":["size?","SZ",120,"https://www.sizeofficial.es/products/19788841","Envío gratis a Península",["39","40.5","41","42.5","43","44","44.5","45","45.5","46","47.5"]],
   "CJ9179-002":["size?","SZ",120,"https://www.sizeofficial.es/products/19723905","Envío gratis a Península",["39"]],
   "IW2353-001":["size?","SZ",130,"https://www.sizeofficial.es/products/19765937","Envío gratis a Península",["41","44"]],
