@@ -1,5 +1,6 @@
 /* Original merchant photos linked to exact references. */
 globalThis.FORMA07_ORIGINALS = Object.freeze({
+  "HF4084-100": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_W_White_White_-_White_HF4084-100.jpg?v=1753971966","source":"NOIRFONCE","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-hf4084-100","member":false,"angles":["https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_W_White_White_-_White_HF4084-100_1.jpg?v=1753971975","https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_W_White_White_-_White_HF4084-100_2.jpg?v=1753971983","https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_W_White_White_-_White_HF4084-100_3.jpg?v=1753971991"]},
   "IR8637-600": {"photo":"https://assets.footlocker.com/is/image/FLDM/315350174702_01?fmt=webp-alpha&bfc=on&wid=500&hei=500","source":"Foot Locker","gallery":"https://www.footlocker.es/product/nike-air-force-1-07-florette-mujer-zapatillas/315350174702.html","angles":[]},
 
   "IR5596-001": {"photo":"https://assets.footlocker.com/is/image/FLDM/315350259602_01?fmt=webp-alpha&bfc=on&wid=500&hei=500","source":"Foot Locker","gallery":"https://www.footlocker.es/product/nike-air-force-1-07-essential-mujer-zapatillas/315350259602.html","angles":[]},
@@ -358,16 +359,7 @@ globalThis.FORMA07_ORIGINALS = Object.freeze({
       "https://i1.t4s.cz/products/io4842-100/1215309-960.webp"
     ]
   },
-  "IU7557-100": {
-    "photo": "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02584170_1/Air-Force-1-'07",
-    "gallery": "https://www.snipes.com/es-es/p/nike-air-force-1-07-whitewhite-metallic-silver-air-force-1-07-blanco-97906",
-    "source": "SNIPES",
-    "angles": [
-      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02584170_3/Air-Force-1-'07",
-      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02584170_6/Air-Force-1-'07",
-      "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02584170_5/Air-Force-1-'07"
-    ]
-  },
+  "IU7557-100": {"photo":"https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_W_IU7557-100.jpg?v=1775816368","source":"NOIRFONCE","gallery":"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-pearl-swoosh-iu7557-100","member":false,"angles":["https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_W_IU7557-100_1.jpg?v=1775816376","https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_W_IU7557-100_2.jpg?v=1775816383","https://cdn.shopify.com/s/files/1/0933/1060/files/Nike_Air_Force_1_07_W_IU7557-100_3.jpg?v=1775816389"]},
   "IV5197-200": {
     "photo": "https://asset.snipes.com/images/f_auto,q_100/w_527,h_274,c_pad,bo_16px_solid_rgb:f8f8f8,b_rgb:f8f8f8/02626115_1/Air-Force-1-'07",
     "gallery": "https://www.snipes.com/nl-nl/p/nike-wmns-air-force-1-07-beige-101137",
