@@ -546,7 +546,7 @@ const footLockerDec15={
    "42.5"
   ],"2026-12-23T07:05:00Z"
  ],
- "IR8637-001": ["Foot Locker","FL",100.0,"https://www.footlocker.es/es/product/~/315350173902.html","Tallas online consultadas",["35.5","36","36.5","38","38.5"]],
+ "IR8637-001": ["Foot Locker","FL",100.0,"https://www.footlocker.es/es/product/~/315350173902.html","Tallas online consultadas",["35.5","36","36.5","38.5"]],
  "IV5732-100": ["Foot Locker","FL",80,"https://www.footlocker.es/es/product/~/314109774704.html","Stock en tienda física · Envío no confirmado",["45.5"],"2026-12-23T19:00:00Z"]
 };
 const snipesEditions=[
