@@ -11,7 +11,7 @@ const shopAdditions={
   "CW2288-111": [
     ["Unoporciento","1%",89.95,"https://unoporciento.es/980-942-zapatillas-nike-air-force-1-07-triple-blanco.html","Envío gratis a Península",["42.5","45"]],
     ["Ekinsport","EK",94.99,"https://www.ekinsport.com/es/air-force-1-07-white-white-ni-cw2288-111","Oferta de Navidad · no acumulable",["42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","52.5"]],
-    ["AFEW STORE","AF",94.99,"https://en.afew-store.com/products/nike-air-force-1-07-white-white","Envío estándar a España: 8,99 €",["42","42.5","43","44.5","45","45.5"]],
+    ["AFEW STORE","AF",94.99,"https://en.afew-store.com/products/nike-air-force-1-07-white-white","Envío estándar a España: 8,99 €",["42","42.5","44.5","45","45.5"]],
     ["Gorilla Outlet","GO",91,"https://www.gorillaoutlet.es/product/zapatillas-nike-air-force-1-07-cw2288-111-originales-caja-original-p-0194500874923","Último par al consultar · EU 42",["42"],null,"2026-12-17T20:00:00+01:00"],
     ["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-111","Tallas vistas: 38,5 / 45,5 / 46",["38.5","45.5","46"]],
     ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-cw2288-111","Envío gratis indicado · Tallas consultadas",["42.5","43","45.5","52.5"]],
@@ -58,7 +58,7 @@ const shopAdditions={
     ]
   ],
   "CT2302-100": [
-    ["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-white-black","Envío gratis a Península desde 60 € · Excluido de promociones",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5","51.5","52.5"]],
+    ["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-white-black","Envío gratis a Península desde 60 € · Excluido de promociones",["38.5","39","40","40.5","41","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5","51.5","52.5"]],
     ["Unoporciento","1%",96.3,"https://unoporciento.es/977-928-zapatillas-nike-air-force-1-07-blanco-negro.html","Envío gratis a Península",["44","44.5"]],
     
     ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["39","40.5","43","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
@@ -210,7 +210,7 @@ const archiveModels=[
     ["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-mujer-white","Envío gratis a Península desde 60 € · Excluido de promociones",["35.5","36","36.5","38","38.5","39","40.5","41","42","42.5","43","44","44.5"]],
     ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-dd8959-100","Envío gratis desde 75 €",["40","40.5"]],
     ["AFEW STORE","AF",89.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-white-white-white-white","Envío estándar a España: 8,99 €",["36.5","38.5"]],
-    ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246796&color-id=507&size-id=10929","Envío estándar gratis",["36","36.5","41","42.5"]],
+    ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246796&color-id=507&size-id=10929","Envío estándar gratis",["36","36.5","41"]],
       ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-se-zapatillas-mujer-hbLYXYJ4/DD8959-100","Envío estándar gratis · Excluido de promociones",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]
     ]
   },
@@ -604,7 +604,7 @@ const catalog=[
  {"sku":"FJ4801-400","title":"Blue Patent · Cobalt Bliss","group":"Mujer","colors":["#9ac3ed"],"shops":[]},
  {"sku":"HM9605-001","title":"Astronomy Blue · Negro","group":"Hombre","colors":["#233643"],"shops":[["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-hm9605-001","Envío estándar gratis en Península",["36.5"]]]},
  {"sku":"FB8251-700","title":"SE · Bronzine / Playful Pink","group":"Mujer","colors":["#ad8651"],"shops":[["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-se-w-fb8251-700","Envío GLS a Península: 3,90 €",["37.5"]]]},
- {"sku":"IX5099-600","title":"SE · Arctic Pink","group":"Mujer","colors":["#f1c9d4"],"shops":[["Basketball Emotion","BE",103.99,"https://www.basketballemotion.com/es/comprar/sneakers/nike/air-force-1-07-se-sff-mujer-arctic-pink-arctic-pink-mtlc-summit-wht","Envío gratis a Península desde 60 € · Excluido de promociones",["35.5","36","36.5","38","38.5","39","40","41","42.5","43","44.5"]],["NOIRFONCE","NF",116.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-se-sff-w-ix5099-600","Envío estándar gratis en Península",["36","36.5","39","44.5"]]]},
+ {"sku":"IX5099-600","title":"SE · Arctic Pink","group":"Mujer","colors":["#f1c9d4"],"shops":[["Basketball Emotion","BE",103.99,"https://www.basketballemotion.com/es/comprar/sneakers/nike/air-force-1-07-se-sff-mujer-arctic-pink-arctic-pink-mtlc-summit-wht","Envío gratis a Península desde 60 € · Excluido de promociones",["35.5","36","36.5","38","38.5","39","40","41","42.5","43","44.5"]],["NOIRFONCE","NF",116.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-se-sff-w-ix5099-600","Envío estándar gratis en Península",["36","39","44.5"]]]},
  {"sku":"HV4406-600","title":"Burgundy Crush · Burdeos","group":"Mujer","colors":["#522e38"],"shops":[["Foot Locker","FL",110,"https://www.footlocker.es/product/nike-air-force-1-07-essential-mujer-zapatillas/315349773002.html","Envío estándar 5,49 € sin FLX · Gratis con FLX",["36.5","37.5","38"]],["AFEW STORE","AF",110.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-burgundy-crush-burgundy-crush-black","Envío estándar a España: 8,99 €",["37.5","38","38.5","39","40"]]]},
  {"sku":"IO0442-200","title":"Field Brown · Marrón / Sail","group":"Mujer","colors":["#785c49"],"shops":[["AFEW STORE","AF",113.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-field-brown-sail-field-brown","Envío estándar a España: 8,99 €",["37.5","38","38.5","40"]]]},
  {"sku":"FV6519-200","title":"Premium · Safari Oil Green","group":"Mujer","colors":["#747858","#c9a58e"],"shops":[["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prm-w-fv6519-200","Envío estándar gratis en Península",["36"]]]},
