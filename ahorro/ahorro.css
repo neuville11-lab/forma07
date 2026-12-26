@@ -162,3 +162,24 @@
  .highlight-topline{font-size:.65rem}
  .highlight-saved{font-size:.67rem}
 }
+
+/* Una sola operación ganadora por referencia y talla. */
+.catalog-price-caption{flex-basis:100%;font-size:.72rem;color:#486158;font-weight:650}
+.catalog-winning{display:grid;gap:.22rem;padding:.38rem .48rem;margin:0 0 .45rem;border:1px solid #d5e5d9;border-radius:7px;background:#edf5ee;color:#16473c;line-height:1.23;min-width:0;overflow-wrap:anywhere}
+.catalog-winning-store{font-size:.86rem}
+.catalog-winning small{font-size:.69rem;color:#3f5b50;line-height:1.25}
+.catalog-winning-method{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;font-size:.73rem;font-weight:760}
+.catalog-winning-method code{background:#fff;border:1px dashed #7ea58e;border-radius:4px;padding:.13rem .28rem;color:#124330;font-weight:850;font-size:.78rem}
+.catalog-winning-method .cashback-logo{width:26px;height:26px;flex:0 0 26px}
+.personal-price-control{display:flex!important;align-items:center;gap:.38rem;color:#46615a;font-size:.75rem;line-height:1.25;font-weight:680;min-width:0}
+.personal-price-control input{width:1rem;height:1rem;flex:none;accent-color:#064f4e}
+.catalog-filters .personal-price-control{grid-column:1/-1}
+.personal-price-control:focus-within{outline:2px solid #7ea58e;outline-offset:3px}
+.operation-cash-brand{display:flex;align-items:center;gap:.35rem;justify-content:flex-end;flex-wrap:wrap;font-size:.85rem;line-height:1.2}
+.operation-cash-brand .cashback-logo{flex:0 0 32px;width:32px;height:32px}
+.operation-panel .winning-conditions summary{cursor:pointer;font-size:.75rem;color:#fff;text-decoration:underline;text-underline-offset:.15em}
+.operation-panel .winning-conditions .saving-entry{margin-top:.3rem;color:#183d32;background:#f9fff9;border:0}
+.operation-panel .highlight-code-stack code{white-space:normal}
+.offer-direct{font-size:.72rem;color:#064f4e;text-decoration:underline;text-underline-offset:.13em}
+.offer.has-savings-hero>a{grid-column:3;grid-row:1}
+@media(max-width:670px){.offer.has-savings-hero>a{grid-column:2;grid-row:1}.offer.has-savings-hero .offer-sizes{grid-row:3}.catalog-winning{padding:.32rem .32rem}.catalog-winning small{font-size:.66rem}.catalog-winning-store{font-size:.8rem}.operation-cash-brand{font-size:.76rem}}
