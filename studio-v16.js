@@ -1002,12 +1002,13 @@ function renderOffers(){
   }
   if(/Precio socio/i.test(ship||''))store.append(el('small','Precio socio · requiere cuenta','offer-condition'));
   if(until)store.append(el('small','Campaña hasta el '+new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'Europe/Madrid'}).format(new Date(until)),'offer-condition'));
-  if(op.cash){
-   const cashbackLink=el('a','Activar cashback en '+op.cash.item.brand+' ↗','offer-direct');cashbackLink.href=safeURL(op.cash.item.href);cashbackLink.target='_blank';cashbackLink.rel='noopener noreferrer';store.append(cashbackLink,el('small','Si quieres el cashback, entra en la tienda desde el portal activado; el enlace directo no garantiza su seguimiento.','offer-condition'));
+  const stageCash=globalThis.FORMA07_SAVINGS?.operationStages(name,m.sku,price,savingContext(name,ship),includePersonal)?.cash?.cash||op.cash;
+  if(stageCash){
+   const cashbackLink=el('a','Activar cashback en '+stageCash.item.brand+' ↗','offer-direct');cashbackLink.href=safeURL(stageCash.item.href);cashbackLink.target='_blank';cashbackLink.rel='noopener noreferrer';store.append(cashbackLink,el('small','Si quieres el cashback, entra en la tienda desde el portal activado; el enlace directo no garantiza su seguimiento.','offer-condition'));
   }
   const metrics=el('div',null,'offer-metrics');
   const shipLabel=op.shipping.kind==='exact'?op.shipping.amount===0?'Gratis':euro.format(op.shipping.amount):op.shipping.kind==='minimum'?'Desde '+euro.format(op.shipping.amount)+' · confirma en cesta':'Por confirmar en cesta';
-  const panel=globalThis.FORMA07_SAVINGS?.operationPanel(op);
+  const panel=globalThis.FORMA07_SAVINGS?.operationPanel(name,m.sku,price,savingContext(name,ship),includePersonal);
   li.append(store);
   if(!panel){
    metrics.append(offerMetric('Producto',euro.format(price),'offer-product'),offerMetric('Envío',shipLabel,'offer-delivery'),offerMetric('Total con envío',op.total===null?'Por confirmar':(op.shipping.kind==='minimum'?'Desde ':'')+euro.format(op.total),'offer-total'));
