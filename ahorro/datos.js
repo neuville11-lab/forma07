@@ -99,17 +99,6 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       },
       {
         "tag": "cashback",
-        "title": "Tarjeta regalo Nike: 4 %",
-        "detail": "La promoción es cashback de una tarjeta regalo, no de la compra directa, y la tarjeta figura agotada. No se calcula ahorro.",
-        "href": "https://www.widilo.es/tarjeta-regalo/nike",
-        "checkedAt": "2026-12-25T08:11:37+01:00",
-        "reviewAfter": "2026-12-27T08:11:37+01:00",
-        "brand": "Widilo",
-        "rateLabel": "Agotada",
-        "eligibility": "unverified"
-      },
-      {
-        "tag": "cashback",
         "title": "Tasa española por tienda pendiente",
         "detail": "No hay porcentaje público verificable para esta referencia. Comprueba en tu cuenta. Solo los cupones publicados en iGraal pueden acumularse.",
         "href": "https://intercom-help.eu/es-igraal/es/articles/471223-que-es-el-cashback-y-como-se-calcula",
@@ -305,17 +294,6 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       },
       {
         "tag": "cashback",
-        "title": "Hasta 3,6 %, tramo Nike por confirmar",
-        "detail": "La cifra máxima no está verificada para Air Force 1. No descontamos.",
-        "href": "https://www.widilo.es/codigo-descuento/foot-locker",
-        "checkedAt": "2026-12-25T08:11:37+01:00",
-        "reviewAfter": "2026-12-27T08:11:37+01:00",
-        "brand": "Widilo",
-        "rateLabel": "Hasta 3,6 %",
-        "eligibility": "unverified"
-      },
-      {
-        "tag": "cashback",
         "title": "Tasa española por tienda pendiente",
         "detail": "No hay porcentaje público verificable para esta referencia. Comprueba en tu cuenta. Solo los cupones publicados en iGraal pueden acumularse.",
         "href": "https://intercom-help.eu/es-igraal/es/articles/471223-que-es-el-cashback-y-como-se-calcula",
@@ -347,29 +325,6 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
         "reviewAfter": "2026-12-26T00:00:00+01:00",
         "eligibility": "unverified",
         "method": "Invitación de Zalando"
-      },
-      {
-        "tag": "cashback",
-        "title": "5,45 % al comprar tarjeta regalo",
-        "detail": "5,45 % de cashback sobre el nominal de las tarjetas regalo disponibles de 10/25/50/100 €, máximo 200 € por compra. Válidas para calzado online de Zalando, no Privé. Se permite completar el pago con otro método; saldo remanente reutilizable hasta 5 años, no reembolsable. La elegibilidad del producto concreto se comprueba en cesta. No combinar con cashback directo o códigos no acreditados.",
-        "href": "https://www.widilo.es/tarjeta-regalo/zalando",
-        "checkedAt": "2026-12-26T14:14:00+01:00",
-        "reviewAfter": "2026-12-28T14:14:00+01:00",
-        "brand": "Widilo",
-        "rateLabel": "5,45 % vale",
-        "eligibility": "conditional",
-        "gift": {
-          "rate": 5.45,
-          "denominations": [
-            10,
-            25,
-            50,
-            100
-          ],
-          "max": 200,
-          "eligibleProduct": "conditional",
-          "online": true
-        }
       },
       {
         "tag": "cashback",
@@ -410,14 +365,6 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
         }
       },
       {
-        "tag": "limite",
-        "title": "Widilo: bienvenida, no cashback comprobado",
-        "detail": "Widilo muestra la promoción de nueva cuenta; Beruby no ofrece cashback actualmente. No confundir Privalia con Privé by Zalando.",
-        "href": "https://www.widilo.es/codigo-descuento/privalia",
-        "checkedAt": "2026-12-24",
-        "reviewAfter": "2026-12-26T00:00:00+01:00"
-      },
-      {
         "tag": "cashback",
         "title": "Tasa española por tienda pendiente",
         "detail": "No hay porcentaje público verificable para esta referencia. Comprueba en tu cuenta. Solo los cupones publicados en iGraal pueden acumularse.",
@@ -437,25 +384,6 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
         "href": "https://support.privatesportshop.com/hc/es/articles/32155276501788--Ten%C3%A9is-c%C3%B3digos-promocionales-activos",
         "checkedAt": "2026-12-25T08:11:37+01:00",
         "reviewAfter": "2026-12-27T08:11:37+01:00"
-      },
-      {
-        "tag": "cashback",
-        "title": "1,88 % general",
-        "detail": "Cashback de compras elegibles, base neta sin IVA ni envío. Solo códigos publicados en Widilo.",
-        "href": "https://www.widilo.es/codigo-descuento/private-sport-shop",
-        "checkedAt": "2026-12-25T08:11:37+01:00",
-        "reviewAfter": "2026-12-27T08:11:37+01:00",
-        "brand": "Widilo",
-        "eligibility": "conditional",
-        "calc": {
-          "base": "netVat",
-          "rates": [
-            {
-              "rate": 1.88,
-              "label": "Compras elegibles"
-            }
-          ]
-        }
       },
       {
         "tag": "cashback",
@@ -520,25 +448,6 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
         "min": 50.01,
         "eligibility": "conditional",
         "shippingFree": true
-      },
-      {
-        "tag": "cashback",
-        "title": "1,5 % general",
-        "detail": "Cashback de compras elegibles, base sin IVA ni envío; solo códigos publicados en Widilo. No hemos confirmado que WELCOME sea compatible.",
-        "href": "https://www.widilo.es/codigo-descuento/otrium",
-        "checkedAt": "2026-12-25T08:11:37+01:00",
-        "reviewAfter": "2026-12-27T08:11:37+01:00",
-        "brand": "Widilo",
-        "eligibility": "conditional",
-        "calc": {
-          "base": "netVat",
-          "rates": [
-            {
-              "rate": 1.5,
-              "label": "Compras elegibles"
-            }
-          ]
-        }
       },
       {
         "tag": "cashback",
@@ -2391,14 +2300,6 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       "provision": "https://intercom-help.eu/es-igraal/es/articles/471259-a-partir-de-que-cantidad-de-dinero-y-cuando-puedo-solicitar-mi-pago"
     },
     {
-      "brand": "Widilo",
-      "amount": null,
-      "state": "Consulta campaña de bienvenida",
-      "rule": "Comprueba las condiciones y la recompensa de alta vigentes en la plataforma. El bono de alta no forma parte del precio de la zapatilla.",
-      "href": "https://www.widilo.es/faq/bonus-widilo/como-obtengo-el-bonus-de-bienvenida",
-      "provision": "https://www.widilo.es/faq/mis-ingresos-y-pagos/todo-lo-que-necesitas-saber-sobre-el-pago-de-tu-monedero"
-    },
-    {
       "brand": "BestPrice",
       "amount": null,
       "state": "Consulta campaña de bienvenida",
@@ -2426,17 +2327,6 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       "href": "https://intercom-help.eu/es-igraal/es/articles/471226-como-me-registro-en-igraal",
       "inviteHref": "https://es.igraal.com/padrinazgo?padrino=sdjPG7aG&utm_medium=raf&utm_source=refer_friend",
       "evidence": "Captura facilitada por el titular de la campaña, 26/12/2026; no publicada"
-    },
-    {
-      "checkedAt": "2026-12-26T13:50:00+01:00",
-      "reviewAfter": "2026-12-28T13:50:00+01:00",
-      "eligibility": "conditional",
-      "brand": "Widilo",
-      "title": "3 € de saldo de bienvenida",
-      "amount": 3,
-      "detail": "Solo alta nueva estándar y correo confirmado. Un único abono de saldo, no descuento en caja; retirada a partir de 20 € de ganancias validadas.",
-      "href": "https://www.widilo.es/faq/bonus-widilo/como-obtengo-el-bonus-de-bienvenida",
-      "withdrawalHref": "https://www.widilo.es/faq/mis-ingresos-y-pagos/cual-es-el-plazo-para-recibir-mis-ganancias"
     },
     {
       "checkedAt": "2026-12-26T13:50:00+01:00",
