@@ -359,8 +359,11 @@ function guide(){
  for(const p of d.providers||[]){
   const card=node("article",null,"saving-provider");
   const heading=node("h3",null,"saving-provider-heading");heading.append(logo(p.brand),node("span",p.brand));
-  card.append(heading,node("p",p.amount||"Sin cifra verificada","saving-bonus"),shortChip(p.state,"saldo"),node("p",p.rule),link("Ver condiciones ↗",p.href));
-  if(p.provision)card.append(document.createTextNode(" · "),link("Cómo retirar ↗",p.provision));
+  const campaigns=(d.signupPrograms||[]).filter(x=>x.brand===p.brand&&current(x)&&x.eligibility!=="unverified");
+  const activeCampaign=campaigns.find(x=>x.special)||campaigns.find(x=>!x.special);
+  card.append(heading,node("p",activeCampaign?.title||p.amount||"Sin cifra verificada","saving-bonus"),shortChip(activeCampaign?.special?"Campaña de invitación temporal":activeCampaign?"Bonificación condicionada":p.state,"saldo"),node("p",activeCampaign?.detail||p.rule),link("Ver condiciones ↗",activeCampaign?.href||p.href));
+  if(activeCampaign?.inviteHref){card.append(node("p","Force07 puede recibir una recompensa por tu registro mediante esta invitación.","saving-note"),link("Registrarme con la invitación ↗",activeCampaign.inviteHref));}
+  if(p.provision||activeCampaign?.withdrawalHref)card.append(document.createTextNode(" · "),link("Cómo retirar ↗",activeCampaign?.withdrawalHref||p.provision));
   provider.append(card);
  }
  byId("saving-checked").textContent=new Intl.DateTimeFormat("es-ES",{dateStyle:"long",timeZone:"UTC"}).format(new Date(d.date+"T12:00:00Z"));
