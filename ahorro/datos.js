@@ -2396,5 +2396,45 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       "rule": "Comprueba las condiciones y la recompensa de alta vigentes en la plataforma. El bono de alta no forma parte del precio de la zapatilla.",
       "href": "https://es.beruby.com/foot-locker"
     }
+  ],
+  "signupPrograms": [
+    {
+      "checkedAt": "2026-12-26T13:50:00+01:00",
+      "reviewAfter": "2026-12-28T13:50:00+01:00",
+      "eligibility": "conditional",
+      "brand": "Widilo",
+      "title": "3 € de saldo de bienvenida",
+      "amount": 3,
+      "detail": "Solo alta nueva estándar y correo confirmado. Un único abono de saldo, no descuento en caja; retirada a partir de 20 € de ganancias validadas.",
+      "href": "https://www.widilo.es/faq/bonus-widilo/como-obtengo-el-bonus-de-bienvenida",
+      "withdrawalHref": "https://www.widilo.es/faq/mis-ingresos-y-pagos/cual-es-el-plazo-para-recibir-mis-ganancias"
+    },
+    {
+      "checkedAt": "2026-12-26T13:50:00+01:00",
+      "reviewAfter": "2026-12-28T13:50:00+01:00",
+      "eligibility": "conditional",
+      "brand": "iGraal",
+      "title": "3 € de bienvenida, sujeto a primera compra",
+      "detail": "Primera compra de al menos 10 € dentro de 3 meses y cashback automático de al menos 1 €. No hay un cashback de tienda confirmado en Force07; no se descuenta.",
+      "href": "https://intercom-help.eu/es-igraal/es/articles/471226-como-me-registro-en-igraal"
+    },
+    {
+      "checkedAt": "2026-12-26T13:50:00+01:00",
+      "reviewAfter": "2026-12-28T13:50:00+01:00",
+      "eligibility": "conditional",
+      "brand": "Soleback",
+      "title": "3 € al acumular 5 € de cashback",
+      "detail": "Requiere alcanzar 5 € de cashback acumulado en 45 días. Otros hitos: 4 € al alcanzar 15 € y 8 € al alcanzar 45 €. No se resta al comprar este par.",
+      "href": "https://soleback.com/en/welcome-bonus"
+    },
+    {
+      "checkedAt": "2026-12-26T13:50:00+01:00",
+      "reviewAfter": "2026-12-28T13:50:00+01:00",
+      "eligibility": "conditional",
+      "brand": "CashbackXL",
+      "title": "Vale de bienvenida de 2,50 €",
+      "detail": "No es efectivo. Se canjea cuando acumulas más de 2,50 € de cashback. No se resta al precio del par.",
+      "href": "https://www.cashbackxl.nl/service-contact?login=1&onderwerp=1&q=177&stap=onderwerp"
+    }
   ]
 });
