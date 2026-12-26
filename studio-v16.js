@@ -701,7 +701,7 @@ function quoteOffer(offer,sku){
  const ctx=savingContext(merchant,ship);
  const operation=globalThis.FORMA07_SAVINGS?.bestOperation(merchant,sku,price,ctx,includePersonal);
  if(operation)return {offer,operation};
- const shipping=ctx.delivery(price),total=shipping.kind==='exact'?(Math.round(price*100)+Math.round(shipping.amount*100))/100:null;
+ const shipping=ctx.delivery(price),total=shipping.kind!=='unknown'?(Math.round(price*100)+Math.round(shipping.amount*100))/100:null;
  return {offer,operation:{merchant,price,merch:price,shipping,total,payNow:total,coupon:null,cash:null}};
 }
 function compareQuote(a,b){
@@ -711,7 +711,7 @@ function compareQuote(a,b){
   if(y.total!==null)return 1;
   return x.price-y.price||x.merchant.localeCompare(y.merchant);
  }
- return x.total-y.total||x.payNow-y.payNow||Number(Boolean(x.personal))-Number(Boolean(y.personal))||x.merchant.localeCompare(y.merchant);
+ return x.total-y.total||Number(x.shipping.kind==='minimum')-Number(y.shipping.kind==='minimum')||x.payNow-y.payNow||Number(Boolean(x.personal))-Number(Boolean(y.personal))||x.merchant.localeCompare(y.merchant);
 }
 function rankOffers(shops,sku){return shops.map(o=>quoteOffer(o,sku)).sort(compareQuote);}
 function catalogueByPrice(term,group,wanted){
@@ -902,7 +902,7 @@ function showCatalog(){
   const cost=el('p',null,'catalog-cost');
   if(winner){
    if(winner.total===null)cost.append(el('span','Producto','catalog-price-prefix'),el('strong',euro.format(winner.price),'catalog-price-value'));
-   else cost.append(el('span',wanted?'Total': 'Desde','catalog-price-prefix'),el('strong',euro.format(winner.total),'catalog-price-value'),el('small',winner.cash?'Tras cashback · envío incluido':'Envío incluido','catalog-price-caption'));
+   else cost.append(el('span',winner.shipping.kind==='minimum'?'Desde':wanted?'Total': 'Desde','catalog-price-prefix'),el('strong',euro.format(winner.total),'catalog-price-value'),el('small',winner.shipping.kind==='minimum'?'Coste mínimo estimado':winner.cash?'Tras cashback · envío incluido':'Envío incluido','catalog-price-caption'));
   }else cost.append(el('span','Sin oferta vigente','catalog-price-empty'));
   content.append(cost);
   if(winner){
@@ -948,13 +948,15 @@ function estimateDelivery(name,price){
 }
 // Same delivery thresholds as the displayed comparison; calculate again after a coupon.
 function savingsDelivery(name,price,ship){
- if(!Number.isFinite(price)||price<0||/(?:env[ií]o|portes)[^·]{0,40}(?:por confirmar|no confirmado|pendiente|sin confirmar)|stock en tienda f[ií]sica/i.test(ship||''))return {kind:'unknown',amount:null};
+ if(!Number.isFinite(price)||price<0||/stock en tienda f[ií]sica/i.test(ship||''))return {kind:'unknown',amount:null};
+ const mins={'Footshop':5.49,'Privalia':3.95};
+ if(Object.prototype.hasOwnProperty.call(mins,name))return {kind:'minimum',amount:mins[name]};
+ if(/(?:env[ií]o|portes)[^·]{0,40}(?:por confirmar|no confirmado|pendiente|sin confirmar)|stock en tienda f[ií]sica/i.test(ship||''))return {kind:'unknown',amount:null};
  if(name==='11teamsports'&&price<75||name==='Ekinsport'&&price<=60)return {kind:'unknown',amount:null};
  if(name==='size?'&&price===90)return {kind:'unknown',amount:null};
  const exact={'Basketball Emotion':price>=60?0:4.99,'size?':price>90?0:4,'Unoporciento':price>=49.99?0:3.95,'Zalando':0,'11teamsports':0,'Ekinsport':0,'AW LAB':0,'AFEW STORE':price>=250?0:price>=140?5.99:8.99,'Otrium':price>=150?0:10,'NOIRFONCE':price>=80?0:3.90,'Nike':price>=99?0:5,'Foot Locker':5.49};
  if(Object.prototype.hasOwnProperty.call(exact,name))return {kind:'exact',amount:exact[name]};
- const mins={'Footshop':5.49,'Privalia':3.95};
- return Object.prototype.hasOwnProperty.call(mins,name)?{kind:'minimum',amount:mins[name]}:{kind:'unknown',amount:null};
+ return {kind:'unknown',amount:null};
 }
 function savingContext(name,ship){
  return {delivery:subtotal=>savingsDelivery(name,subtotal,ship),fullPrice:false,online:!/stock en tienda f[ií]sica/i.test(ship||'')};
@@ -985,7 +987,7 @@ function renderOffers(){
  const list=q('#offers');list.replaceChildren();
  const ranked=rankOffers(offersInSize(shops,wanted),m.sku);
  const hasUnknown=ranked.some(x=>x.operation.total===null);
- q('#price-note').textContent=(wanted?'Talla EU '+wanted.replace('.',',')+' · ':'')+(ranked.length?ranked.length+' ofertas, de menor a mayor coste final calculable (envío incluido; cashback condicionado).'+(hasUnknown?' Los portes pendientes quedan al final.':''):'Sin ofertas vigentes para esta talla o referencia.');
+ q('#price-note').textContent=(wanted?'Talla EU '+wanted.replace('.',',')+' · ':'')+(ranked.length?ranked.length+' ofertas, de menor a mayor coste estimado (portes mínimos cuando se conocen; cashback condicionado).'+(hasUnknown?' Los portes pendientes quedan al final.':''):'Sin ofertas vigentes para esta talla o referencia.');
  if(!ranked.length&&shops.length)list.append(el('li','No hay un precio consultado para esta talla. Prueba otra talla.','price-note'));
  ranked.forEach(({offer,operation:op},index)=>{
   const [name,initials,price,url,ship]=offer;
@@ -996,7 +998,7 @@ function renderOffers(){
   link.setAttribute('aria-label',(wanted?'Comprobar talla '+wanted.replace('.',',')+' en ':'Ver en ')+name+' (abre otra pestaña)');
   const store=el('div',null,'offer-store');store.append(merchant);
   if(index===0&&ranked.length>1&&op.total!==null){
-   li.classList.add('offer-lowest');store.append(el('span',hasUnknown?'Menor coste calculable':'Menor coste estimado','offer-rank'));
+   li.classList.add('offer-lowest');store.append(el('span',ranked.some(x=>x.operation.shipping.kind==='minimum')?'Menor coste mínimo estimado':hasUnknown?'Menor coste calculable':'Menor coste estimado','offer-rank'));
   }
   if(/Precio socio/i.test(ship||''))store.append(el('small','Precio socio · requiere cuenta','offer-condition'));
   if(until)store.append(el('small','Campaña hasta el '+new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'Europe/Madrid'}).format(new Date(until)),'offer-condition'));
@@ -1004,11 +1006,11 @@ function renderOffers(){
    const cashbackLink=el('a','Activar cashback en '+op.cash.item.brand+' ↗','offer-direct');cashbackLink.href=safeURL(op.cash.item.href);cashbackLink.target='_blank';cashbackLink.rel='noopener noreferrer';store.append(cashbackLink,el('small','Si quieres el cashback, entra en la tienda desde el portal activado; el enlace directo no garantiza su seguimiento.','offer-condition'));
   }
   const metrics=el('div',null,'offer-metrics');
-  const shipLabel=op.shipping.kind==='exact'?op.shipping.amount===0?'Gratis':euro.format(op.shipping.amount):op.shipping.kind==='minimum'?'Desde '+euro.format(op.shipping.amount):'Por confirmar en cesta';
+  const shipLabel=op.shipping.kind==='exact'?op.shipping.amount===0?'Gratis':euro.format(op.shipping.amount):op.shipping.kind==='minimum'?'Desde '+euro.format(op.shipping.amount)+' · confirma en cesta':'Por confirmar en cesta';
   const panel=globalThis.FORMA07_SAVINGS?.operationPanel(op);
   li.append(store);
   if(!panel){
-   metrics.append(offerMetric('Producto',euro.format(price),'offer-product'),offerMetric('Envío',shipLabel,'offer-delivery'),offerMetric('Total con envío',op.total===null?'Por confirmar':euro.format(op.total),'offer-total'));
+   metrics.append(offerMetric('Producto',euro.format(price),'offer-product'),offerMetric('Envío',shipLabel,'offer-delivery'),offerMetric('Total con envío',op.total===null?'Por confirmar':(op.shipping.kind==='minimum'?'Desde ':'')+euro.format(op.total),'offer-total'));
    li.append(metrics);
   }else li.classList.add('has-savings-hero');
   li.append(link);
@@ -1026,7 +1028,7 @@ function selectModel(i){
  q('#stage-color').textContent=m.title;
  const offers=rankOffers(currentShops(m),m.sku), best=offers[0]?.operation;
  q('#stage-price').textContent=best?(best.total===null?euro.format(best.price):'Desde '+euro.format(best.total)):'Sin oferta';
- q('#stage-price-note').textContent=best?best.merchant+' · '+(best.total===null?'Envío por confirmar':best.cash?'Tras cashback, envío incluido':'Envío incluido'):'Sin precio consultado vigente';
+ q('#stage-price-note').textContent=best?best.merchant+' · '+(best.total===null?'Envío por confirmar':best.shipping.kind==='minimum'?'Envío desde '+euro.format(best.shipping.amount)+' · confirma en cesta':best.cash?'Tras cashback, envío incluido':'Envío incluido'):'Sin precio consultado vigente';
  openHeroPhotos(m,i);
 }
 const personalToggles=[q('#catalog-personal'),q('#compare-personal')].filter(Boolean);
