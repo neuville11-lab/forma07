@@ -236,11 +236,11 @@ function offer(merchant,sku,price,ctx){
 /* One comparable operation, shared by catalogue, studio and shop list. */
 const publicCoupon=e=>e.tag==="caja"&&Boolean(e.sku&&e.code&&Number.isFinite(e.exactPrice))&&!e.shippingFree;
 const personalRate=e=>/cliente nuevo|cliente recurrente|primera compra|nuevos clientes/i.test(e.label||"");
-function bestOperation(merchant,sku,price,ctx={},personal=false,now=Date.now()){
- if(!validPrice(price))return null;
+function operationOptions(merchant,sku,price,ctx={},personal=false,now=Date.now()){
+ if(!validPrice(price))return {base:null,operations:[]};
  const shipping=shipAt(ctx,price),normal=shipping.kind!=="unknown"?cents(price+shipping.amount):null;
  const base={merchant,price,merch:price,shipping,payNow:normal,total:normal,coupon:null,cash:null,personal:false};
- if(ctx.online===false)return base;
+ if(ctx.online===false)return {base,operations:[base]};
  const entries=rows(merchant,sku).filter(e=>current(e,now));
  const coupons=entries.filter(e=>(e.tag==="caja"||e.tag==="posible")&&(publicCoupon(e)||personal))
   .map(item=>({item,quote:couponQuote(item,price,ctx,now),personal:!publicCoupon(item)}))
@@ -262,7 +262,15 @@ function bestOperation(merchant,sku,price,ctx={},personal=false,now=Date.now()){
   }
  }
  operations.sort((a,b)=>a.total-b.total||a.payNow-b.payNow||Number(a.personal)-Number(b.personal)||Number(Boolean(a.cash||a.coupon))-Number(Boolean(b.cash||b.coupon))||String(a.cash?.item.brand||a.coupon?.item.id||"").localeCompare(String(b.cash?.item.brand||b.coupon?.item.id||"")));
- return operations[0]||base;
+ return {base,operations};
+}
+function bestOperation(...args){const {base,operations}=operationOptions(...args);return operations[0]||base;}
+function operationStages(...args){
+ const {base,operations}=operationOptions(...args);if(!base)return null;
+ const winner=operations[0]||base;
+ const promo=winner.coupon?operations.find(o=>o.coupon===winner.coupon&&!o.cash):operations.find(o=>o.coupon&&!o.cash);
+ const cash=winner.cash?winner:operations.find(o=>o.cash&&(!promo||o.coupon===promo.coupon))||operations.find(o=>o.cash&&!o.coupon);
+ return {base,winner,promo:promo||null,cash:cash||null};
 }
 function operationShipping(op){return op.shipping.kind==="minimum"?"Envío desde "+euro(op.shipping.amount)+" · confirma en cesta":"Envío "+(op.shipping.amount===0?"gratis":euro(op.shipping.amount));}
 function operationName(op){
@@ -290,28 +298,46 @@ function operationBadge(op,unknownAlternative=false){
  if(unknownAlternative)out.append(node("small","Hay otra tienda con envío sin confirmar"));
  return out;
 }
-function operationPanel(op,{isBest=false,otherUnknown=false}={}){
- if(!op||op.total===null)return null;
- if(!op.coupon&&!op.cash)return null;
- const area=node("section",null,"offer-highlight");
- const panel=node("div",null,"highlight-primary operation-panel");
- const head=node("div",null,"highlight-topline");head.append(node("span",op.cash?"COSTE TRAS CASHBACK":"TOTAL CON PROMOCIÓN"));
- if(op.personal)head.append(node("span","CONDICIÓN PERSONAL","highlight-saved"));
- const body=node("div",null,"highlight-body"),prices=node("div",null,"highlight-price-stack"),method=node("div",null,"highlight-code-stack");
- prices.append(node("strong",(op.shipping.kind==="minimum"?"Desde ":"")+euro(op.total),"highlight-effective"),node("span",op.shipping.kind==="minimum"?"Coste mínimo estimado · confirma en cesta":op.cash?"Si el portal valida el cashback · envío incluido":"Incluye envío a Península · si se aplica","highlight-label"));
- if(op.coupon){method.append(node("span",op.coupon.quote.shippingFree?"ENVÍO CON":"CÓDIGO / CONDICIÓN","highlight-code-label"),node("code",operationName(op),"highlight-code"));const expires=deadline(op.coupon.item);if(expires)method.append(node("small","Hasta "+expires,"highlight-expiry"));}
- if(op.cash){const brand=brandOf(op.cash.item)||"Cashback";const b=node("div",null,"operation-cash-brand");b.append(logo(brand),node("strong",brand+" "+percent(op.cash.entry.rate)));method.append(b,node("small",op.cash.entry.label||"Compra elegible","highlight-expiry"));}
- body.append(prices,method);
- const foot=node("div",null,"highlight-breakdown");
- if(op.cash)foot.append(node("span","Producto "+euro(op.merch)+" · "+operationShipping(op).toLowerCase()),node("span","Pagas "+(op.shipping.kind==="minimum"?"desde ":"")+euro(op.payNow)+" · recuperas "+euro(op.cash.q.back)+" después"),node("span","Activa el portal antes de abrir la tienda."));
- else foot.append(node("span","Producto "+euro(op.merch)+" · "+operationShipping(op).toLowerCase()),node("span","Sujeto a condiciones de la tienda."));
- const conditions=node("details",null,"winning-conditions");conditions.append(node("summary","Condiciones y fuente"));
- if(op.coupon)conditions.append(info(op.coupon.item,op.price));
- if(op.cash)conditions.append(info(op.cash.item,op.price));
- panel.append(head,body,foot,conditions);area.append(panel);return area;
+function stageTotal(op){return op.total===null?"Por confirmar":(op.shipping.kind==="minimum"?"Desde ":"")+euro(op.total);}
+function stageShip(op){return op.shipping.kind==="unknown"?"Envío por confirmar":operationShipping(op);}
+function stageRow(number,title,op,{note=null,winning=false,extra=null}={}){
+ const row=node("div",null,"price-stage"+(winning?" stage-winner":"")+(!op?" stage-inactive":""));
+ const left=node("div",null,"stage-meta"),label=node("div",null,"stage-label");label.append(node("span",number,"stage-number"),node("strong",title));left.append(label);
+ if(extra)left.append(extra);
+ if(op)left.append(node("small","Producto "+euro(op.merch)+" · "+stageShip(op).toLowerCase(),"stage-breakdown"));
+ if(note)left.append(node("small",note,"stage-note"));
+ row.append(left);
+ if(op){const right=node("div",null,"stage-amount");right.append(node("span",op.cash?"Coste efectivo estimado":"Total a pagar"),node("strong",stageTotal(op)));row.append(right);}
+ return row;
+}
+function signupStage(cash){
+ if(!cash)return null;
+ const brand=brandOf(cash.cash.item);const program=(d.signupPrograms||[]).find(x=>x.brand===brand&&current(x)&&x.eligibility!=="unverified");if(!program)return null;
+ const infoLine=node("div",null,"stage-method");infoLine.append(logo(brand),node("strong",program.title));
+ const terms=node("div",null,"stage-note");terms.append(node("span",program.detail));if(program.href)terms.append(link("Ver condiciones oficiales ↗",program.href));if(program.withdrawalHref)terms.append(link("Condiciones de retirada ↗",program.withdrawalHref));
+ const eligiblePotential=brand==="Widilo"&&cash.total!==null&&Number.isFinite(program.amount)&&cash.total>=program.amount;
+ const note=eligiblePotential?"Coste efectivo potencial tras saldo: "+(cash.shipping.kind==="minimum"?"desde ":"")+euro(cents(cash.total-program.amount))+" · no descuento inmediato ni incluido en el orden.":"Bonificación independiente; no se ha restado al precio de este par.";
+ const row=stageRow("4","Si eres nuevo/a en "+brand,null,{extra:infoLine,note});row.querySelector(".stage-meta").append(terms);return row;
+}
+function operationPanel(merchant,sku,price,ctx,personal){
+ const s=operationStages(merchant,sku,price,ctx,personal);if(!s)return null;
+ const {base,winner,promo,cash}=s;
+ const area=node("section",null,"offer-highlight price-stages");
+ const panel=node("div",null,"price-stage-list");
+ panel.append(stageRow("1","Sin código",base,{winning:!winner.coupon&&!winner.cash,note:base.shipping.kind==="minimum"?"Coste mínimo estimado · confirma en cesta":null}));
+ if(promo){const method=node("div",null,"stage-method");method.append(node("code",operationName(promo)));const expires=deadline(promo.coupon.item);if(expires)method.append(node("small","Hasta "+expires));panel.append(stageRow("2","Con código / promoción",promo,{extra:method,winning:!!winner.coupon&&!winner.cash&&winner.coupon===promo.coupon,note:promo.personal?"Solo si cumples la condición personal":null}));}
+ else panel.append(stageRow("2","Con código",null,{note:"Sin código público aplicable"+(personal?"":" · ventajas personales opcionales")}));
+ if(cash){const method=node("div",null,"stage-method"),brand=brandOf(cash.cash.item)||"Cashback";method.append(logo(brand),node("strong",brand+" · "+percent(cash.cash.entry.rate)));const incompatible=promo&&!cash.coupon;
+ const note=(incompatible?"Alternativa sin código: combinación no acreditada. ":"")+"Pagas "+(cash.shipping.kind==="minimum"?"desde ":"")+euro(cash.payNow)+" · recuperas "+euro(cash.cash.q.back)+" si el portal valida la compra.";
+ panel.append(stageRow("3",cash.coupon?"Con código + cashback":"Con cashback"+(incompatible?" (sin código)":""),cash,{extra:method,winning:cash===winner,note}));
+ }else panel.append(stageRow("3","Con cashback",null,{note:promo?"No hay cashback compatible confirmado":"No hay cashback verificable para este producto"}));
+ const signup=signupStage(cash);if(signup)panel.append(signup);
+ const conditions=node("details",null,"winning-conditions stage-conditions");conditions.append(node("summary","Condiciones y fuentes"));
+ if(promo)conditions.append(info(promo.coupon.item,promo.price));if(cash){conditions.append(info(cash.cash.item,cash.price));conditions.append(node("p","Activa el portal antes de abrir la tienda. El enlace directo no garantiza el seguimiento."));}if(promo||cash)panel.append(conditions);
+ area.append(panel);return area;
 }
 
-globalThis.FORMA07_SAVINGS={offer,highlight,catalogCoupon,promotionSummary,bestOperation,operationBadge,operationPanel};
+globalThis.FORMA07_SAVINGS={offer,highlight,catalogCoupon,promotionSummary,bestOperation,operationStages,operationBadge,operationPanel};
 const byId=id=>document.getElementById(id);
 function guideRows(name){
  const grouped=new Map();
