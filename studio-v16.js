@@ -14,7 +14,7 @@ const shopAdditions={
     ["AFEW STORE","AF",94.99,"https://en.afew-store.com/products/nike-air-force-1-07-white-white","Envío estándar a España: 8,99 €",["42","42.5","44.5","45","45.5"]],
     ["Gorilla Outlet","GO",91,"https://www.gorillaoutlet.es/product/zapatillas-nike-air-force-1-07-cw2288-111-originales-caja-original-p-0194500874923","Último par al consultar · EU 42",["42"],null,"2026-12-17T20:00:00+01:00"],
     ["NOIRFONCE","NF",99.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-111","Tallas vistas: 38,5 / 45,5 / 46",["38.5","45.5","46"]],
-    ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-cw2288-111","Envío gratis indicado · Tallas consultadas",["43","45.5","52.5"]],
+    ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-cw2288-111","Envío gratis indicado · Tallas consultadas",["43","52.5"]],
     [
       "AW LAB",
       "AW",
@@ -571,7 +571,7 @@ const sizeOfficialOffers={
 };
 const snipesDec22Offers={"IR0951-201":["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-101430","Envío estándar gratis desde 85 €",["41","44.5"]],"FJ4146-007":["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-beige-105577","Envío estándar gratis desde 85 €",["40","40.5","41","42","42.5","43","44","44.5","45","46","47.5"]],"IU7592-001":["SNIPES","SN",129.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-negro-101434","Envío estándar gratis desde 85 €",["41"],"2026-12-22T18:07:00Z"],"IV3472-001":["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-gris-105514","Envío estándar gratis desde 85 €",["40","40.5","41","42","42.5","44","44.5"]],"IX7786-001":["SNIPES","SN",129.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-gris-105510","Envío estándar gratis desde 85 €",["40","40.5","41","42","42.5","43","44","44.5","45","46"]],"IM5751-200":["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-101428","Envío estándar gratis desde 85 €",["40","42","42.5","44"]],"FJ4146-006":["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-negro-105574","Envío estándar gratis desde 85 €",["41","42","42.5","43","44","44.5","45","46"]]};
 const catalog=[
- {"sku":"JA7384-001","title":"Negro / Taupe","group":"Hombre","colors":["#b28b60","#1c1b19"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-1VL07sZ5/JA7384-001","Envío estándar gratis",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","47","47.5","48.5","49.5"]]]},
+ {"sku":"JA7384-001","title":"Negro / Taupe","group":"Hombre","colors":["#b28b60","#1c1b19"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-1VL07sZ5/JA7384-001","Envío estándar gratis",["38.5","39","40","40.5","41","42","42.5","43","44.5","45","45.5","47","47.5","48.5","49.5"]]]},
  {"sku":"IR2429-601","title":"SE Premium+ · Burdeos / Oro metalizado","group":"Mujer","colors":["#7d183b","#ad8a4b"],"shops":[["Nike","NI",139.99,"https://www.nike.com/es/t/air-force-1-07-se-premium-zapatillas-mujer-PzXQnVmt/IR2429-601","Envío estándar gratis",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]]},
  {"sku":"JF5504-076","title":"Premium · Geyser Grey / Light Smoke Grey","group":"Hombre","colors":["#a8b8b4","#efefeb"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-premium-zapatillas-hombre-Cvewg6Ah/JF5504-076","Envío estándar gratis",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]]]},
  {"sku":"JA8533-133","title":"Sail / Pale Ivory / Oro metalizado","group":"Hombre","colors":["#e9e9e1","#a8aba7"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-QqlrzciQ/JA8533-133","Envío estándar gratis",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]]]},
@@ -590,7 +590,7 @@ const catalog=[
  {"sku":"DV3808-111","title":"Next Nature · Blanco / Washed Coral","group":"Mujer","colors":["#f7f6f1","#efc4ad"],"shops":[["Basketball Emotion","BE",47.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-next-nature-white-washed-coral-white","Envío estándar a Península: 4,99 € · Gratis desde 60 €",["36"]]]},
  {"sku":"IR0952-100","title":"LV8 · Blanco / Swoosh negro","group":"Hombre","colors":["#f7f6f1","#202020"],"shops":[["11teamsports","11",83.9,"https://11teamsports.es/p/nike-air-force-1-07-lv8-sneaker-ir0952-100","Envío gratis desde 75 €",["41","42","42.5","43","44","45.5"],"2026-12-23T19:00:00Z"]]},
   {"sku":"IB7695-200","title":"Leopard · Baroque Brown / Sesame / Sail","group":"Mujer","colors":["#b28b5b","#26221f","#e8e1d3"],"shops":[["Privalia","PR",59.99,"https://es.privalia.com/gr/product/899549/105939585","Precio socio · Envío por confirmar",["35.5","44","44.5","48.5","50"],"2027-01-05T06:00:00+01:00"]]},
-  {"sku":"IQ9964-600","title":"SE · Silt Red / Pink Foam / Oro","group":"Mujer","colors":["#d9b8b1","#f5ede6","#c5a363"],"shops":[["Privalia","PR",44.99,"https://es.privalia.com/gr/product/899549/105998856","Precio socio · Envío por confirmar",["44","44.5"],"2027-01-05T06:00:00+01:00"]]},
+  {"sku":"IQ9964-600","title":"SE · Silt Red / Pink Foam / Oro","group":"Mujer","colors":["#d9b8b1","#f5ede6","#c5a363"],"shops":[["Privalia","PR",44.99,"https://es.privalia.com/gr/product/899549/105998856","Precio socio · Envío por confirmar",["44"],"2027-01-05T06:00:00+01:00"]]},
   {"sku":"CZ0270-105","title":"ESS · Blanco / Dorado","group":"Mujer","colors":["#f5f4ed","#d6bf8c"],"shops":[["11teamsports","11",119.99,"https://11teamsports.es/p/nike-wmns-air-force-1-07-ess-cz0270-105","Envío gratis desde 75 €",["38","38.5"]]]},
  {"sku":"JA5714-900","title":"SE Leopard · Multicolor / Bucktan / Desert Ochre / Negro","group":"Mujer","colors":["#b58a54","#98642e","#171717"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-se-leopard-zapatillas-mujer-XOevZdXR/JA5714-900","Envío estándar gratis",["36","38","38.5","39","42","43","44","44.5"]]]},
  {"sku":"IX5100-500","title":"SE Velvet · Barely Grape / Plata metalizado","group":"Mujer","colors":["#d7c6db","#d4d4d7"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-se-velvet-zapatillas-mujer-v0ot8Z6a/IX5100-500","Envío estándar gratis",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46"]]]},
@@ -992,8 +992,8 @@ function renderOffers(){
   const until=offer.slice(6).find(x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(x));
   const availability=productSizes(offer);
   const li=el('li',null,'offer'),merchant=el('div',null,'merchant'),icon=el('span',initials);icon.setAttribute('aria-hidden','true');merchant.append(icon,el('span',name));
-  const link=el('a',op.cash?'Activar cashback':wanted?'Ver talla':'Ver en tienda');link.href=safeURL(op.cash?.item.href||url);link.target='_blank';link.rel='noopener noreferrer';
-  link.setAttribute('aria-label',op.cash?'Activar cashback en '+op.cash.item.brand+' (abre otra pestaña)':(wanted?'Comprobar talla '+wanted.replace('.',',')+' en ':'Ver en ')+name+' (abre otra pestaña)');
+  const link=el('a',wanted?'Ver talla':'Ver en tienda');link.href=safeURL(url);link.target='_blank';link.rel='noopener noreferrer';
+  link.setAttribute('aria-label',(wanted?'Comprobar talla '+wanted.replace('.',',')+' en ':'Ver en ')+name+' (abre otra pestaña)');
   const store=el('div',null,'offer-store');store.append(merchant);
   if(index===0&&ranked.length>1&&op.total!==null){
    li.classList.add('offer-lowest');store.append(el('span',hasUnknown?'Menor coste calculable':'Menor coste estimado','offer-rank'));
@@ -1001,7 +1001,7 @@ function renderOffers(){
   if(/Precio socio/i.test(ship||''))store.append(el('small','Precio socio · requiere cuenta','offer-condition'));
   if(until)store.append(el('small','Campaña hasta el '+new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',timeZone:'Europe/Madrid'}).format(new Date(until)),'offer-condition'));
   if(op.cash){
-   const direct=el('a','Consultar talla en tienda','offer-direct');direct.href=safeURL(url);direct.target='_blank';direct.rel='noopener noreferrer';direct.title='Después de comprobar talla, vuelve al portal para activar cashback y comprar desde allí.';store.append(direct);
+   const cashbackLink=el('a','Activar cashback en '+op.cash.item.brand+' ↗','offer-direct');cashbackLink.href=safeURL(op.cash.item.href);cashbackLink.target='_blank';cashbackLink.rel='noopener noreferrer';store.append(cashbackLink,el('small','Si quieres el cashback, entra en la tienda desde el portal activado; el enlace directo no garantiza su seguimiento.','offer-condition'));
   }
   const metrics=el('div',null,'offer-metrics');
   const shipLabel=op.shipping.kind==='exact'?op.shipping.amount===0?'Gratis':euro.format(op.shipping.amount):op.shipping.kind==='minimum'?'Desde '+euro.format(op.shipping.amount):'Por confirmar en cesta';
