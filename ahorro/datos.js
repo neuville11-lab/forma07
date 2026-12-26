@@ -351,13 +351,25 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       {
         "tag": "cashback",
         "title": "5,45 % al comprar tarjeta regalo",
-        "detail": "Tarjetas regalo de 10/25/50/100 €, límite 200 € por compra. El ahorro se refiere al nominal del vale, no al importe exacto de la zapatilla. No aplica en Privé. No descontamos como cashback de compra.",
+        "detail": "5,45 % de cashback sobre el nominal de las tarjetas regalo disponibles de 10/25/50/100 €, máximo 200 € por compra. Válidas para calzado online de Zalando, no Privé. Se permite completar el pago con otro método; saldo remanente reutilizable hasta 5 años, no reembolsable. La elegibilidad del producto concreto se comprueba en cesta. No combinar con cashback directo o códigos no acreditados.",
         "href": "https://www.widilo.es/tarjeta-regalo/zalando",
-        "checkedAt": "2026-12-25T08:11:37+01:00",
-        "reviewAfter": "2026-12-27T08:11:37+01:00",
+        "checkedAt": "2026-12-26T14:14:00+01:00",
+        "reviewAfter": "2026-12-28T14:14:00+01:00",
         "brand": "Widilo",
         "rateLabel": "5,45 % vale",
-        "eligibility": "unverified"
+        "eligibility": "conditional",
+        "gift": {
+          "rate": 5.45,
+          "denominations": [
+            10,
+            25,
+            50,
+            100
+          ],
+          "max": 200,
+          "eligibleProduct": "conditional",
+          "online": true
+        }
       },
       {
         "tag": "cashback",
@@ -386,12 +398,16 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       {
         "tag": "posible",
         "title": "−10 € con invitación personal",
-        "detail": "Cheque para nuevas cuentas invitadas, válido 30 días; no acumulable y sujeto a compras directas de Privalia/Veepee. Mínimo del invitado sin confirmar, no sumamos a la cesta.",
-        "href": "https://ayuda.privalia.es/article/578-altas-de-mis-amigos",
-        "checkedAt": "2026-12-25T08:11:37+01:00",
-        "reviewAfter": "2026-12-27T08:11:37+01:00",
+        "detail": "Cheque de 10 € para nueva cuenta invitada, válido 30 días; no acumulable, solo productos vendidos y expedidos por Privalia (no Marketplace, viajes, Re-turn, cupones ni pagos externos). El mínimo de cesta del invitado no está confirmado; 40 € corresponde a la regla del padrino. El descuento se muestra como hipótesis, no se usa en el ranking ni se acumula con cashback.",
+        "href": "https://ayuda.privalia.es/article/577-como-funciona",
+        "checkedAt": "2026-12-26T14:14:00+01:00",
+        "reviewAfter": "2026-12-28T14:14:00+01:00",
         "eligibility": "unverified",
-        "method": "Invitación individual"
+        "method": "Invitación individual",
+        "hypotheticalVoucher": {
+          "fixed": 10,
+          "validDays": 30
+        }
       },
       {
         "tag": "limite",
