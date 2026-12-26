@@ -12,7 +12,7 @@ const validPrice=p=>Number.isFinite(p)&&p>0;
 const current=(e,now=Date.now())=>[e.until,e.reviewAfter].every(t=>!t||(Number.isFinite(Date.parse(t))&&now<Date.parse(t)));
 const calcAllowed=e=>e.eligibility==="confirmed"||e.eligibility==="conditional";
 function rows(merchant,sku){return (d.shops[merchant]||[]).filter(e=>current(e)&&(!e.sku||!sku||e.sku===sku)&&(!Array.isArray(e.skus)||!sku||e.skus.includes(sku))&&(!e.excludedSkus||!sku||!e.excludedSkus.includes(sku)));}
-const logoFiles={"ShopBuddies":"shopbuddies",CashbackXL:"cashbackxl",Rakuten:"rakuten",TopCashback:"topcashback",Beruby:"beruby",BestPrice:"bestprice",Widilo:"widilo",iGraal:"igraal"};
+const logoFiles={"ShopBuddies":"shopbuddies",CashbackXL:"cashbackxl",Rakuten:"rakuten",TopCashback:"topcashback",Beruby:"beruby",BestPrice:"bestprice",iGraal:"igraal"};
 const logoRoot=new URL("logos/",document.currentScript.src);
 function logo(brand){
  const base=node("span",null,"cashback-logo");base.setAttribute("aria-hidden","true");
@@ -315,7 +315,7 @@ function signupStage(cash){
  const brand=brandOf(cash.cash.item);const program=(d.signupPrograms||[]).find(x=>x.brand===brand&&current(x)&&x.eligibility!=="unverified");if(!program)return null;
  const infoLine=node("div",null,"stage-method");infoLine.append(logo(brand),node("strong",program.title));
  const terms=node("div",null,"stage-note");terms.append(node("span",program.detail));if(program.href)terms.append(link("Ver condiciones oficiales ↗",program.href));if(program.withdrawalHref)terms.append(link("Condiciones de retirada ↗",program.withdrawalHref));
- const eligiblePotential=brand==="Widilo"&&cash.total!==null&&Number.isFinite(program.amount)&&cash.total>=program.amount;
+ const eligiblePotential=program.singlePurchaseCashCredit===true&&cash.total!==null&&Number.isFinite(program.amount)&&cash.total>=program.amount;
  const note=eligiblePotential?"Coste efectivo potencial tras saldo: "+(cash.shipping.kind==="minimum"?"desde ":"")+euro(cents(cash.total-program.amount))+" · no descuento inmediato ni incluido en el orden.":"Bonificación independiente; no se ha restado al precio de este par.";
  const row=stageRow("4","Si eres nuevo/a en "+brand,null,{extra:infoLine,note});row.querySelector(".stage-meta").append(terms);return row;
 }
@@ -340,8 +340,8 @@ function invitationQuote(merchant,sku,price,ctx={},now=Date.now()){
 function giftStage(gift){
  if(!gift)return null;const brand=brandOf(gift.item)||"Portal";const method=node("div",null,"stage-method");method.append(logo(brand),node("strong",brand+" · "+percent(gift.item.gift.rate)+" sobre tarjetas"));const cards=gift.cards.map(x=>euro(x)).join(" + ");
  const extraPay=gift.shipping.kind==="unknown"?euro(gift.remainder)+" + portes por confirmar":(gift.shipping.kind==="minimum"?"desde ":"")+euro(cents(gift.remainder+gift.shipping.amount));
- const note="Compras tarjetas: "+cards+" = "+euro(gift.nominal)+". Pagas en tienda la diferencia y portes: "+extraPay+". Recuperas "+euro(gift.back)+" si Widilo valida la compra de los vales. Saldo sobrante: 0 €. Alternativa condicionada a que Zalando admita los vales en esa cesta; no incluida en el orden ni acumulada con otro cashback o código.";
- const row=stageRow("↳","Alternativa: tarjeta regalo",gift,{note,extra:method});const detail=node("div",null,"stage-note");detail.append(link("Ver / comprar tarjetas en Widilo ↗",gift.item.href));row.querySelector(".stage-meta").append(detail);return row;
+ const note="Compras tarjetas: "+cards+" = "+euro(gift.nominal)+". Pagas en tienda la diferencia y portes: "+extraPay+". Recuperas "+euro(gift.back)+" si "+brand+" valida la compra de los vales. Saldo sobrante: 0 €. Alternativa condicionada a que Zalando admita los vales en esa cesta; no incluida en el orden ni acumulada con otro cashback o código.";
+ const row=stageRow("↳","Alternativa: tarjeta regalo",gift,{note,extra:method});const detail=node("div",null,"stage-note");detail.append(link("Ver / comprar tarjetas en "+brand+" ↗",gift.item.href));row.querySelector(".stage-meta").append(detail);return row;
 }
 function operationPanel(merchant,sku,price,ctx,personal){
  const s=operationStages(merchant,sku,price,ctx,personal);if(!s)return null;
