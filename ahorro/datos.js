@@ -470,6 +470,25 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
         "brand": "iGraal",
         "rateLabel": "Consultar",
         "eligibility": "unverified"
+      },
+      {
+        "tag": "cashback",
+        "title": "2 % en compras web",
+        "detail": "Compras elegibles sin IVA, tasas ni envío; solo ofertas y cupones autorizados en la ficha. No se ha verificado el modelo en la cesta. Una sola plataforma de cashback.",
+        "href": "https://rakuten.es/tiendas/private-sport-shop",
+        "checkedAt": "2026-12-26T08:10:00+01:00",
+        "reviewAfter": "2026-12-28T08:10:00+01:00",
+        "brand": "Rakuten",
+        "eligibility": "conditional",
+        "calc": {
+          "base": "netVat",
+          "rates": [
+            {
+              "rate": 2,
+              "label": "Compras elegibles"
+            }
+          ]
+        }
       }
     ],
     "Otrium": [
@@ -515,6 +534,25 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
         "brand": "iGraal",
         "rateLabel": "Consultar",
         "eligibility": "unverified"
+      },
+      {
+        "tag": "cashback",
+        "title": "2,10 % en compras web sin cupón",
+        "detail": "Compra web elegible; sin IVA, tasas ni envío. 0 % con cupón (incluido WELCOME) o en la app. No acumulable con otro cashback. Sin pago contra reembolso, transferencia o a plazos. No se ha verificado el par en cesta.",
+        "href": "https://es.beruby.com/otrium",
+        "checkedAt": "2026-12-26T08:10:00+01:00",
+        "reviewAfter": "2026-12-28T08:10:00+01:00",
+        "brand": "Beruby",
+        "eligibility": "conditional",
+        "calc": {
+          "base": "netVat",
+          "rates": [
+            {
+              "rate": 2.1,
+              "label": "Compras elegibles sin cupón"
+            }
+          ]
+        }
       }
     ],
     "NOIRFONCE": [
@@ -2232,6 +2270,29 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
         "brand": "Soleback",
         "rateLabel": "2,5–4 %",
         "eligibility": "unverified"
+      },
+      {
+        "tag": "cashback",
+        "title": "4,20 % cliente nuevo / 2,80 % recurrente",
+        "detail": "Solo compra web elegible; sin IVA, tasas ni envío. 0 % para productos ULE y compras en la app. Sin cupones externos, pago contra reembolso, transferencia o a plazos. No se ha comprobado el producto en la cesta.",
+        "href": "https://es.beruby.com/footshop",
+        "checkedAt": "2026-12-26T08:10:00+01:00",
+        "reviewAfter": "2026-12-28T08:10:00+01:00",
+        "brand": "Beruby",
+        "eligibility": "conditional",
+        "calc": {
+          "base": "netVat",
+          "rates": [
+            {
+              "rate": 4.2,
+              "label": "Cliente nuevo"
+            },
+            {
+              "rate": 2.8,
+              "label": "Cliente recurrente"
+            }
+          ]
+        }
       }
     ],
     "AW LAB": [
@@ -2261,13 +2322,24 @@ globalThis.FORMA07_SAVING_DATA = Object.freeze({
       {
         "tag": "cashback",
         "title": "5 % normal / 2,5 % rebajas / 1 % cupón autorizado",
-        "detail": "Solo cupones autorizados por el portal. La aplicación en app no está confirmada; base IVA/portes no confirmada.",
+        "detail": "Solo navegador; la app de size? y los códigos ajenos quedan excluidos. Hoy no hay códigos disponibles según la ficha. 1 % solo con un código autorizado. Base de IVA y envío sin confirmar; no se calcula en euros.",
         "href": "https://soleback.com/es/tiendas/size/es",
-        "checkedAt": "2026-12-25T08:11:37+01:00",
-        "reviewAfter": "2026-12-27T08:11:37+01:00",
+        "checkedAt": "2026-12-26T08:10:00+01:00",
+        "reviewAfter": "2026-12-28T08:10:00+01:00",
         "brand": "Soleback",
         "rateLabel": "1–5 %",
         "eligibility": "unverified"
+      },
+      {
+        "tag": "cashback",
+        "title": "3,5 % anunciado; pendiente de confirmar",
+        "detail": "La ficha española anuncia el 3,5 %, pero no hemos confirmado su vigencia y elegibilidad para cada Air Force 1. No lo combines con APP10 ni con códigos ajenos; no calculamos el efectivo.",
+        "href": "https://rakuten.es/tiendas/size",
+        "checkedAt": "2026-12-26T08:10:00+01:00",
+        "reviewAfter": "2026-12-28T08:10:00+01:00",
+        "brand": "Rakuten",
+        "eligibility": "unverified",
+        "rateLabel": "3,5 % anunciado"
       }
     ],
     "Unoporciento": [
