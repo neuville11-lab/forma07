@@ -319,25 +319,51 @@ function signupStage(cash){
  const note=eligiblePotential?"Coste efectivo potencial tras saldo: "+(cash.shipping.kind==="minimum"?"desde ":"")+euro(cents(cash.total-program.amount))+" · no descuento inmediato ni incluido en el orden.":"Bonificación independiente; no se ha restado al precio de este par.";
  const row=stageRow("4","Si eres nuevo/a en "+brand,null,{extra:infoLine,note});row.querySelector(".stage-meta").append(terms);return row;
 }
+// A gift-card purchase is an independent payment route, not merchant cashback.
+function giftQuote(merchant,sku,price,ctx={},now=Date.now()){
+ if(!validPrice(price)||ctx.online===false)return null;
+ const item=rows(merchant,sku).find(x=>x.gift&&current(x,now)&&x.eligibility==="conditional");if(!item)return null;
+ const g=item.gift,shipping=shipAt(ctx,price);const max=Math.floor(Math.min(price,g.max));const den=g.denominations.filter(x=>Number.isInteger(x)&&x>0).sort((a,b)=>b-a);
+ if(!Number.isFinite(max)||max<1||!den.length||!Number.isFinite(g.rate)||g.rate<=0)return null;
+ const ways=Array(max+1).fill(null);ways[0]=[];
+ for(let n=1;n<=max;n++)for(const amount of den){const prev=ways[n-amount];if(prev&&(!ways[n]||prev.length+1<ways[n].length))ways[n]=[...prev,amount];}
+ let nominal=max;while(nominal>0&&!ways[nominal])nominal--;if(!nominal)return null;
+ const cards=ways[nominal].sort((a,b)=>b-a),back=cents(nominal*g.rate/100),payNow=shipping.kind==="unknown"?null:cents(price+shipping.amount);
+ return {item,price,merch:price,shipping,nominal,cards,back,remainder:cents(price-nominal),remainingCard:0,payNow,total:payNow===null?null:cents(payNow-back),cash:{item,entry:{rate:g.rate},q:{back}}};
+}
+function invitationQuote(merchant,sku,price,ctx={},now=Date.now()){
+ if(!validPrice(price)||ctx.online===false)return null;
+ const item=rows(merchant,sku).find(x=>x.hypotheticalVoucher&&current(x,now));if(!item)return null;
+ const discount=item.hypotheticalVoucher.fixed;if(!Number.isFinite(discount)||discount<=0||discount>=price)return null;
+ const merch=cents(price-discount),shipping=shipAt(ctx,merch),total=shipping.kind==="unknown"?null:cents(merch+shipping.amount);return {item,price,merch,shipping,total,payNow:total};
+}
+function giftStage(gift){
+ if(!gift)return null;const brand=brandOf(gift.item)||"Portal";const method=node("div",null,"stage-method");method.append(logo(brand),node("strong",brand+" · "+percent(gift.item.gift.rate)+" sobre tarjetas"));const cards=gift.cards.map(x=>euro(x)).join(" + ");
+ const extraPay=gift.shipping.kind==="unknown"?euro(gift.remainder)+" + portes por confirmar":(gift.shipping.kind==="minimum"?"desde ":"")+euro(cents(gift.remainder+gift.shipping.amount));
+ const note="Compras tarjetas: "+cards+" = "+euro(gift.nominal)+". Pagas en tienda la diferencia y portes: "+extraPay+". Recuperas "+euro(gift.back)+" si Widilo valida la compra de los vales. Saldo sobrante: 0 €. Alternativa condicionada a que Zalando admita los vales en esa cesta; no incluida en el orden ni acumulada con otro cashback o código.";
+ const row=stageRow("↳","Alternativa: tarjeta regalo",gift,{note,extra:method});const detail=node("div",null,"stage-note");detail.append(link("Ver / comprar tarjetas en Widilo ↗",gift.item.href));row.querySelector(".stage-meta").append(detail);return row;
+}
 function operationPanel(merchant,sku,price,ctx,personal){
  const s=operationStages(merchant,sku,price,ctx,personal);if(!s)return null;
- const {base,winner,promo,cash}=s;
+ const {base,winner,promo,cash}=s;const gift=giftQuote(merchant,sku,price,ctx);const invitation=invitationQuote(merchant,sku,price,ctx);
  const area=node("section",null,"offer-highlight price-stages");
  const panel=node("div",null,"price-stage-list");
  panel.append(stageRow("1","Sin código",base,{winning:!winner.coupon&&!winner.cash,note:base.shipping.kind==="minimum"?"Coste mínimo estimado · confirma en cesta":null}));
  if(promo){const method=node("div",null,"stage-method");method.append(node("code",operationName(promo)));const expires=deadline(promo.coupon.item);if(expires)method.append(node("small","Hasta "+expires));panel.append(stageRow("2","Con código / promoción",promo,{extra:method,winning:!!winner.coupon&&!winner.cash&&winner.coupon===promo.coupon,note:promo.personal?"Solo si cumples la condición personal":null}));}
+ else if(invitation){const method=node("div",null,"stage-method");method.append(node("code","Cheque de invitación −10 €"));panel.append(stageRow("2","Si tienes cheque válido",invitation,{extra:method,note:"Ejemplo hipotético para nueva cuenta invitada con cheque válido y venta expedida y vendida por Privalia. Mínimo de compra no confirmado. No incluido en el orden."}));}
  else panel.append(stageRow("2","Con código",null,{note:"Sin código público aplicable"+(personal?"":" · ventajas personales opcionales")}));
  if(cash){const method=node("div",null,"stage-method"),brand=brandOf(cash.cash.item)||"Cashback";method.append(logo(brand),node("strong",brand+" · "+percent(cash.cash.entry.rate)));const incompatible=promo&&!cash.coupon;
  const note=(incompatible?"Alternativa sin código: combinación no acreditada. ":"")+"Pagas "+(cash.shipping.kind==="minimum"?"desde ":"")+euro(cash.payNow)+" · recuperas "+euro(cash.cash.q.back)+" si el portal valida la compra.";
  panel.append(stageRow("3",cash.coupon?"Con código + cashback":"Con cashback"+(incompatible?" (sin código)":""),cash,{extra:method,winning:cash===winner,note}));
  }else panel.append(stageRow("3","Con cashback",null,{note:promo?"No hay cashback compatible confirmado":"No hay cashback verificable para este producto"}));
- const signup=signupStage(cash);if(signup)panel.append(signup);
+ if(gift)panel.append(giftStage(gift));
+ const signup=signupStage(cash||(gift?{...gift,total:null}:null));if(signup)panel.append(signup);
  const conditions=node("details",null,"winning-conditions stage-conditions");conditions.append(node("summary","Condiciones y fuentes"));
- if(promo)conditions.append(info(promo.coupon.item,promo.price));if(cash){conditions.append(info(cash.cash.item,cash.price));conditions.append(node("p","Activa el portal antes de abrir la tienda. El enlace directo no garantiza el seguimiento."));}if(promo||cash)panel.append(conditions);
+ if(promo)conditions.append(info(promo.coupon.item,promo.price));if(cash){conditions.append(info(cash.cash.item,cash.price));conditions.append(node("p","Activa el portal antes de abrir la tienda. El enlace directo no garantiza el seguimiento."));}if(invitation)conditions.append(info(invitation.item,invitation.price));if(gift)conditions.append(info(gift.item,gift.price));if(promo||cash||invitation||gift)panel.append(conditions);
  area.append(panel);return area;
 }
 
-globalThis.FORMA07_SAVINGS={offer,highlight,catalogCoupon,promotionSummary,bestOperation,operationStages,operationBadge,operationPanel};
+globalThis.FORMA07_SAVINGS={offer,highlight,catalogCoupon,promotionSummary,bestOperation,operationStages,operationBadge,operationPanel,giftQuote,invitationQuote};
 const byId=id=>document.getElementById(id);
 function guideRows(name){
  const grouped=new Map();
