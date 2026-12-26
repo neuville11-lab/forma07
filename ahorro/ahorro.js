@@ -233,7 +233,83 @@ function offer(merchant,sku,price,ctx){
  block.append(grouped(entries,price,ctx));
  return block;
 }
-globalThis.FORMA07_SAVINGS={offer,highlight,catalogCoupon,promotionSummary};
+/* One comparable operation, shared by catalogue, studio and shop list. */
+const publicCoupon=e=>e.tag==="caja"&&Boolean(e.sku&&e.code&&Number.isFinite(e.exactPrice))&&!e.shippingFree;
+const personalRate=e=>/cliente nuevo|cliente recurrente|primera compra|nuevos clientes/i.test(e.label||"");
+function bestOperation(merchant,sku,price,ctx={},personal=false,now=Date.now()){
+ if(!validPrice(price))return null;
+ const shipping=shipAt(ctx,price),normal=shipping.kind==="exact"?cents(price+shipping.amount):null;
+ const base={merchant,price,merch:price,shipping,payNow:normal,total:normal,coupon:null,cash:null,personal:false};
+ if(ctx.online===false)return base;
+ const entries=rows(merchant,sku).filter(e=>current(e,now));
+ const coupons=entries.filter(e=>(e.tag==="caja"||e.tag==="posible")&&(publicCoupon(e)||personal))
+  .map(item=>({item,quote:couponQuote(item,price,ctx,now),personal:!publicCoupon(item)}))
+  .filter(c=>c.quote&&c.quote.shipping.kind==="exact");
+ const operations=normal===null?[]:[base];
+ for(const c of coupons){
+  const payNow=cents(c.quote.merch+c.quote.shipping.amount);
+  operations.push({...base,merch:c.quote.merch,shipping:c.quote.shipping,payNow,total:payNow,coupon:c,personal:c.personal});
+ }
+ for(const item of entries.filter(e=>e.tag==="cashback")){
+  for(const entry of item.calc?.rates||[]){
+   if(entry.requiresFullPrice&&!ctx.fullPrice||personalRate(entry)&&!personal)continue;
+   for(const c of [null,...coupons]){
+    const q=cashQuote(item,entry.rate,price,ctx,c,now);
+    if(!q||q.shipping.kind!=="exact")continue;
+    const payNow=cents(q.merch+q.shipping.amount);
+    operations.push({...base,merch:q.merch,shipping:q.shipping,payNow,total:cents(payNow-q.back),coupon:c,cash:{item,entry,q},personal:Boolean(c?.personal||personalRate(entry))});
+   }
+  }
+ }
+ operations.sort((a,b)=>a.total-b.total||a.payNow-b.payNow||Number(a.personal)-Number(b.personal)||Number(Boolean(a.cash||a.coupon))-Number(Boolean(b.cash||b.coupon))||String(a.cash?.item.brand||a.coupon?.item.id||"").localeCompare(String(b.cash?.item.brand||b.coupon?.item.id||"")));
+ return operations[0]||base;
+}
+function operationName(op){
+ if(!op?.coupon)return null;
+ const e=op.coupon.item;
+ return e.code?e.code:e.method||e.short||e.title;
+}
+function operationBadge(op,unknownAlternative=false){
+ if(!op)return null;
+ const out=node("div",null,"catalog-winning");
+ out.append(node("strong",op.merchant,"catalog-winning-store"));
+ if(op.total===null){out.append(node("small","Envío por confirmar · no es coste final"));return out;}
+ if(op.coupon){
+  const chip=node("span",null,"catalog-winning-method");
+  chip.append(node("span",op.coupon.quote.shippingFree?"Envío con":"Con"),node("code",operationName(op)));out.append(chip);
+ }
+ if(op.cash){
+  const brand=brandOf(op.cash.item)||"Cashback";
+  const method=node("span",null,"catalog-winning-method cashback-winner");
+  method.append(logo(brand),node("span",brand+" · "+percent(op.cash.entry.rate)));out.append(method);
+  out.append(node("small","Pagas "+euro(op.payNow)+" · recuperas "+euro(op.cash.q.back)+" si se valida"));
+ }else out.append(node("small","Envío "+(op.shipping.amount===0?"gratis":euro(op.shipping.amount))+(op.personal?" · condición personal":"")));
+ if(op.cash&&op.personal)out.append(node("small","Ventaja personal: "+(op.cash.entry.label||operationName(op)||"comprueba elegibilidad")));
+ if(unknownAlternative)out.append(node("small","Hay otra tienda con envío sin confirmar"));
+ return out;
+}
+function operationPanel(op,{isBest=false,otherUnknown=false}={}){
+ if(!op||op.total===null)return null;
+ if(!op.coupon&&!op.cash)return null;
+ const area=node("section",null,"offer-highlight");
+ const panel=node("div",null,"highlight-primary operation-panel");
+ const head=node("div",null,"highlight-topline");head.append(node("span",op.cash?"COSTE TRAS CASHBACK":"TOTAL CON PROMOCIÓN"));
+ if(op.personal)head.append(node("span","CONDICIÓN PERSONAL","highlight-saved"));
+ const body=node("div",null,"highlight-body"),prices=node("div",null,"highlight-price-stack"),method=node("div",null,"highlight-code-stack");
+ prices.append(node("strong",euro(op.total),"highlight-effective"),node("span",op.cash?"Si el portal valida el cashback · envío incluido":"Incluye envío a Península · si se aplica","highlight-label"));
+ if(op.coupon){method.append(node("span",op.coupon.quote.shippingFree?"ENVÍO CON":"CÓDIGO / CONDICIÓN","highlight-code-label"),node("code",operationName(op),"highlight-code"));const expires=deadline(op.coupon.item);if(expires)method.append(node("small","Hasta "+expires,"highlight-expiry"));}
+ if(op.cash){const brand=brandOf(op.cash.item)||"Cashback";const b=node("div",null,"operation-cash-brand");b.append(logo(brand),node("strong",brand+" "+percent(op.cash.entry.rate)));method.append(b,node("small",op.cash.entry.label||"Compra elegible","highlight-expiry"));}
+ body.append(prices,method);
+ const foot=node("div",null,"highlight-breakdown");
+ if(op.cash)foot.append(node("span","Producto "+euro(op.merch)+" · envío "+euro(op.shipping.amount)),node("span","Pagas "+euro(op.payNow)+" · recuperas "+euro(op.cash.q.back)+" después"),node("span","Activa el portal antes de abrir la tienda."));
+ else foot.append(node("span","Producto "+euro(op.merch)+" · envío "+euro(op.shipping.amount)),node("span","Sujeto a condiciones de la tienda."));
+ const conditions=node("details",null,"winning-conditions");conditions.append(node("summary","Condiciones y fuente"));
+ if(op.coupon)conditions.append(info(op.coupon.item,op.price));
+ if(op.cash)conditions.append(info(op.cash.item,op.price));
+ panel.append(head,body,foot,conditions);area.append(panel);return area;
+}
+
+globalThis.FORMA07_SAVINGS={offer,highlight,catalogCoupon,promotionSummary,bestOperation,operationBadge,operationPanel};
 const byId=id=>document.getElementById(id);
 function guideRows(name){
  const grouped=new Map();
