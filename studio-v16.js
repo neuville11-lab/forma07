@@ -49,7 +49,7 @@ const shopAdditions={
     ["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-white-black","Envío gratis a Península desde 60 € · Excluido de promociones",["38.5","39","40","40.5","41","42.5","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5","51.5","52.5"]],
     ["Unoporciento","1%",96.3,"https://unoporciento.es/977-928-zapatillas-nike-air-force-1-07-blanco-negro.html","Envío gratis a Península",["44","44.5"]],
     
-    ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["39","40.5","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
+    ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["40.5","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
     ["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ct2302-100","Tallas vistas: 38,5 / 39 / 40 / 40,5 / 45,5 / 46 / 47,5",["38.5","39","40","40.5","45.5","46","47.5"]],
     [
       "SNIPES",
@@ -135,7 +135,7 @@ const archiveModels=[
       "#8c9298"
     ],
     "shops": [
-      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","42.5","45.5","48.5"]]
+      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","48.5"]]
     ]
   },
   {
@@ -558,6 +558,7 @@ const sizeOfficialOffers={
   "FJ4146-100":["size?","SZ",120,"https://www.sizeofficial.es/products/19609958","Envío gratis a Península",["41","42","42.5"]]
 };
 const snipesDec22Offers={"IR0951-201":["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-101430","Envío estándar gratis desde 85 €",["41","44.5"]],"FJ4146-007":["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-beige-105577","Envío estándar gratis desde 85 €",["40","40.5","41","42","42.5","43","44","44.5","45","46","47.5"]],"IU7592-001":["SNIPES","SN",129.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-negro-101434","Envío estándar gratis desde 85 €",["41"],"2026-12-22T18:07:00Z"],"IV3472-001":["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-gris-105514","Envío estándar gratis desde 85 €",["40","40.5","41","42","42.5","44","44.5"]],"IX7786-001":["SNIPES","SN",129.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-gris-105510","Envío estándar gratis desde 85 €",["40","40.5","41","42","42.5","43","44","44.5","45","46"]],"IM5751-200":["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-lv8-beige-101428","Envío estándar gratis desde 85 €",["40","42","42.5","44"]],"FJ4146-006":["SNIPES","SN",119.99,"https://www.snipes.com/es-es/p/nike-air-force-1-07-negro-105574","Envío estándar gratis desde 85 €",["41","42","42.5","43","44","44.5","45","46"]]};
+const footshopVerifiedDec28={"IU7558-030":["Footshop","FS",110.49,"https://www.footshop.es/es/zapatillas-mujer/461311-nike-w-air-force-1-07-phantom-metallic-silver-pure-platinum.html","Desde 5,49 € según opción",["36","38.5","44","44.5"]],"DM0211-001":["Footshop","FS",90.99,"https://www.footshop.es/es/zapatillas-hombre/240934-nike-air-force-1-07-fresh-black-anthracite-black-black.html","Desde 5,49 € según opción",["35.5"]],"IR0951-001":["Footshop","FS",108.49,"https://www.footshop.es/es/zapatillas-hombre/461173-nike-air-force-1-07-lv8-denim-vast-grey-vast-grey-summit-white.html","Desde 5,49 € según opción",["45"]]};
 const catalog=[
  {"sku":"JA7384-001","title":"Negro / Taupe","group":"Hombre","colors":["#b28b60","#1c1b19"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-1VL07sZ5/JA7384-001","Envío estándar gratis",["38.5","39","40.5","41","42","42.5","43","44.5","45.5","47","47.5","48.5","49.5"]]]},
  {"sku":"IR2429-601","title":"SE Premium+ · Burdeos / Oro metalizado","group":"Mujer","colors":["#7d183b","#ad8a4b"],"shops":[["Nike","NI",139.99,"https://www.nike.com/es/t/air-force-1-07-se-premium-zapatillas-mujer-PzXQnVmt/IR2429-601","Envío estándar gratis",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]]},
@@ -677,7 +678,7 @@ const catalog=[
  ...privateSportEditions,
  ...privaliaEditions,
  {sku:'IV5732-100',title:'Blanco / Game Royal',group:'Hombre',colors:['#f6f5f0','#244aaa'],shops:[]}
-].map(m=>{const extra=[snipesDec22Offers[m.sku],footLockerDec15[m.sku],noirfonceVerifiedOffers[m.sku],sizeOfficialOffers[m.sku],m.sku==="HV4406-001"?["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-hv4406-001","Envío estándar gratis en Península",["38"]]:null].filter(Boolean);return extra.length?({...m,shops:[...m.shops,...extra]}):m;}).filter(m=>!m.shops.some(o=>o[0]==='SNIPES')||currentShops(m).length>0).map(m=>({...m,shops:m.shops.filter(o=>o[0]!=='SNIPES')}));
+].map(m=>{const extra=[footshopVerifiedDec28[m.sku],snipesDec22Offers[m.sku],footLockerDec15[m.sku],noirfonceVerifiedOffers[m.sku],sizeOfficialOffers[m.sku],m.sku==="HV4406-001"?["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-hv4406-001","Envío estándar gratis en Península",["38"]]:null].filter(Boolean);return extra.length?({...m,shops:[...m.shops,...extra]}):m;}).filter(m=>!m.shops.some(o=>o[0]==='SNIPES')||currentShops(m).length>0).map(m=>({...m,shops:m.shops.filter(o=>o[0]!=='SNIPES')}));
 if(document.currentScript?.hasAttribute('data-radar-catalog')){
  globalThis.FORMA07_RADAR_CATALOG=catalog.map(m=>({sku:m.sku,title:m.title,offers:currentShops(m).map(o=>[...o.slice(0,5),productSizes(o)||[]])}));
 }else{
