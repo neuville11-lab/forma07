@@ -13,10 +13,24 @@ section[id]{scroll-margin-top:1rem}.section-head,.ex-head{display:flex;align-ite
 .catalog-price-value{color:#064f4e;font-size:clamp(1.22rem,2.4vw,1.52rem);font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.025em}
 .catalog-price-empty{color:var(--muted);font-size:.84rem}
 .catalog-actions .catalog-link{font-weight:800}
+
+/* Suscripción voluntaria: franja compacta, sin ventanas ni superposiciones. */
+.telegram-strip{display:flex;align-items:center;justify-content:center;margin-block:.6rem 0}
+.telegram-cta{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;width:fit-content;max-width:100%;min-height:44px;padding:.5rem .85rem;border:1px solid #b5cfc4;border-radius:10px;background:#edf5ee;color:var(--brand);text-decoration:none;font-size:.86rem;font-weight:750;line-height:1.28;text-align:left;overflow-wrap:anywhere}
+.telegram-cta svg{width:1.2rem;height:1.2rem;flex:none}
+.telegram-cta .telegram-arrow{font-size:.95rem;flex:none;color:var(--brand)}
+.telegram-cta:hover{background:#e2eee5;border-color:var(--brand)}
+@media(max-width:670px){.telegram-strip{margin-block:.45rem 0}.telegram-cta{width:100%;font-size:.82rem;padding:.45rem .65rem}}
 </style><link rel="stylesheet" href="studio-total.css?v=encuadre-2"><link rel="stylesheet" href="ahorro/ahorro.css?v=coste-total-v9-etapas"><link rel="stylesheet" href="model-article-link.css?v=1"><script src="model-article-link.js?v=1" defer></script><script src="photo-normalize.js?v=encuadre-2" defer></script></head>
 <body>
 <a class="skip" href="#precios">Ir al mostrador</a>
 <header class="wrap mast"><a class="wordmark" href="#" aria-label="Force07, inicio">force<sup>07</sup><i></i></a><span class="mast-note">COMPARADOR INDEPENDIENTE · ESPAÑA</span><nav aria-label="Principal"><a href="#estudio">Estudio</a><a href="#catalogo">Catálogo</a><a href="./radar/">Radar</a></nav></header>
+<aside class="wrap telegram-strip" aria-label="Alertas de ofertas">
+ <a class="telegram-cta" href="https://t.me/force07es" target="_blank" rel="noopener noreferrer">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.5 3.2a1.4 1.4 0 0 1 1.8 1.6l-3.1 15.1a1.4 1.4 0 0 1-2.2.9l-5-3.7-2.4 2.3a.8.8 0 0 1-1.3-.6l.3-5.3L19 6.9c.4-.3.1-.6-.3-.4L7.1 13.8l-5.3-1.7a1 1 0 0 1-.1-1.9L21.5 3.2Z"/></svg>
+  <span>Recibe las mejores ofertas en Telegram</span><span class="telegram-arrow" aria-hidden="true">↗</span>
+ </a>
+</aside>
 <main>
 <section class="wrap exhibition studio-front" id="estudio" aria-labelledby="product-title">
  <div class="ex-head">
