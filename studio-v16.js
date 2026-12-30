@@ -80,7 +80,7 @@ const archiveModels=[
     ],
     "shops": [
       ["Unoporciento","1%",94.39,"https://unoporciento.es/978-933-zapatillas-nike-air-force-1-07-negro-blanco.html","Envío gratis a Península",["44.5"]],
-      ["Otrium","OT",67.99,"https://www.otrium.es/product/nike-air-force-1-07-mens-shoes-black-white","Precio socio · Envío estándar 10 € · Gratis desde 150 €",["38.5","47","47.5","48.5","50.5","51.5","52.5"]],
+      ["Otrium","OT",66.99,"https://www.otrium.es/product/nike-air-force-1-07-mens-shoes-black-white","Precio socio · Envío estándar 10 € · Gratis desde 150 €",["38.5","47","47.5","48.5","50.5","51.5","52.5"]],
       ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-n8juM1H2/CT2302-002","Envío estándar gratis · Excluido de promociones",["38.5","39","47","47.5","48.5","49.5","51.5"]],
       ["Privalia","PR",54.99,"https://es.privalia.com/gr/product/899549/105937829","Precio socio · Envío por confirmar",["38.5"],"2027-01-05T06:00:00+01:00"]
     ]
@@ -135,7 +135,7 @@ const archiveModels=[
       "#8c9298"
     ],
     "shops": [
-      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","41","44","45","45.5","48.5"]]
+      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","41","44","45","45.5"]]
     ]
   },
   {
@@ -199,7 +199,7 @@ const archiveModels=[
     ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-dd8959-100","Envío gratis desde 75 €",["40","40.5"]],
     ["AFEW STORE","AF",89.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-white-white-white-white","Envío estándar a España: 8,99 €",["36.5"]],
     ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246796&color-id=507&size-id=10929","Envío estándar gratis",["36","36.5","41","42.5","44.5"]],
-      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-se-zapatillas-mujer-hbLYXYJ4/DD8959-100","Envío estándar gratis · Excluido de promociones",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]
+      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-se-zapatillas-mujer-hbLYXYJ4/DD8959-100","Envío estándar gratis · Excluido de promociones",["36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","44","44.5"]]
     ]
   },
   {
@@ -567,9 +567,9 @@ const catalog=[
  {"sku":"DX5883-100","title":"EasyOn · Triple White","group":"Mujer","colors":["#f5f5f3","#eeeeec"],"shops":[["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-easyon-zapatillas-mujer-20Y9Lfal/DX5883-100","Envío estándar gratis",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]]},
  {"sku":"IU5573-001","title":"LV8 · Black / Anthracite","group":"Hombre","colors":["#111113","#343435"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-lv8-zapatillas-hombre-xq0JAW59/IU5573-001","Envío estándar gratis",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]]]},
  {"sku":"HF4084-100","title":"SP x A Ma Maniére · Triple White","group":"Mujer","colors":["#f5f4f1","#e9e9e3"],"shops":[["NOIRFONCE","NF",129.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-hf4084-100","Envío estándar gratis en Península",["37.5","38.5","39"]]]},
- {"sku":"IR8637-600","title":"Florette · Pink Rise / Pink Foam","group":"Mujer","colors":["#eaa3bc","#eeafc7"],"shops":[["Foot Locker","FL",100.0,"https://www.footlocker.es/product/nike-air-force-1-07-florette-mujer-zapatillas/315350174702.html","Envío estándar 5,49 € sin FLX · Gratis con FLX",["35.5"]]]},
+ {"sku":"IR8637-600","title":"Florette · Pink Rise / Pink Foam","group":"Mujer","colors":["#eaa3bc","#eeafc7"],"shops":[["Foot Locker","FL",100.0,"https://www.footlocker.es/product/nike-air-force-1-07-florette-mujer-zapatillas/315350174702.html","Envío estándar 5,49 € sin FLX · Gratis con FLX",["35.5","38.5"]]]},
  {"sku":"IR5596-001","title":"Essential · Black / Tough Red","group":"Mujer","colors":["#171719","#992a33"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-plaid-zapatillas-mujer-2OuGSzcE/IR5596-001","Envío estándar gratis",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44.5"]],["Foot Locker","FL",90.0,"https://www.footlocker.es/product/nike-air-force-1-07-essential-mujer-zapatillas/315350259602.html","Envío estándar 5,49 € sin FLX · Gratis con FLX",["36","37.5","38","38.5","39"]]]},
- {"sku":"DM0211-100","title":"Fresh · Triple White","group":"Hombre","colors":["#f5f4f1"],"shops":[["Otrium","OT",88.99,"https://www.otrium.es/product/nike-air-force-1-07-fresh-mens-shoes-white","Precio socio · Envío estándar 10 € · Gratis desde 150 €",["48.5"]]]},
+ {"sku":"DM0211-100","title":"Fresh · Triple White","group":"Hombre","colors":["#f5f4f1"],"shops":[["Otrium","OT",86.99,"https://www.otrium.es/product/nike-air-force-1-07-fresh-mens-shoes-white","Precio socio · Envío estándar 10 € · Gratis desde 150 €",["48.5"]]]},
  {"sku":"FJ4146-005","title":"Light Bone / Negro","group":"Hombre","colors":["#e6e5d6","#222323"],"shops":[["Basketball Emotion","BE",83.99,"https://www.basketballemotion.com/es/comprar/sneakers/nike/air-force1-07-light-bone-black","Envío gratis a Península desde 60 € · Excluido de promociones",["44","45","46","47","49.5"]]]},
  {"sku":"AQ3692-004","title":"Paranoise 3.0 · PEACEMINUSONE · Negro / Emerald / Multicolor","group":"Hombre","colors":["#242424","#1b9c84","#e4568c","#e7c84c"],"shops":[["NOIRFONCE","NF",134.99,"https://noirfonce.eu/es-es/products/nike-air-force-107-paranoise-aq3692-004","Envío estándar gratis en Península",["45.5","46","47"]]]},
  {"sku":"DR9503-001","title":"Premium · Wolf Grey / Summit White","group":"Mujer","colors":["#aab0b3","#f5f4ed"],"shops":[["NOIRFONCE","NF",53.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prm-dr9503-001","Envío GLS a Península: 3,90 €",["36"]]]},
