@@ -135,7 +135,7 @@ const archiveModels=[
       "#8c9298"
     ],
     "shops": [
-      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","41","44","45","45.5"]]
+      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","41","42.5","44","45","45.5"]]
     ]
   },
   {
