@@ -38,48 +38,48 @@ async function market(sku,data){
 const eur=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR"});
 const toCents=n=>Math.round(n*100);
 const node=(tag,value,cls)=>{const e=document.createElement(tag);if(value)e.textContent=value;if(cls)e.className=cls;return e;};
+let retailSnapshot;
+function loadRetail(){
+ if(!retailSnapshot)retailSnapshot=fetch("./retail-verificado.json",{credentials:"omit",cache:"no-cache",signal:AbortSignal.timeout(8500)}).then(r=>r.ok?r.json():null).catch(()=>null);
+ return retailSnapshot;
+}
+async function modelReport(product,provided){
+ const model=(window.FORMA07_RADAR_CATALOG||[]).find(x=>x.sku===product?.sku);
+ if(!model||!window.Force07ModelRadar)return null;
+ const [retail,report,active]=provided||await Promise.all([loadRetail(),market(model.sku),loadActive()]);
+ return window.Force07ModelRadar.analyze(model,retail,window.FORMA07_SAVING_DATA,report,active);
+}
 async function rankCatalogue(){
- const status=q("#market-state"),list=q("#market-ranks");
- if(!status||!list)return;
+ const status=q("#market-state"),list=q("#market-ranks"),askList=q("#model-ask-ranks"),askHeading=q("#model-ask-heading");if(!status||!list)return;
  const models=(window.FORMA07_RADAR_CATALOG||[]).filter(m=>Array.isArray(m.offers)&&m.offers.length);
  if(!models.length){status.textContent="No se ha podido cargar el catálogo.";return;}
- const data=await loadSnapshot();
- if(!data||data.version!==1||data.provider!=="CompsAPI"){status.textContent="No se ha podido cargar la muestra de Vinted. No hay un veredicto disponible.";return;}
- let queried=0,withSales=0,valued=0;
- const positives=[];
+ const [retail,data,active]=await Promise.all([loadRetail(),loadSnapshot(),loadActive()]);
+ let compared=0,exactBuys=0,activeOnly=0,positive=[],askPositive=[];
  for(const m of models){
-  const report=await market(m.sku,data);
-  if(!report)continue;queried++;
-  const quotes=new Map();
-  for(const entry of m.offers){
-   let p;try{p=window.Force07ProductLink.product(entry[3]);}catch{continue;}
-   if(p.sku!==m.sku||!p.viaCatalog||!Number.isFinite(p.shipping)||p.shipping<0)continue;
-   for(const size of p.sizes){
-    if(!size.available||!Number.isFinite(size.price)||size.price<=0)continue;
-    const cost=toCents(size.price)+toCents(p.shipping);
-    if(!quotes.has(size.size)||quotes.get(size.size).cost>cost)quotes.set(size.size,{shop:p.shop,cost});
-   }
-  }
-  for(const [size,sales] of Object.entries(report.sizes)){
-   if(sales.count<5||!Number.isFinite(sales.mean))continue;
-   withSales++;
-   const quote=quotes.get(size);if(!quote)continue;valued++;
-   const resale=toCents(sales.mean);
-   if(resale>quote.cost)positives.push({m,size,...quote,resale,net:resale-quote.cost,count:sales.count});
-  }
+  const report=await market(m.sku,data),r=await modelReport(m,[retail,report,active]);
+  if(!r)continue;if(r.buy.exact)exactBuys++;
+  if(r.comparison?.kind==="sold"){compared++;if(r.comparison.low>0)positive.push({m,r});}
+  else if(r.comparison?.kind==="asked"){activeOnly++;if(r.comparison.low>0)askPositive.push({m,r});}
  }
- positives.sort((a,b)=>b.net-a.net||b.count-a.count||a.m.sku.localeCompare(b.m.sku)||Number(a.size)-Number(b.size));
- const coverage=queried+" de "+models.length+" referencias con consulta reciente. "+valued+(valued===1?" talla comparada con envío conocido.":" tallas comparadas con envío conocido.");
- const summary=positives.length?positives.length+(positives.length===1?" talla con margen positivo estimado.":" tallas con margen positivo estimado."):valued?"Ninguna de las tallas comparadas deja margen positivo.":"Todavía no hay tallas con datos suficientes para dar un veredicto.";
- status.textContent=summary+" "+coverage+(withSales>valued?" Hay tallas con ventas suficientes pero sin un coste de compra con envío confirmado.":"")+(queried<models.length?" Las referencias pendientes no se cuentan como no rentables.":"");
- for(const r of positives){
-  const card=node("li"), link=node("a","Ver ficha y ofertas ↗");link.href="../?sku="+encodeURIComponent(r.m.sku)+"&size="+encodeURIComponent(r.size)+"#precios";
-  card.append(node("strong","Nike Air Force 1 ’07 · "+r.m.title),node("p",r.m.sku+" · EU "+r.size.replace(".",",")),node("p","+"+eur.format(r.net/100)+" de margen estimado","rank-badge"),node("p",eur.format(r.cost/100)+" en "+r.shop+" con envío estimado"),node("p",eur.format(r.resale/100)+" de media · "+r.count+" ventas"),link);
+ positive.sort((a,b)=>b.r.comparison.low-a.r.comparison.low||b.r.sold.exact.count-a.r.sold.exact.count);
+ list.replaceChildren();
+ status.textContent=positive.length?positive.length+" referencias con margen bruto positivo en el escenario prudente.":compared?"Ninguna de las referencias con suficientes ventas y costes confirmados da margen prudente positivo.":"Todavía no hay suficientes ventas exactas para clasificar oportunidades por modelo.";
+ status.textContent+=" · "+exactBuys+" de "+models.length+" modelos con coste total de tienda contrastado recientemente. "+compared+" modelos con ventas comparables."+(activeOnly?" "+activeOnly+" modelos tienen solo anuncios activos; no cuentan como ventas.":"")+" Pendiente no significa no rentable.";
+ for(const {m,r} of positive){
+  const card=node("li"), link=node("a","Ver ficha y ofertas ↗");link.href="../?sku="+encodeURIComponent(m.sku)+"#precios";
+  card.append(node("strong","Nike Air Force 1 ’07 · "+m.title),node("p",m.sku+" · Todas las tallas de la muestra"),node("p","+"+eur.format(r.comparison.low/100)+" margen bruto prudente","rank-badge"),node("p",eur.format(r.buy.exact.total/100)+" en "+r.buy.exact.shop+" · EU "+r.buy.exact.size.replace(".",",")),node("p",eur.format(r.sold.exact.mean/100)+" media ponderada · "+r.sold.exact.count+" ventas · "+r.sold.exact.sizeCount+" tallas"),link);
   list.append(card);
  }
- list.hidden=!positives.length;
+ list.hidden=!positive.length;
+ if(askList&&askHeading){
+  askPositive.sort((a,b)=>b.r.comparison.low-a.r.comparison.low||b.r.asks.exact.count-a.r.asks.exact.count);askList.replaceChildren();
+  askHeading.hidden=askList.hidden=!askPositive.length;
+  for(const {m,r} of askPositive){
+   const card=node("li"), link=node("a","Ver ficha y ofertas ↗");link.href="../?sku="+encodeURIComponent(m.sku)+"#precios";
+   card.append(node("strong","Nike Air Force 1 ’07 · "+m.title),node("p",m.sku+" · Todas las tallas de la muestra"),node("p","+"+eur.format(r.comparison.low/100)+" diferencia frente al anuncio más bajo (no venta)","rank-badge"),node("p",eur.format(r.buy.exact.total/100)+" en "+r.buy.exact.shop+" · EU "+r.buy.exact.size.replace(".",",")),node("p",eur.format(r.asks.exact.median/100)+" mediana pedida · "+r.asks.exact.count+" anuncios · "+r.asks.exact.sizeCount+" tallas"),link);askList.append(card);
+  }
+ }
 }
-void rankCatalogue();
 function offersFor(model){
  const quotes=new Map();
  for(const entry of model.offers){
@@ -380,12 +380,13 @@ function mountPicker(){
  render();mountCoverage(items,photo,choose);
 }
 mountPicker();
+void rankCatalogue();
 
 async function draft(data){
  const out=q("#draft-status");if(!data)return;
  const t=[data.title,"Referencia: "+data.sku,"Tienda: "+data.shop,"Compra: "+(data.buy/100).toFixed(2)+" EUR","Gastos: "+(data.expenses/100).toFixed(2)+" EUR"].join("\n");
  try{await navigator.clipboard.writeText(t);out.textContent="Datos de compra copiados.";}catch{out.textContent=t;}
 }
-if(window.RentavioRadar)void window.RentavioRadar.mountGuest(draft,{read,save,market,product:window.Force07ProductLink.product});
+if(window.RentavioRadar)void window.RentavioRadar.mountGuest(draft,{read,save,market,modelReport,product:window.Force07ProductLink.product});
 else q("#radar-host").textContent="No se ha podido abrir el radar. Recarga para intentarlo de nuevo.";
 })();
