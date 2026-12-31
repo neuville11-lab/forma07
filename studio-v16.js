@@ -4,7 +4,7 @@ const nike='https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/';
 const models=[
  {title:'Blanco / Blanco',edition:'white',swatch:'linear-gradient(135deg,#fcfbf2,#d5dbca)',sku:'CW2288-111',shops:[["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-white-white","Envío estándar gratis en Península desde 60 €",["40","40.5","41","42","42.5","44","44.5","45","45.5","46","47","47.5","48.5","49.5","52.5"]],["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/CW2288-111","Envío estándar gratis · Excluido de promociones",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","47","47.5","48.5","49.5","50.5","51.5","52.5"]],['Foot Locker','FL',119.99,'https://www.footlocker.es/es/product/~/314101996404.html','Tallas consultadas en Foot Locker España',["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5"]]]},
  {title:'Negro / Negro',edition:'black',swatch:'linear-gradient(135deg,#544940,#0a0909)',sku:'CW2288-001',shops:[["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-black-black","Envío estándar gratis en Península desde 60 €",["40","40.5","41","42","42.5","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]],["11teamsports","11",101.9,"https://11teamsports.es/p/nike-air-force-1-07-cw2288-001","Envío gratis desde 75 €",["39"]],["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/CW2288-001","Envío estándar gratis · Excluido de promociones",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]],['Foot Locker','FL',119.99,'https://www.footlocker.es/product/model/nike-air-force-1-low-hombre-zapatillas/174087.html','Tallas consultadas en Foot Locker España',["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]]]},
- {title:'Blanco / Negro',edition:'contrast',swatch:'linear-gradient(135deg,#f7f5eb 0 52%,#28233c 53%)',sku:'CT2302-100',shops:[["Foot Locker","FL",100,"https://www.footlocker.es/product/nike-air-force-1-low-hombre-zapatillas/314102199404.html","Envío estándar 5,49 € sin FLX · Gratis con FLX",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","49.5","50.5"]],["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/CT2302-100","Envío estándar gratis · Excluido de promociones",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5","51.5","52.5"]]]}
+ {title:'Blanco / Negro',edition:'contrast',swatch:'linear-gradient(135deg,#f7f5eb 0 52%,#28233c 53%)',sku:'CT2302-100',shops:[["Foot Locker","FL",100,"https://www.footlocker.es/product/nike-air-force-1-low-hombre-zapatillas/314102199404.html","Envío estándar 5,49 € sin FLX · Gratis con FLX",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","49.5","50.5"]],["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-n8juM1H2/CT2302-100","Envío estándar gratis · Excluido de promociones",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","49.5","50.5","51.5","52.5"]]]}
 ];
 
 const shopAdditions={
@@ -49,7 +49,7 @@ const shopAdditions={
     ["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-white-black","Envío gratis a Península desde 60 € · Excluido de promociones",["38.5","39","40","40.5","41","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5","51.5","52.5"]],
     ["Unoporciento","1%",96.3,"https://unoporciento.es/977-928-zapatillas-nike-air-force-1-07-blanco-negro.html","Envío gratis a Península",["44","44.5"]],
     
-    ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["40.5","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
+    ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/air-force-1-07-white-black-ni-ct2302-100","Envío estándar gratis · No acumulable con códigos ni bienvenida",["40.5","44","45","45.5","46","47","47.5","48.5","49.5","51.5","52.5"]],
     ["NOIRFONCE","NF",109.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-ct2302-100","Tallas vistas: 38,5 / 39 / 40 / 40,5 / 45,5 / 46 / 47,5",["38.5","39","40","40.5","45.5","46","47.5"]],
     [
       "SNIPES",
@@ -135,7 +135,7 @@ const archiveModels=[
       "#8c9298"
     ],
     "shops": [
-      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","41","44","45.5"]]
+      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","41","44"]]
     ]
   },
   {
@@ -198,7 +198,7 @@ const archiveModels=[
     ["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-mujer-white","Envío gratis a Península desde 60 € · Excluido de promociones",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]],
     ["11teamsports","11",98.4,"https://11teamsports.es/p/nike-air-force-1-07-dd8959-100","Envío gratis desde 75 €",["40","40.5"]],
     ["AFEW STORE","AF",89.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-white-white-white-white","Envío estándar a España: 8,99 €",["36.5"]],
-    ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246796&color-id=507&size-id=10929","Envío estándar gratis",["36","36.5","38","40.5","41","42.5","44.5"]],
+    ["Ekinsport","EK",119.99,"https://www.ekinsport.com/es/femme-nike-air-force-1-07-white-ni-dd8959-100?productId=246796&color-id=507&size-id=10929","Envío estándar gratis",["36","36.5","38","39","40.5","41","42.5","44.5"]],
       ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-se-zapatillas-mujer-hbLYXYJ4/DD8959-100","Envío estándar gratis · Excluido de promociones",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]]
     ]
   },
@@ -409,7 +409,7 @@ const privateSportEditions=[
 ];
 const privaliaEditions=[
   {"sku":"IU7592-001","title":"LV8 · Negro (IU7592-001)","group":"Hombre","colors":["#17181a","#353638"],"shops":[["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/104919026","Precio socio · Envío por confirmar",["36","36.5","37.5","38","38.5","39","49.5"],"2026-12-23T06:00:00+01:00"]]},
-  {"sku":"IW3476-001","title":"LV8 · Negro (IW3476-001)","group":"Hombre","colors":["#17181a","#353638"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-lv8-zapatillas-CcXoUHU9/IW3476-001","Envío estándar gratis",["36","36.5","37.5","38","38.5","39","40","48.5","49.5"]],["Otrium","OT",96.99,"https://www.otrium.es/product/nike-air-force-1-07-lv8-mens-shoes-black-cool-grey","Precio socio · Envío estándar 10 € · Gratis desde 150 €",["38.5","39","46"]],["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/104919040","Precio socio · Envío por confirmar",["38.5","39","49.5"],"2026-12-23T06:00:00+01:00"]]},
+  {"sku":"IW3476-001","title":"LV8 · Negro (IW3476-001)","group":"Hombre","colors":["#17181a","#353638"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-lv8-zapatillas-CcXoUHU9/IW3476-001","Envío estándar gratis",["36","36.5","37.5","38","38.5","39","40","42","47","48.5","49.5"]],["Otrium","OT",96.99,"https://www.otrium.es/product/nike-air-force-1-07-lv8-mens-shoes-black-cool-grey","Precio socio · Envío estándar 10 € · Gratis desde 150 €",["38.5","39","46"]],["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/104919040","Precio socio · Envío por confirmar",["38.5","39","49.5"],"2026-12-23T06:00:00+01:00"]]},
   {"sku":"IV6042-236","title":"Beige · Ante y cuero","group":"Mujer","colors":["#d7c8ad","#e9dfce"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919103","Precio socio · Envío por confirmar",["35.5","36"],"2026-12-23T06:00:00+01:00"]]},
   {"sku":"IV5197-600","title":"Vino / Blanco","group":"Mujer","colors":["#621f35","#f8f6f1"],"shops":[["Privalia","PR",67.99,"https://es.privalia.com/gr/product/915078/105877307","Precio socio · Envío por confirmar",["43","44","44.5"],"2026-12-23T06:00:00+01:00"]]},
   {"sku":"IV6027-100","title":"LV8 · Blanco","group":"Hombre","colors":["#f5f4ef","#e7e5df"],"shops":[]},
