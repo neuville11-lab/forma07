@@ -20,7 +20,7 @@ const shopAdditions={
     ["Footshop","FS",119.99,"https://www.footshop.es/es/zapatillas-hombre/98500-nike-air-force-1-07-white-white.html","Desde 5,49 € según opción",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5"]]
   ],
   "CW2288-001": [
-    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-black-black-ni-cw2288-001","Envío estándar gratis · No acumulable con códigos ni bienvenida",["40","41","44","44.5","45.5","46","47","47.5","49.5"]],
+    ["Ekinsport","EK",83.99,"https://www.ekinsport.com/es/air-force-1-07-black-black-ni-cw2288-001","Envío estándar gratis · No acumulable con códigos ni bienvenida",["40","44","44.5","45.5","46","47","47.5","49.5"]],
     ["NOIRFONCE","NF",89.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-cw2288-001","Talla vista: 38,5",["38.5"]],
     [
       "SNIPES",
