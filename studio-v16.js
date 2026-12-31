@@ -117,7 +117,7 @@ const archiveModels=[
       "#8c9298"
     ],
     "shops": [
-      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","41","44","45.5"]]
+      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","41"]]
     ]
   },
   {
@@ -585,7 +585,7 @@ const catalog=[
  {"sku":"FJ4801-400","title":"Blue Patent · Cobalt Bliss","group":"Mujer","colors":["#9ac3ed"],"shops":[]},
  {"sku":"HM9605-001","title":"Astronomy Blue · Negro","group":"Hombre","colors":["#233643"],"shops":[["NOIRFONCE","NF",80.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-hm9605-001","Envío estándar gratis en Península",["36.5"]]]},
  {"sku":"FB8251-700","title":"SE · Bronzine / Playful Pink","group":"Mujer","colors":["#ad8651"],"shops":[["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-se-w-fb8251-700","Envío GLS a Península: 3,90 €",["37.5"]]]},
- {"sku":"IX5099-600","title":"SE · Arctic Pink","group":"Mujer","colors":["#f1c9d4"],"shops":[["Basketball Emotion","BE",103.99,"https://www.basketballemotion.com/es/comprar/sneakers/nike/air-force-1-07-se-sff-mujer-arctic-pink-arctic-pink-mtlc-summit-wht","Envío gratis a Península desde 60 € · Excluido de promociones",["35.5","36","36.5","38","38.5","39","40","41","42.5","43","44.5"]],["NOIRFONCE","NF",116.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-se-sff-w-ix5099-600","Envío estándar gratis en Península",["36","39","44.5"]]]},
+ {"sku":"IX5099-600","title":"SE · Arctic Pink","group":"Mujer","colors":["#f1c9d4"],"shops":[["Basketball Emotion","BE",103.99,"https://www.basketballemotion.com/es/comprar/sneakers/nike/air-force-1-07-se-sff-mujer-arctic-pink-arctic-pink-mtlc-summit-wht","Envío gratis a Península desde 60 € · Excluido de promociones",["36.5","38","39","40","41","42.5","43","44.5"]],["NOIRFONCE","NF",116.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-se-sff-w-ix5099-600","Envío estándar gratis en Península",["36","39","44.5"]]]},
  {"sku":"HV4406-600","title":"Burgundy Crush · Burdeos","group":"Mujer","colors":["#522e38"],"shops":[["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-mujer-v0ot8Z6a/HV4406-600","Envío estándar gratis · Excluido de promociones",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]],["Foot Locker","FL",110.0,"https://www.footlocker.es/product/nike-air-force-1-07-essential-mujer-zapatillas/315349773002.html","Envío estándar 5,49 € sin FLX · Gratis con FLX",["36.5","37.5","38","38.5","39","40","40.5"]],["AFEW STORE","AF",110.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-burgundy-crush-burgundy-crush-black","Envío estándar a España: 8,99 €",["37.5","38","38.5","39","40"]]]},
  {"sku":"IO0442-200","title":"Field Brown · Marrón / Sail","group":"Mujer","colors":["#785c49"],"shops":[["AFEW STORE","AF",113.99,"https://en.afew-store.com/products/nike-wmns-air-force-1-07-field-brown-sail-field-brown","Envío estándar a España: 8,99 €",["37.5","38","38.5","40"]]]},
  {"sku":"FV6519-200","title":"Premium · Safari Oil Green","group":"Mujer","colors":["#747858","#c9a58e"],"shops":[["NOIRFONCE","NF",71.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-prm-w-fv6519-200","Envío GLS a Península: 3,90 €",["36"]]]},
