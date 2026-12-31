@@ -6,6 +6,8 @@ const fresh=(stamp,now,max)=>{const a=now-Date.parse(stamp);return Number.isFini
 const current=(r,now)=>fresh(r.checkedAt,now,2)&&(!r.until||Date.parse(r.until)>now)&&(!r.reviewAfter||Date.parse(r.reviewAfter)>now);
 function postage(shop,price,note){
  if(shop==="Privalia")return {amount:395,kind:"minimum"};
+ if(shop==="Footshop"&&/5,49 €/.test(note))return {amount:549,kind:"minimum"};
+ if(shop==="11teamsports"&&price>7500&&/envío gratis/i.test(note))return {amount:0,kind:"exact"};
  if(shop==="NOIRFONCE")return {amount:price>=8000?0:390,kind:"exact"};
  if(shop==="AFEW STORE")return {amount:price>=25000?0:price>=14000?599:899,kind:"exact"};
  if(shop==="Otrium"&&/envío estándar 10 €.*gratis desde 150 €/i.test(note))return {amount:price>=15000?0:1000,kind:"exact"};
@@ -27,7 +29,7 @@ function bestPurchases(model,retail,saving,now=Date.now()){
   if(!available.length)continue;
   const base=cents(r.price), options=[{buy:base,code:null}];
   for(const x of saving?.shops?.[r.shop]||[]){
-   if(x.sku!==r.sku||x.exactPrice!==r.price||!current(x,now)||!["EXTRA10","SALE10","WS-20"].includes(x.code))continue;
+   if(x.sku!==r.sku||x.exactPrice!==r.price||!current(x,now)||!["OFF10","WS-20"].includes(x.code))continue;
    const discount=valid(x.calc?.fixed)?cents(x.calc.fixed):valid(x.calc?.percent)?Math.round(base*x.calc.percent/100):0;
    if(discount>0&&discount<base)options.push({buy:base-discount,code:x.code});
   }
