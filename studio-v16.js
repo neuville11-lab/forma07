@@ -117,7 +117,7 @@ const archiveModels=[
       "#8c9298"
     ],
     "shops": [
-      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","41","44"]]
+      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","44"]]
     ]
   },
   {
@@ -553,7 +553,7 @@ const catalog=[
  {"sku":"IU5573-001","title":"LV8 · Black / Anthracite","group":"Hombre","colors":["#111113","#343435"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-lv8-zapatillas-hombre-xq0JAW59/IU5573-001","Envío estándar gratis",["38.5","39","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5"]]]},
  {"sku":"HF4084-100","title":"SP x A Ma Maniére · Triple White","group":"Mujer","colors":["#f5f4f1","#e9e9e3"],"shops":[["NOIRFONCE","NF",129.99,"https://noirfonce.eu/es-es/products/nike-air-force-1-07-w-hf4084-100","Envío estándar gratis en Península",["37.5","38.5","39"]]]},
  {"sku":"IR8637-600","title":"Florette · Pink Rise / Pink Foam","group":"Mujer","colors":["#eaa3bc","#eeafc7"],"shops":[["Foot Locker","FL",95.0,"https://www.footlocker.es/product/nike-air-force-1-07-florette-mujer-zapatillas/315350174702.html","Envío estándar 5,49 € sin FLX · Gratis con FLX",["35.5"]]]},
- {"sku":"IR5596-001","title":"Essential · Black / Tough Red","group":"Mujer","colors":["#171719","#992a33"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-plaid-zapatillas-mujer-2OuGSzcE/IR5596-001","Envío estándar gratis",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]],["Foot Locker","FL",90.0,"https://www.footlocker.es/product/nike-air-force-1-07-essential-mujer-zapatillas/315350259602.html","Envío estándar 5,49 € sin FLX · Gratis con FLX",["36","36.5","37.5","38","38.5","39","40","40.5","42"]]]},
+ {"sku":"IR5596-001","title":"Essential · Black / Tough Red","group":"Mujer","colors":["#171719","#992a33"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-plaid-zapatillas-mujer-2OuGSzcE/IR5596-001","Envío estándar gratis",["35.5","36","36.5","37.5","38","38.5","39","40","40.5","41","42","42.5","43","44","44.5"]],["Foot Locker","FL",90.0,"https://www.footlocker.es/product/nike-air-force-1-07-essential-mujer-zapatillas/315350259602.html","Envío estándar 5,49 € sin FLX · Gratis con FLX",["36","36.5","37.5","38","38.5","39","40","40.5","41","42"]]]},
  {"sku":"DM0211-100","title":"Fresh · Triple White","group":"Hombre","colors":["#f5f4f1"],"shops":[["Otrium","OT",86.99,"https://www.otrium.es/product/nike-air-force-1-07-fresh-mens-shoes-white","Precio socio · Envío estándar 10 € · Gratis desde 150 €",["48.5"]]]},
  {"sku":"FJ4146-005","title":"Light Bone / Negro","group":"Hombre","colors":["#e6e5d6","#222323"],"shops":[["Basketball Emotion","BE",83.99,"https://www.basketballemotion.com/es/comprar/sneakers/nike/air-force1-07-light-bone-black","Envío gratis a Península desde 60 € · Excluido de promociones",["44","45","46","47","49.5"]]]},
  {"sku":"AQ3692-004","title":"Paranoise 3.0 · PEACEMINUSONE · Negro / Emerald / Multicolor","group":"Hombre","colors":["#242424","#1b9c84","#e4568c","#e7c84c"],"shops":[["NOIRFONCE","NF",134.99,"https://noirfonce.eu/es-es/products/nike-air-force-107-paranoise-aq3692-004","Envío estándar gratis en Península",["45.5","46","47"]]]},
