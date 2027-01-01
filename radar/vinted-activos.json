@@ -7,29 +7,10 @@
       "sizes": {}
     },
     "CW2288-001": {
-      "checkedAt": "2026-12-21T15:49:17.649Z",
+      "checkedAt": "2027-01-01T13:14:58.643Z",
       "titleSearch": true,
+      "basis": "Consulta por referencia",
       "sizes": {
-        "40": {
-          "count": 0,
-          "possible": [
-            {
-              "price": 80,
-              "favourites": 4,
-              "url": "https://www.vinted.es/items/9722436834-nike-air-force-1-07-noires-t40-officielles-quasi-neuves"
-            }
-          ]
-        },
-        "45": {
-          "count": 0,
-          "possible": [
-            {
-              "price": 95,
-              "favourites": 9,
-              "url": "https://www.vinted.es/items/9276789069-nike-air-force-1-07-triple-black-nuove-45"
-            }
-          ]
-        },
         "44.5": {
           "count": 1,
           "min": 100,
@@ -37,13 +18,33 @@
           "examples": [
             {
               "price": 100,
-              "favourites": 3,
+              "favourites": 6,
               "url": "https://www.vinted.es/items/11127177477-nike-air-force-1-black-nero-noir-cw2288-001",
               "evidence": "title_ref"
             }
           ]
         }
-      }
+      },
+      "directAt": "2027-01-01T13:14:58.643Z",
+      "queriedSizes": [
+        "38.5",
+        "39",
+        "40",
+        "40.5",
+        "41",
+        "42",
+        "42.5",
+        "43",
+        "44",
+        "44.5",
+        "45",
+        "45.5",
+        "46",
+        "47",
+        "47.5",
+        "48.5",
+        "49.5"
+      ]
     },
     "CW2288-111": {
       "checkedAt": "2026-12-21T15:49:17.649Z",
@@ -292,9 +293,9 @@
     }
   },
   "quota": {
-    "month": "2026-12",
-    "attempts": 24
+    "month": "2027-01",
+    "attempts": 2
   },
   "coverageRevision": 3,
-  "sharedCursor": 3
+  "sharedCursor": 4
 }
