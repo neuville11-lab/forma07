@@ -31,7 +31,7 @@ const shopAdditions={
       ["40","40.5","41","42","42.5","43","44","44.5","45","45.5","46","47.5"]
     ],
     ["AW LAB","AW",99.9,"https://es.aw-lab.com/special-price/special-price-hombre/air-force-1-lv8-utility-AW_2212121A.html?cgid=rebajas_hombre&dwvar_AW__2212121A_color=8041591","Envío gratis indicado",["38.5","40","40.5","41","42","42.5","43","44","44.5","45","45.5","46"]],
-    ["Footshop","FS",108.49,"https://www.footshop.es/es/zapatillas-hombre/98497-nike-air-force-1-07-black-black.html","Desde 5,49 € según opción",["38.5","44.5","47"]]
+    ["Footshop","FS",108.49,"https://www.footshop.es/es/zapatillas-hombre/98497-nike-air-force-1-07-black-black.html","Desde 5,49 € según opción",["38.5","44.5","45.5","47"]]
   ],
   "CT2302-100": [
     ["Basketball Emotion","BE",119.99,"https://www.basketballemotion.com/es/comprar/zapatilla/nike/air-force-1-07-white-black","Envío gratis a Península desde 60 € · Excluido de promociones",["38.5","39","40","40.5","41","42.5","43","44","44.5","45","45.5","46","47","47.5","48.5","49.5","50.5","51.5","52.5"]],
@@ -117,7 +117,7 @@ const archiveModels=[
       "#8c9298"
     ],
     "shops": [
-      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5"]]
+      ["Nike","NI",119.99,"https://www.nike.com/es/t/air-force-1-07-zapatillas-hombre-PXqYCgNp","Envío estándar gratis · Excluido de promociones",["38.5","40","40.5","42.5"]]
     ]
   },
   {
@@ -391,7 +391,7 @@ const privateSportEditions=[
 ];
 const privaliaEditions=[
   {"sku":"IU7592-001","title":"LV8 · Negro (IU7592-001)","group":"Hombre","colors":["#17181a","#353638"],"shops":[["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/104919026","Precio socio · Envío por confirmar",["36","36.5","37.5","38","38.5","39","49.5"],"2026-12-23T06:00:00+01:00"]]},
-  {"sku":"IW3476-001","title":"LV8 · Negro (IW3476-001)","group":"Hombre","colors":["#17181a","#353638"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-lv8-zapatillas-CcXoUHU9/IW3476-001","Envío estándar gratis",["36","36.5","37.5","38","38.5","39","40"]],["Otrium","OT",96.99,"https://www.otrium.es/product/nike-air-force-1-07-lv8-mens-shoes-black-cool-grey","Precio socio · Envío estándar 10 € · Gratis desde 150 €",["38.5","39","46"]],["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/104919040","Precio socio · Envío por confirmar",["38.5","39","49.5"],"2026-12-23T06:00:00+01:00"]]},
+  {"sku":"IW3476-001","title":"LV8 · Negro (IW3476-001)","group":"Hombre","colors":["#17181a","#353638"],"shops":[["Nike","NI",129.99,"https://www.nike.com/es/t/air-force-1-07-lv8-zapatillas-CcXoUHU9/IW3476-001","Envío estándar gratis",["36","36.5","37.5","38","38.5","39","40","44.5","48.5"]],["Otrium","OT",96.99,"https://www.otrium.es/product/nike-air-force-1-07-lv8-mens-shoes-black-cool-grey","Precio socio · Envío estándar 10 € · Gratis desde 150 €",["38.5","39","46"]],["Privalia","PR",79.99,"https://es.privalia.com/gr/product/915078/104919040","Precio socio · Envío por confirmar",["38.5","39","49.5"],"2026-12-23T06:00:00+01:00"]]},
   {"sku":"IV6042-236","title":"Beige · Ante y cuero","group":"Mujer","colors":["#d7c8ad","#e9dfce"],"shops":[["Privalia","PR",74.99,"https://es.privalia.com/gr/product/915078/104919103","Precio socio · Envío por confirmar",["35.5","36"],"2026-12-23T06:00:00+01:00"]]},
   {"sku":"IV5197-600","title":"Vino / Blanco","group":"Mujer","colors":["#621f35","#f8f6f1"],"shops":[["Privalia","PR",67.99,"https://es.privalia.com/gr/product/915078/105877307","Precio socio · Envío por confirmar",["43","44","44.5"],"2026-12-23T06:00:00+01:00"]]},
   {"sku":"IV6027-100","title":"LV8 · Blanco","group":"Hombre","colors":["#f5f4ef","#e7e5df"],"shops":[]},
